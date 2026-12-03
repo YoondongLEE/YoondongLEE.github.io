@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: '17 21 * * *'
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -17,23 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Add OAuth server source
-        run: |
-          python - <<'PYTHON'
-          import json,zlib,base64
-          from pathlib import Path
-          for name,content in json.loads(zlib.decompress(base64.b64decode('eJyVV41y2jgQfhWVyYzwxdgkIX8GkmnTTJubpMmEZOZuSkuELECNkXySDOGI3/1WtiCQ0Osdw2CkXUm73367Ws8rJDOjcCrVI1PB+IeuRKhCpdAGScWHXLTxyJhUR2E4k1LEUgwTxoIhN6OsH3CJm11Rqo8YiZnS7Tk+I3TEamdSGCUTHGEha9pIxbCPb9mAKcVU7UYmnM5KoXKTIP+jWMaEqd3NUla7Tg2HzQs1LfhggHM4jz2lUhkUswHJEoPmRM8ERQNm6Kiq2F8Z08ZnYuLNuwKVtmUqaQs2Rfe3lwuNAOY82AzxwXJqzMxIxu/abfzp/A57iplMCWQX3jKdwk6siq8KHSSkQSRJ5JTF2J9rQ0ymo0Z933cw5Iu934ElwaeLu8/3H3pnlxfnX+56Fx+fnzdMd87Pbs/vNp96/R6ihLguzgWfBnyYqdWj9+t7b44GD4OUmJEgY9YGp0IbalzA4nCxi1mbqllqZKAIhHd8f3/xseo1S3kMqCyBWxLBBZ/KcZhIoEgoCw7ZH+DM3wwXBhSLA82IoqPFHp1idEMUGevqnCYcIt3jcbQJIx/844pR08sUj6wvJSG3cUgB+T6hj9jXVKYswmnWBzr1FEslzFmnci8wsmMUF8Nqac4mXEWWJEsI9+q7CwijeRAE7r9/KSmxNIwKh0bAVh93mAGmykfOcPRQuN8rsdyal8c30WdA61oksybqMArBgifEocNB6ZI8NdENRKYdNtEVeaq9H7L2Qb3+kJexy38Sv6Xfb2O4oLAzOhgyU8XOQu80GBObHGH1NPr+3Ox29W/eqtHVr9+b37a9EBS/7nwr0LLMLYTPz8UDksKao1cCWJ5RSLEHjN4spzIG8WZWX4gJSXiMSnaXO60kU32d0cioWeG3c1wx3SZTwo1L/V/yk1Kmdc/IRybgmDLZI3xz3bnDL4F/D1qpiTBJU6BUEfjwh5awAq+WJrxBI/f7Mp5Fv3euvwS6oB4fzH5JcyfWjAJGG1TKsuBbHKN/g/i/5EvuOSgdhDExxGEIaAbWC8gWG3s7lI8QVasSrELnmZGSU3SulFTVtd0yzdTmiJCUBytRsYoQgRfMXeUo0+zhA3jIFNqavzk7f/DxPSy2CSMMxOBPdyfVYjapnV11sL8pfhMRu+O3y0DZ6jBioqraJ8p57TyxaQcHBAVxTqGGXEKJV2cE6OrZi2HlEvzJBWFzHsHuSEOqIzkV4AolAoZDyGqxSvBXJXuB4xj8JVARXhEJkzWYSocinRX4RHj7Ne8KxKI3GPqpkhMOp0a43AJY4QVQOhNCWTVshUMfd+GT1et7FK8ZJqSgm6+LQmkTHA+td7GkBjIGjcw4OWlB2hFER0RpZtrdSmYGtaNu5aRluEnYSTfrH+3TbkbiwVE3o4eHRwgeB42GFVDaCku1VvoTzaOdfRDQgdU/PqTFVN0Odhnoxvv7oAtu1q3g8Mgu3O3bFbv0qFBqBIXksGEfdC+2g4YdgKwPg2Nql/aPrTrd2bO/B8eNoBWmJy1NFU8XIHUrW/PiXw7OlegZoiBd4YZ4FagyTb28OcgEtaEFICnjE1Zl3hz4yFwiA/3KLZ6fWaBlpqitylMOYZgGcA0C0Rwjm2uTQSq1uSo5Vd2aO3blfrmZt1BWbCwn7HwCiXXJtbErq9gpY9+Z5OVOm8Txr1TXrThdM2PJZcDAMRkvDWqFJZQnDys1YuVCfl2IDXsyoWVXc0msglYrJbu4grmZLfvOB9c91rSiCLpLwXATlccupyirLYIIwgEUXFYjMLLNrHaLHtZ7Abx6rf7/HqCOXQeAcmpv7PnGCmPLJTjlqhsaEJ6wOEA3CYMyZW9JRIaEi2C1O9x9KTW56zA27v0F+suBzMRaV9tYq1O57cErPnJvDlAHoBoqKJXjxL482G4FtVG3siiVNTrWNavbrXTFGAwrpC9vHHYabgXodHifJxCkHtSscovd+u5Brb4DX6tUyf8BhVt7Xg=='))).items():
-              path=Path(name)
-              path.parent.mkdir(parents=True,exist_ok=True)
-              path.write_text(content)
-          PYTHON
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add auth
-          if ! git diff --cached --quiet; then
-            git commit -m 'Add isolated CMS OAuth server source'
-            git push
-          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
