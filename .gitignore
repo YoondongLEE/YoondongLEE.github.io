@@ -4,3 +4,6 @@ dist/
 .env*
 !.env.example
 src/data/github.json
+public/admin/vendor/
+auth/.wrangler/
+auth/.dev.vars*
