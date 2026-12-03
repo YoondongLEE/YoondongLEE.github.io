@@ -1,0 +1,4 @@
+---
+const {entry}=Astro.props;
+---
+<a class="project-card" href={`/projects/${entry.id}/`}><span class="meta">{entry.data.period}</span><h3>{entry.data.title}</h3><p>{entry.data.description}</p><div class="tags">{entry.data.tags.map((t:string)=><span>{t}</span>)}</div></a>

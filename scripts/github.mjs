@@ -1,0 +1,5 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+const token=process.env.GITHUB_TOKEN;
+if(!token){console.warn('GitHub activity: token unavailable; showing explicit unavailable state.');process.exit(0)}
+const query=`query { user(login: "YoondongLEE") { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }`;
+try{const res=await fetch('https://api.github.com/graphql',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({query}),signal:AbortSignal.timeout(20000)});const data=await res.json();if(!res.ok||data.errors||!data.data?.user)throw new Error('GitHub API request failed');await mkdir('src/data',{recursive:true});await writeFile('src/data/github.json',JSON.stringify({...data.data.user.contributionsCollection.contributionCalendar,updatedAt:new Date().toISOString()}));console.log('Public GitHub contribution calendar updated.')}catch{console.warn('GitHub activity request failed; no fabricated activity will be displayed.')}

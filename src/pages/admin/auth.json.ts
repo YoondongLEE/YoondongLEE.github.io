@@ -1,0 +1,1 @@
+export function GET(){const value=import.meta.env.CMS_AUTH_URL||'';return new Response(JSON.stringify({base_url:value}),{headers:{'Content-Type':'application/json'}})}

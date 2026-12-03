@@ -1,0 +1,5 @@
+---
+import fs from 'node:fs';
+let activity:any=null;try{activity=JSON.parse(fs.readFileSync('src/data/github.json','utf8'))}catch{}
+---
+<section class="section"><div class="section-head"><h2>꾸준히 쌓는 기록</h2><a class="textlink" href="https://github.com/YoondongLEE">GitHub 프로필</a></div>{activity?<><div class="contribution-scroll" role="img" aria-label={`지난 1년 공개 GitHub 기여 ${activity.totalContributions}회`}><div class="calendar">{activity.weeks.map((week:any)=><div class="week">{week.contributionDays.map((day:any)=><div class="day" data-level={day.contributionLevel} title={`${day.date}: ${day.contributionCount} contributions`}></div>)}</div>)}</div></div><div class="activity-info"><span>지난 1년 · {activity.totalContributions.toLocaleString()} contributions</span><span>갱신 {new Date(activity.updatedAt).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'})} · GitHub 공개 활동</span></div></>:<p class="empty">기여 기록을 아직 불러오지 못했습니다. <a class="textlink" href="https://github.com/YoondongLEE">GitHub에서 활동 보기</a></p>}</section>

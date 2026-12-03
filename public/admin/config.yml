@@ -1,0 +1,38 @@
+backend:
+  name: github
+  repo: YoondongLEE/YoondongLEE.github.io
+  branch: master
+  auth_endpoint: auth
+site_url: https://yoondonglee.github.io
+locale: ko
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+  - name: blog
+    label: 게시글
+    folder: src/content/blog
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - {label: 제목, name: title, widget: string}
+      - {label: 설명, name: description, widget: text}
+      - {label: 작성일, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD}
+      - {label: 카테고리, name: category, widget: string}
+      - {label: 태그, name: tags, widget: list}
+      - {label: 초안, name: draft, widget: boolean, default: true}
+      - {label: 본문, name: body, widget: markdown}
+  - name: projects
+    label: 프로젝트
+    folder: src/content/projects
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - {label: 제목, name: title, widget: string}
+      - {label: 설명, name: description, widget: text}
+      - {label: 기준일, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD}
+      - {label: 수행기간, name: period, widget: string}
+      - {label: 담당역할, name: role, widget: string}
+      - {label: 기술태그, name: tags, widget: list}
+      - {label: 홈에 표시, name: featured, widget: boolean, default: false}
+      - {label: 초안, name: draft, widget: boolean, default: true}
+      - {label: 본문, name: body, widget: markdown}

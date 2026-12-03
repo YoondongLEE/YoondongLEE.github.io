@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro';import ProjectCard from '../../components/ProjectCard.astro';import {getCollection} from 'astro:content';
+const projects=(await getCollection('projects',({data})=>!data.draft)).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+---
+<Base title="Projects"><div class="page-intro"><div class="eyebrow">Selected work</div><h1>직접 만든 것들</h1><p class="lead">문제를 정의하고, 데이터를 다루고, 동작하는 서비스로 구현한 경험입니다.</p></div><div class="project-grid">{projects.map(entry=><ProjectCard entry={entry}/>)}</div></Base>

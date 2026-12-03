@@ -1,0 +1,4 @@
+---
+const {entry}=Astro.props;
+---
+<article class="article-row" data-category={entry.data.category} data-tags={JSON.stringify(entry.data.tags)}><time class="meta" datetime={entry.data.date.toISOString()}>{entry.data.date.toISOString().slice(0,10)}</time><div><a href={`/blog/${entry.id}/`}><h3>{entry.data.title}</h3><p>{entry.data.description}</p></a></div><div class="tags"><span>{entry.data.category}</span></div></article>
