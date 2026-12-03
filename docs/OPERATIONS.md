@@ -49,3 +49,14 @@ Settings → Pages → Source는 GitHub Actions입니다. master 변경과 수�
 ## 공개 전 검토
 
 수치와 기간의 근거, 회사 내부 정보 포함 여부, 이미지 공개 권한, 모바일 읽기, 링크, 검색 결과를 확인합니다. 콘텐츠는 코드와 함께 버전 관리됩니다. npm 의존성 업데이트 시 check/build를 다시 실행하세요.
+
+
+## 보안 보강 후 운영
+
+- 관리자 도구는 같은 사이트의 `/admin/vendor/decap-cms.js`에서 실행합니다. 빌드와 브라우저가 각각 SHA-384를 검증합니다. 버전 변경 시 `scripts/prepare-cms.mjs`와 `public/admin/init.js`의 해시를 함께 검토·갱신합니다.
+- 관리자 CSP는 외부 스크립트와 인라인 스크립트를 금지합니다. 임의 스크립트를 삽입하지 마세요.
+- OAuth는 PKCE와 호스트 한정 보안 쿠키를 사용합니다. 10분 넘게 열린 로그인 창은 닫고 다시 로그인하세요.
+- Worker 코드 변경은 별도 Cloudflare 배포가 필요합니다. GitHub Pages 배포는 Worker 코드를 배포하지 않습니다.
+- Cloudflare Worker 설정의 호출 로그 포함은 꺼둡니다. 코드에서도 URL, 인증 코드, 토큰, 비밀키를 로그에 남기지 않습니다.
+- GitHub/Cloudflare 2단계 인증 또는 패스키는 계정 소유자가 직접 설정합니다. OAuth 토큰은 `public_repo` 범위이며 블로그 저장소 하나에만 제한되지 않습니다.
+- 의존성에 high 이상 권고가 생기면 CI가 배포를 중단합니다. 수정 버전을 확인하고 업데이트한 뒤 다시 검사합니다.
