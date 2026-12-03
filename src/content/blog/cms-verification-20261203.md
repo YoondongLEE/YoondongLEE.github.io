@@ -1,6 +1,6 @@
 ---
 title: cms-verification-20261203
-description: 관리자 작성·수정·삭제 검증용 임시 초안. 검증 후 삭제합니다.
+description: 수정 저장 검증 완료 후 삭제할 임시 초안입니다.
 date: 2026-12-03
 category: 검증
 tags:
