@@ -10,3 +10,5 @@ draft: true
 ## CMS 검증
 
 관리자 작성 기능을 확인하는 임시 초안입니다.
+
+Body update verified.
