@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>멸종위기의 대장균 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>멸종위기의 대장균 찾기</h1><p><a href="../..">SQL</a> · 프로그래머스 301651</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/301651">문제 원문</a></p><pre><code>-- 코드를 작성해주세요
+WITH RECURSIVE GENERATION_DATA AS (
+    SELECT 
+        ID,
+        PARENT_ID,
+        1 AS GENERATION
+    FROM ECOLI_DATA
+    WHERE PARENT_ID IS NULL
+    
+    UNION ALL
+    
+    SELECT
+        E.ID,
+        E.PARENT_ID,
+        G.GENERATION + 1
+    FROM ECOLI_DATA as E
+    JOIN GENERATION_DATA as G
+    ON G.ID = E.PARENT_ID
+)
+
+SELECT
+    count(*) as COUNT,
+    GENERATION
+FROM GENERATION_DATA as G
+LEFT JOIN ECOLI_DATA as E
+ON G.ID = E.PARENT_ID
+WHERE E.PARENT_ID is NULL
+GROUP BY GENERATION
+;</code></pre></main></html>

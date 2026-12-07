@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가장 빠른 문자열 타이핑 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>가장 빠른 문자열 타이핑</h1><p><a href="../..">Python</a> · SWEA 3143</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV_65wkqsb4DFAWS">문제 원문</a></p><pre><code>T = int(input())
+for tc in range(1, T+1):
+    A, B = input().split()
+
+    N = len(A)  # 문자열 길이
+    M = len(B)  # 패턴 길이
+
+    i = j = 0
+    cnt = 0  # 패턴 갯수
+    while i &lt; N:
+        if A[i] != B[j]:
+            i = i - j + 1
+            j = 0
+        else:
+            i += 1
+            j += 1
+            if j == M:
+                cnt += 1
+                j = 0
+    result = N - (M*cnt) + cnt
+    print(f&#x27;#{tc} {result}&#x27;)</code></pre></main></html>

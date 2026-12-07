@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>대장균의 크기에 따라 분류하기 2 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>대장균의 크기에 따라 분류하기 2</h1><p><a href="../..">SQL</a> · 프로그래머스 301649</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/301649">문제 원문</a></p><pre><code>-- 코드를 작성해주세요
+WITH GRADE_DATA AS(
+    SELECT ID,
+    NTILE(4) over (ORDER BY SIZE_OF_COLONY DESC) as GRADE
+    FROM ECOLI_DATA
+)
+
+SELECT ID,
+CASE WHEN GRADE = 1 THEN &#x27;CRITICAL&#x27;
+     WHEN GRADE = 2 THEN &#x27;HIGH&#x27;
+     WHEN GRADE = 3 THEN &#x27;MEDIUM&#x27;
+     WHEN GRADE = 4 THEN &#x27;LOW&#x27;
+     END COLONY_NAME
+FROM GRADE_DATA
+ORDER BY ID
+;</code></pre></main></html>

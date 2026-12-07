@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［S／W 문제해결 기본］ 7일차 － 미로1 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［S／W 문제해결 기본］ 7일차 － 미로1</h1><p><a href="../..">Python</a> · SWEA 1226</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV14vXUqAGMCFAYD">문제 원문</a></p><pre><code>from collections import deque
+testcase=10
+for tc in range(1,testcase+1):
+    ans=0
+    n=int(input())
+    arr=[list(input()) for _ in range(16)]
+    visit=[[0]*16 for _ in range(16)]
+
+    # 시작점 starty, startx 찾기
+    flag=0
+    starty,startx=0,0
+    for i in range(16):
+        for j in range(16):
+            if arr[i][j]==&#x27;2&#x27;:
+                starty,startx=i,j
+                flag=1
+                break
+        if flag==1:
+            break
+
+    visit[starty][startx]=1
+    q=deque()
+    q.append((starty,startx))
+    directy=[0,0,-1,1]
+    directx=[-1,1,0,0]
+
+    while q:
+        y,x=q.popleft()
+        for i in range(4):
+            dy=y+directy[i]
+            dx=x+directx[i]
+
+            if dy &lt; 0 or dx &lt; 0 or dy &gt; 15 or dx &gt; 15: continue  # 배열범위벗어나면 안됨
+            if arr[dy][dx]==&#x27;1&#x27;: continue # 벽이동못함
+            if visit[dy][dx]==1: continue # 재방문 금지
+
+            visit[dy][dx]=1
+            q.append((dy,dx))
+            if arr[dy][dx]==&#x27;3&#x27;:
+                ans=1
+                break
+        if ans:
+            break
+    print(f&#x27;#{tc} {ans}&#x27;)</code></pre></main></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 7． 흐름과 제어 － 반복 6 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 7． 흐름과 제어 － 반복 6</h1><p><a href="../..">Python</a> · SWEA 6242</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AWcVBCHq4qcDFAU4">문제 원문</a></p><pre><code>data = [&#x27;A&#x27;, &#x27;A&#x27;, &#x27;A&#x27;, &#x27;O&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;O&#x27;, &#x27;AB&#x27;, &#x27;AB&#x27;, &#x27;O&#x27;]
+
+A, O, B, AB = 0, 0, 0, 0
+
+for i in data:
+    if i == &#x27;A&#x27;:
+        A += 1
+    elif i == &#x27;O&#x27;:
+        O += 1
+    elif i == &#x27;B&#x27;:
+        B += 1
+    else:
+        AB += 1
+dic = {&#x27;A&#x27;:A, &#x27;O&#x27;:O, &#x27;B&#x27;:B, &#x27;AB&#x27;:AB}
+print(dic)</code></pre></main></html>

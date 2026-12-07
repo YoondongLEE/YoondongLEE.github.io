@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［S／W 문제해결 기본］ 3일차 － 회문2 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［S／W 문제해결 기본］ 3일차 － 회문2</h1><p><a href="../..">Python</a> · SWEA 1216</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV14Rq5aABUCFAYi">문제 원문</a></p><pre><code>def solve():
+    # 가장 긴 회문의 길이를 저장하는 변수
+    max_length = 1
+    # 행 순회
+    for i in range(N):
+        # 찾으려는 회문의 길이를 변경하는 반복문
+        for M in range(100, max_length, -1): # M을 찾으면 길이를 더 줄일 필요가 없음
+            # 찾으려는 회문의 길이가 결정됨
+            # 열 순회하기
+            is_find = False
+            for j in range(N-M+1):
+                for k in range(M//2):
+                    if arr[i][j+k] != arr[i][j+M-1-k]:
+                        break   # 회문이 아니니깐 검사 종료
+                # k for 문에서 break가 안걸리면 회문임
+                else:   # for문에서 break가 안걸리면 실행되는 코드
+                    # 회문 찾음
+                    is_find = True
+                    if max_length &lt; M:
+                        max_length = M
+                        break   # 옆으로 이동해서 회문이 있는지 검사 할 필요 없음
+
+            ### 열 검사
+            for j in range(N - M + 1):
+                for k in range(M // 2):
+                    if arr[j + k][i] != arr[j + M - 1 - k][i]:
+                        break  # 회문이 아니니깐 검사 종료
+                # k for 문에서 break가 안걸리면 회문임
+                else:  # for문에서 break가 안걸리면 실행되는 코드
+                    # 회문 찾음
+                    is_find = True
+                    if max_length &lt; M:
+                        max_length = M
+                        break
+            if is_find: # 길이 M짜리 회문을 찾았으면 M-1짜리는 볼필요 없음
+                break
+    return max_length
+
+T = 10
+for _ in range(T):
+    tc = int(input())
+    N = 100
+    arr = [input() for _ in range(N)]
+    result = solve()
+    print(f&#x27;#{tc} {result}&#x27;)</code></pre></main></html>

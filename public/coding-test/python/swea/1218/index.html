@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［S／W 문제해결 기본］ 4일차 － 괄호 짝짓기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［S／W 문제해결 기본］ 4일차 － 괄호 짝짓기</h1><p><a href="../..">Python</a> · SWEA 1218</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV14eWb6AAkCFAYD">문제 원문</a></p><pre><code>T = 10
+for tc in range(1, T + 1):
+    N = int(input())
+    text = input()
+    stack = []
+    for i in range(len(text)):
+        if text[i] == &#x27;{&#x27;:
+            stack.append(&#x27;{&#x27;)
+        elif text[i] == &#x27;(&#x27;:
+            stack.append(&#x27;(&#x27;)
+        elif text[i] == &#x27;[&#x27;:
+            stack.append(&#x27;[&#x27;)
+        elif text[i] == &#x27;&lt;&#x27;:
+            stack.append(&#x27;&lt;&#x27;)
+        elif text[i] == &#x27;}&#x27;:
+            if len(stack) != 0:
+                if stack[-1] == &#x27;{&#x27;:
+                    stack.pop()
+                else:
+                    stack = [0]
+            else:
+                stack = [0]
+        elif text[i] == &#x27;)&#x27;:
+            if len(stack) != 0:
+                if stack[-1] == &#x27;(&#x27;:
+                    stack.pop()
+                else:
+                    stack = [0]
+            else:
+                stack = [0]
+        elif text[i] == &#x27;]&#x27;:
+            if len(stack) != 0:
+                if stack[-1] == &#x27;[&#x27;:
+                    stack.pop()
+                else:
+                    stack = [0]
+            else:
+                stack = [0]
+        elif text[i] == &#x27;&gt;&#x27;:
+            if len(stack) != 0:
+                if stack[-1] == &#x27;&lt;&#x27;:
+                    stack.pop()
+                else:
+                    stack = [0]
+            else:
+                stack = [0]
+
+    if len(stack) == 0:
+        print(f&#x27;#{tc} 1&#x27;)
+    else:
+        print(f&#x27;#{tc} 0&#x27;)</code></pre></main></html>

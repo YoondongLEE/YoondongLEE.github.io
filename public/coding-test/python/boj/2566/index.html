@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>최댓값 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>최댓값</h1><p><a href="../..">Python</a> · 백준 2566</p><p><a href="https://www.acmicpc.net/problem/2566">문제 원문</a></p><pre><code>arr = [list(map(int, input().split())) for _ in range(9)]
+
+max_v = 0
+max_r = 0
+max_c = 0
+for r in range(9):
+    for c in range(9):
+        if max_v &lt;= arr[r][c]:
+            max_v = arr[r][c]
+            max_r = r+1
+            max_c = c+1
+
+print(max_v)
+print(max_r, max_c)</code></pre></main></html>

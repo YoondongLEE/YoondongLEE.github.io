@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>대장균의 크기에 따라 분류하기 1 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>대장균의 크기에 따라 분류하기 1</h1><p><a href="../..">SQL</a> · 프로그래머스 299307</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/299307">문제 원문</a></p><pre><code>-- 코드를 작성해주세요
+SELECT ID,
+CASE WHEN SIZE_OF_COLONY &lt;= 100 THEN &#x27;LOW&#x27;
+     WHEN SIZE_OF_COLONY &gt; 100 AND SIZE_OF_COLONY &lt;= 1000 THEN &#x27;MEDIUM&#x27;
+     WHEN SIZE_OF_COLONY &gt; 1000 THEN &#x27;HIGH&#x27;
+     END as SIZE
+FROM ECOLI_DATA
+;</code></pre></main></html>

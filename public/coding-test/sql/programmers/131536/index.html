@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>재구매가 일어난 상품과 회원 리스트 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>재구매가 일어난 상품과 회원 리스트 구하기</h1><p><a href="../..">SQL</a> · 프로그래머스 131536</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131536">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+SELECT USER_ID, PRODUCT_ID
+FROM ONLINE_SALE
+group by USER_ID, PRODUCT_ID
+having count(*) &gt; 1
+order by USER_ID, PRODUCT_ID DESC
+;</code></pre></main></html>

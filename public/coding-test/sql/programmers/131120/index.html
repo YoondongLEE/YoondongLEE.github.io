@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3월에 태어난 여성 회원 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>3월에 태어난 여성 회원 목록 출력하기</h1><p><a href="../..">SQL</a> · 프로그래머스 131120</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131120">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+SELECT MEMBER_ID, MEMBER_NAME, GENDER, DATE_FORMAT(DATE_OF_BIRTH, &#x27;%Y-%m-%d&#x27;) as DATE_OF_BIRTH
+from MEMBER_PROFILE
+where MONTH(DATE_OF_BIRTH) = 3
+and GENDER = &#x27;W&#x27;
+and TLNO is not NULL
+order by MEMBER_ID
+;</code></pre></main></html>

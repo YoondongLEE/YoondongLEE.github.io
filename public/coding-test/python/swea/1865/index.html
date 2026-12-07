@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>동철이의 일 분배 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>동철이의 일 분배</h1><p><a href="../..">Python</a> · SWEA 1865</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5LuHfqDz8DFAXc">문제 원문</a></p><pre><code>def dfs(total, row):
+    global max_v
+
+    if max_v &gt;= total:
+        return
+
+    if row == N:
+        max_v = max(max_v, total)
+        return
+
+    for col in range(N):
+        if visited[col] == 0:
+            visited[col] = 1
+            dfs(total * (arr[row][col])*0.01, row + 1)
+            visited[col] = 0
+
+
+
+T = int(input())
+for tc in range(1, T+1):
+    N = int(input())
+    arr = [list(map(int, input().split())) for _ in range(N)]
+    visited = [0] * N
+    max_v = 0
+    dfs(1, 0)
+    result = round(float(max_v) * 100, 6)
+    print(f&#x27;#{tc} {result:.6f}&#x27;)</code></pre></main></html>

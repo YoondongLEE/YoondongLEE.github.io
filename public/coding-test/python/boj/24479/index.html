@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>알고리즘 수업 － 깊이 우선 탐색 1 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>알고리즘 수업 － 깊이 우선 탐색 1</h1><p><a href="../..">Python</a> · 백준 24479</p><p><a href="https://www.acmicpc.net/problem/24479">문제 원문</a></p><pre><code>import sys
+sys.setrecursionlimit(10**5)
+
+def dfs(v):
+    global order
+    visited[v] = 1
+    order += 1
+    order_list[v-1] = order
+    for w in G[v]:
+        if visited[w] == 0:
+            dfs(w)
+
+
+N, M, R = map(int, input().split())
+G = [[] for _ in range(N+1)]
+for _ in range(M):
+    u, v = map(int, input().split())
+    G[u].append(v)
+    G[v].append(u)
+
+for graph in G:
+    graph.sort()
+
+visited = [0] * (N + 1)
+order = 0
+order_list = [0] * (N)
+dfs(R)
+
+for element in order_list:
+    print(element)</code></pre></main></html>

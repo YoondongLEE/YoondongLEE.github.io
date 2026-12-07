@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 6． 흐름과 제어 － If 5 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 6． 흐름과 제어 － If 5</h1><p><a href="../..">Python</a> · SWEA 6222</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AWcU9v3a4lgDFAU4">문제 원문</a></p><pre><code>c = input()
+
+# 대문자
+if 65 &lt;= ord(c) &lt;= 90:
+    C = ord(c) + 32
+    print(f&#x27;{c}(ASCII: {ord(c)}) =&gt; {chr(C)}(ASCII: {C})&#x27;)
+# 소문자
+elif 97 &lt;= ord(c) &lt;= 122:
+    C = ord(c) - 32
+    print(f&#x27;{c}(ASCII: {ord(c)}) =&gt; {chr(C)}(ASCII: {C})&#x27;)
+else:
+    print(c)
+</code></pre></main></html>

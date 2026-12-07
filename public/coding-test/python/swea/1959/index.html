@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두 개의 숫자열 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>두 개의 숫자열</h1><p><a href="../..">Python</a> · SWEA 1959</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5PpoFaAS4DFAUq">문제 원문</a></p><pre><code>T = int(input())
+for tc in range(1, T+1):
+    N, M = map(int, input().split())
+    A = list(map(int, input().split()))
+    B = list(map(int, input().split()))
+
+    minus = abs(N-M)
+
+    max_v = 0
+    if N &lt; M:
+        for j in range(minus+1):
+            sum = 0
+            for i in range(N):
+                sum += A[i] * B[j+i]
+            if max_v &lt; sum:
+                max_v = sum
+    else:
+        for j in range(minus+1):
+            sum = 0
+            for i in range(M):
+                sum += A[i+j] * B[i]
+            if max_v &lt; sum:
+                max_v = sum
+
+    print(f&#x27;#{tc}&#x27;, max_v)</code></pre></main></html>

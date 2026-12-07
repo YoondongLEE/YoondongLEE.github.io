@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>재귀함수가 뭔가요？ · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>재귀함수가 뭔가요？</h1><p><a href="../..">Python</a> · 백준 17478</p><p><a href="https://www.acmicpc.net/problem/17478">문제 원문</a></p><pre><code>
+N = int(input())
+
+def what(cnt):
+    print(f&#x27;{&quot;____&quot;*cnt}&quot;재귀함수가 뭔가요?&quot;&#x27;)
+    if cnt == N:
+        print(f&#x27;{&quot;____&quot;*cnt}&quot;재귀함수는 자기 자신을 호출하는 함수라네&quot;&#x27;)
+        print(f&#x27;{&quot;____&quot; * cnt}라고 답변하였지.&#x27;)
+        return
+    print(f&#x27;{&quot;____&quot;*cnt}&quot;잘 들어보게. 옛날옛날 한 산 꼭대기에 이세상 모든 지식을 통달한 선인이 있었어.&#x27;)
+    print(f&#x27;{&quot;____&quot;*cnt}마을 사람들은 모두 그 선인에게 수많은 질문을 했고, 모두 지혜롭게 대답해 주었지.&#x27;)
+    print(f&#x27;{&quot;____&quot;*cnt}그의 답은 대부분 옳았다고 하네. 그런데 어느 날, 그 선인에게 한 선비가 찾아와서 물었어.&quot;&#x27;)
+    what(cnt + 1)
+    print(f&#x27;{&quot;____&quot;*cnt}라고 답변하였지.&#x27;)
+
+print(&#x27;어느 한 컴퓨터공학과 학생이 유명한 교수님을 찾아가 물었다.&#x27;)
+what(0)</code></pre></main></html>

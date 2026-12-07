@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>베스트앨범 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>베스트앨범</h1><p><a href="../..">Python</a> · 프로그래머스 42579</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42579">문제 원문</a></p><pre><code>def solution(genres, plays):
+    answer = []
+    genre_sum = {}
+    songs = {}
+    for i in range(len(genres)):
+        if genres[i] not in genre_sum:
+            genre_sum[genres[i]] = plays[i]
+        else:
+            genre_sum[genres[i]] += plays[i]
+
+        genre = genres[i]
+        if genre not in songs:
+            songs[genre] = []
+
+        songs[genre].append((plays[i], i))
+    genre_sum = sorted(genre_sum, key=genre_sum.get, reverse=True)
+    for genre in genre_sum:
+        songs[genre].sort(key=lambda x: (-x[0], x[1]))
+        for i in range(min(2, len(songs[genre]))):
+            answer.append(songs[genre][i][1])
+
+    return answer</code></pre></main></html>

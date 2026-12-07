@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>특정 기간동안 대여 가능한 자동차들의 대여비용 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>특정 기간동안 대여 가능한 자동차들의 대여비용 구하기</h1><p><a href="../..">SQL</a> · 프로그래머스 157339</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/157339">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+SELECT c.CAR_ID,
+c.CAR_TYPE,
+FLOOR(c.DAILY_FEE * 30 * (100 - p.DISCOUNT_RATE) / 100) AS FEE
+FROM CAR_RENTAL_COMPANY_CAR as c
+JOIN CAR_RENTAL_COMPANY_DISCOUNT_PLAN as p
+    ON c.CAR_TYPE = p.CAR_TYPE
+    AND p.DURATION_TYPE = &#x27;30일 이상&#x27;
+WHERE c.CAR_TYPE IN (&#x27;세단&#x27;, &#x27;SUV&#x27;)
+    AND NOT EXISTS(
+    SELECT 1
+    FROM CAR_RENTAL_COMPANY_RENTAL_HISTORY as h
+    WHERE c.CAR_ID = h.CAR_ID
+    AND h.START_DATE &lt;= &#x27;2022-11-30&#x27;
+    AND h.END_DATE &gt;= &#x27;2022-11-01&#x27;
+)
+AND FLOOR(c.DAILY_FEE * 30 * (100 - p.DISCOUNT_RATE) / 100) &gt;= 500000
+AND FLOOR(c.DAILY_FEE * 30 * (100 - p.DISCOUNT_RATE) / 100) &lt; 2000000
+ORDER BY FEE DESC, c.CAR_TYPE ASC, c.CAR_ID DESC
+;</code></pre></main></html>

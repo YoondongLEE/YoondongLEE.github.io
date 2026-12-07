@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［S／W 문제해결 응용］ 1일차 － 단순 2진 암호코드 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［S／W 문제해결 응용］ 1일차 － 단순 2진 암호코드</h1><p><a href="../..">Python</a> · SWEA 1240</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV15FZuqAL4CFAYD">문제 원문</a></p><pre><code>code_num = [&#x27;0001101&#x27;, &#x27;0011001&#x27;, &#x27;0010011&#x27;, &#x27;0111101&#x27;, &#x27;0100011&#x27;,
+            &#x27;0110001&#x27;, &#x27;0101111&#x27;, &#x27;0111011&#x27;, &#x27;0110111&#x27;, &#x27;0001011&#x27;]
+
+T = int(input())
+for tc in range(1, T+1):
+    N, M = map(int, input().split())
+    arr = [list(map(int, input())) for _ in range(N)]
+
+    # 바코드 한줄만 긁어오기
+    end_r = end_c = 0
+    for r in range(N-1, -1, -1):
+        for c in range(M-1, -1, -1):
+            if arr[r][c] == 1:
+                end_r = r
+                end_c = c
+                break
+        if end_r != 0:
+            break
+    code = &#x27;&#x27;.join(map(str, arr[end_r][end_c-55:end_c+1]))
+
+    total = 0
+    number = []
+    for i in range(0, 56, 7):
+        bit = code[i:i+7]
+        num = code_num.index(bit)
+        number.append(int(num))
+        # 홀수 자릿 수일 때
+        if i % 2 == 0:
+            total += num * 3
+
+        else:
+            total += num
+
+    if total % 10 != 0:
+        result = 0
+    else:
+        result = sum(number)
+
+    print(f&#x27;#{tc}&#x27;, result)</code></pre></main></html>

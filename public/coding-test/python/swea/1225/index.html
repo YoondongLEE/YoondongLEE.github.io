@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［S／W 문제해결 기본］ 7일차 － 암호생성기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［S／W 문제해결 기본］ 7일차 － 암호생성기</h1><p><a href="../..">Python</a> · SWEA 1225</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV14uWl6AF0CFAYD">문제 원문</a></p><pre><code>from collections import deque
+&#x27;&#x27;&#x27;
+8개의 숫자 중에서
+while 반복을 통해 
+맨 앞의 값을 순서에 맞게 1~5를 빼주고,
+뺀 값을 맨 뒤로 복사(append)한 뒤
+맨 앞에서 제거(popleft) 함 
+&#x27;&#x27;&#x27;
+def my_deque(arr):
+    while True:         # 가장 앞의 수가 0보다 작을때 까지 1~5 빼기 반복
+        for i in range(1, 6):       # 1 부터 5까지 증가하면서 감소하기 때문에 for문 이용
+            arr[0] -= i             # 가장 첫번째 수를 i만큼 감소
+
+            # i를 뺀 가장 앞의 수가 0보다 큰 경우
+            if arr[0] &gt; 0:
+                arr.append(arr[0])      # 맨 뒤에다가 맨 앞에 값 복사(아직 맨 앞 값 제거안함)
+                arr.popleft()           # 맨 앞의 값 삭제
+            # i를 뺀 가장 앞의 수가 0보다 작거나 같은 경우
+            else:
+                arr[0] = 0  # 0으로 바꿔주고
+                arr.append(arr[0])  # 맨 뒤에 0으로 바꿔준 값 복사(아직 맨 앞 값 제거안함)
+                arr.popleft()  # 맨 앞의 0값 제거
+                return  # 0보다 작아졌기 때문에 프로그램(함수) 종료
+
+            # 그 다음 값 i+=1 해서 과정 반복
+
+
+T = 10      # 10개의 테스트 케이스 지정
+for tc in range(1, T + 1):  # 테스트 케이스만큼 반복
+    tc = int(input())   # tc : 해당 테스트 케이스 입력
+    arr = list(map(int, input().split()))   # arr : 8개의 정수 데이터 입력
+    arr = deque(arr)    # arr : 입력받은 데이터를 deque 자료형으로 변경
+
+    my_deque(arr)       # 함수 실행
+
+    # 출력
+    print(f&#x27;#{tc}&#x27;, end=&#x27; &#x27;)
+    for ele in arr:
+        print(ele, end=&#x27; &#x27;)
+    print()</code></pre></main></html>

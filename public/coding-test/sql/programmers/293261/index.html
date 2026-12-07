@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>물고기 종류 별 대어 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>물고기 종류 별 대어 찾기</h1><p><a href="../..">SQL</a> · 프로그래머스 293261</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/293261">문제 원문</a></p><pre><code>SELECT i.ID,
+       n.FISH_NAME,
+       i.LENGTH
+FROM FISH_INFO i
+JOIN FISH_NAME_INFO n
+  ON i.FISH_TYPE = n.FISH_TYPE
+WHERE i.LENGTH = (
+    SELECT MAX(LENGTH)
+    FROM FISH_INFO
+    WHERE FISH_TYPE = i.FISH_TYPE
+)
+ORDER BY i.ID;</code></pre></main></html>

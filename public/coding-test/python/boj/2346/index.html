@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>풍선 터뜨리기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>풍선 터뜨리기</h1><p><a href="../..">Python</a> · 백준 2346</p><p><a href="https://www.acmicpc.net/problem/2346">문제 원문</a></p><pre><code>import sys
+from collections import deque
+
+q = deque()
+N = int(input())
+
+arr = list(map(int, input().split()))
+for i in range(N):
+    q.append((i + 1, arr[i]))
+
+result = []
+while q:
+    result.append(q[0][0])
+    memo = q[0][1]
+    if memo &lt; 0:
+        move = -memo
+    else:
+        move = -memo + 1
+    q.popleft()
+    q.rotate(move)
+    
+print(*result)</code></pre></main></html>

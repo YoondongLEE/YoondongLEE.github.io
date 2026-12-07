@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［S／W 문제해결 기본］ 2일차 － Ladder1 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［S／W 문제해결 기본］ 2일차 － Ladder1</h1><p><a href="../..">Python</a> · SWEA 1210</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV14ABYKADACFAYh">문제 원문</a></p><pre><code>for tc in range(1, 11):
+    # arr = [list(map(int, input().split())) for _ in range(N)]
+    N = int(input())
+    # input 데이터를 한줄씩 빈리스트에 저장
+    arr = []
+    for _ in range(100):
+        lst = list(map(int, input().split()))
+        arr.append(lst)
+
+    # 시작지점 2가 입력된 행, 열 찾아서 저장
+    r = c = 0
+    for i in range(100):
+        if arr[99][i] == 2:
+            r, c = 99, i
+            break
+
+    while r != 0:
+        if c &gt; 0 and arr[r][c - 1] == 1:      # 왼쪽에 길이 있는지
+            while c &gt; 0 and arr[r][c - 1] == 1:
+                c -= 1
+            r -= 1
+        elif c &lt; 99 and arr[r][c + 1] == 1:    # 오른쪽에 길이 있는지
+            while c &lt; 99 and arr[r][c + 1] == 1:
+                c += 1
+            r -= 1
+        else:                      # 위로 가자
+            r -= 1
+
+    print(f&#x27;#{tc} {c}&#x27;)</code></pre></main></html>

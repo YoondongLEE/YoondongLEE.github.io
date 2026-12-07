@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［파이썬 프로그래밍 기초（2） 파이썬의 기본 응용］ 2． 자료구조 －리스트， 튜플 14 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［파이썬 프로그래밍 기초（2） 파이썬의 기본 응용］ 2． 자료구조 －리스트， 튜플 14</h1><p><a href="../..">Python</a> · SWEA 6290</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AWcV6cMq5KMDFAU4">문제 원문</a></p><pre><code>dicBase = ((&#x27;가&#x27;, &#x27;깋&#x27;), (&#x27;나&#x27;, &#x27;닣&#x27;), (&#x27;다&#x27;, &#x27;딯&#x27;), (&#x27;라&#x27;, &#x27;맇&#x27;), (&#x27;마&#x27;, &#x27;밓&#x27;), (&#x27;바&#x27;, &#x27;빟&#x27;), (&#x27;사&#x27;, &#x27;싷&#x27;),
+
+           (&#x27;아&#x27;, &#x27;잏&#x27;), (&#x27;자&#x27;, &#x27;짛&#x27;), (&#x27;차&#x27;, &#x27;칳&#x27;), (&#x27;카&#x27;, &#x27;킿&#x27;), (&#x27;타&#x27;, &#x27;팋&#x27;), (&#x27;파&#x27;, &#x27;핗&#x27;), (&#x27;하&#x27;, &#x27;힣&#x27;))
+
+inputWord = [&#x27;막&#x27;, &#x27;부모님&#x27;, &#x27;비용&#x27;, &#x27;비행기&#x27;, &#x27;원래&#x27;, &#x27;처리&#x27;, &#x27;최초&#x27;, &#x27;꼴&#x27;, &#x27;좀&#x27;, &#x27;들다&#x27;, &#x27;싶다&#x27;,
+
+             &#x27;수출&#x27;, &#x27;계시다&#x27;, &#x27;다&#x27;, &#x27;뒤&#x27;, &#x27;듣다&#x27;, &#x27;함께&#x27;, &#x27;아이&#x27;, &#x27;무척&#x27;, &#x27;보이다&#x27;, &#x27;가지다&#x27;, &#x27;그&#x27;,
+
+             &#x27;자르다&#x27;, &#x27;데리다&#x27;, &#x27;마리&#x27;, &#x27;개&#x27;, &#x27;정도&#x27;, &#x27;옳다&#x27;, &#x27;놀이&#x27;, &#x27;뜨겁다&#x27;]
+
+result = [
+    [word for word in inputWord if word and start &lt;= word[0] &lt;= end]
+    for start, end in dicBase
+]
+
+print(result)</code></pre></main></html>

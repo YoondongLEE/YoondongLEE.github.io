@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>삼각형 외우기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>삼각형 외우기</h1><p><a href="../..">Python</a> · 백준 10101</p><p><a href="https://www.acmicpc.net/problem/10101">문제 원문</a></p><pre><code>a = int(input())
+b = int(input())
+c = int(input())
+
+if a == b == c == 60:
+    result = &#x27;Equilateral&#x27;
+elif a + b + c == 180:
+    if a == b or b == c or c == a:
+        result = &#x27;Isosceles&#x27;
+    elif a != b and b != c and c != a:
+        result = &#x27;Scalene&#x27;
+elif a + b + c != 180:
+    result = &#x27;Error&#x27;
+
+print(result)</code></pre></main></html>

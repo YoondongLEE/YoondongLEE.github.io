@@ -1,0 +1,190 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>상호의 배틀필드 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>상호의 배틀필드</h1><p><a href="../..">Python</a> · SWEA 1873</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5LyE7KD2ADFAXc">문제 원문</a></p><pre><code># 탱크 이동 액션
+def tank_act(act):
+    global sr
+    global sc
+    dr = [0, 1, 0, -1]
+    dc = [1, 0, -1, 0]
+    # Up 일 때
+    if act == &#x27;U&#x27;:
+        # 위 방향이 평지일 때만 이동
+        if 0 &lt;= sr + dr[3]:
+            if area[sr+dr[3]][sc+dc[3]] == &#x27;.&#x27;:
+                # 지금 위치 평지로 바꾸고
+                area[sr][sc] = &#x27;.&#x27;
+                # 위에가 맵 안이면 이동
+                sr += dr[3]
+                sc += dc[3]
+        # 갱신된 위치 탱크 방향 변경
+        area[sr][sc] = &#x27;^&#x27;
+    # Down 일 때
+    elif act == &#x27;D&#x27;:
+        if sr + dr[1] &lt; H:
+            # 아래 방향이 평지일 때만 이동
+            if area[sr + dr[1]][sc+dc[1]] == &#x27;.&#x27;:
+                # 지금 위치 평지로 바꾸고
+                area[sr][sc] = &#x27;.&#x27;
+                # 아래가 맵 안이면 이동
+                sr += dr[1]
+                sc += dc[1]
+        # 갱신된 위치 탱크 방향 변경
+        area[sr][sc] = &#x27;v&#x27;
+    # Left 일 때
+    elif act == &#x27;L&#x27;:
+        if 0 &lt;= sc + dc[2]:
+        # 왼쪽 방향이 평지일 때만 이동
+            if area[sr + dr[2]][sc+dc[2]] == &#x27;.&#x27;:
+                # 지금 위치 평지로 바꾸고
+                area[sr][sc] = &#x27;.&#x27;
+                # 아래가 맵 안이면 이동
+                sr += dr[2]
+                sc += dc[2]
+        # 갱신된 위치 탱크 방향 변경
+        area[sr][sc] = &#x27;&lt;&#x27;
+    # Right 일 때
+    elif act == &#x27;R&#x27;:
+        if sc + dc[0] &lt; W:
+        # 오른쪽 방향이 평지일 때만 이동
+            if area[sr + dr[0]][sc + dc[0]] == &#x27;.&#x27;:
+                # 지금 위치 평지로 바꾸고
+                area[sr][sc] = &#x27;.&#x27;
+                # 아래가 맵 안이면 이동
+                sr += dr[0]
+                sc += dc[0]
+        # 갱신된 위치 탱크 방향 변경
+        area[sr][sc] = &#x27;&gt;&#x27;
+
+# 포탄 발사 함수
+def tank_shoot(act):
+    global sr
+    global sc
+    dr = [0, 1, 0, -1]
+    dc = [1, 0, -1, 0]
+
+    # 현재 바라보고 있는 방향이 위 면
+    if area[sr][sc] == &#x27;^&#x27;:
+        nr = sr
+        nc = sc
+        i = 0
+        flag = True
+        # 평지나, 물 일 때만 이동
+        while flag:
+            i += 1
+            # 포탄 이동
+            if 0 &lt;= sr + dr[3]*i:
+                nr = sr + dr[3] * i
+                nc = sc + dc[3] * i
+                # 강철벽 만나면 중지
+                if area[nr][nc] == &#x27;#&#x27;:
+                    break
+                # 벽돌벽 만나면 중지하고 평지로 변경
+                if area[nr][nc] == &#x27;*&#x27;:
+                    area[nr][nc] = &#x27;.&#x27;
+                    break
+            # 맵 나갈라하면 정지
+            else:
+                break
+
+    # 현재 바라보고 있는 방향이 아래 면
+    elif area[sr][sc] == &#x27;v&#x27;:
+        nr = sr
+        nc = sc
+        i = 0
+        flag = True
+        # 평지나, 물 일 때만 이동
+        while flag:
+            i += 1
+            # 포탄 이동
+            if sr + dr[1]*i &lt; H:
+                nr = sr + dr[1] * i
+                nc = sc + dc[1] * i
+                # 강철벽 만나면 중지
+                if area[nr][nc] == &#x27;#&#x27;:
+                    break
+                # 벽돌벽 만나면 중지하고 평지로 변경
+                if area[nr][nc] == &#x27;*&#x27;:
+                    area[nr][nc] = &#x27;.&#x27;
+                    break
+            # 맵 나갈라하면 정지
+            else:
+                break
+
+    # 현재 바라보고 있는 방향이 오른쪽이면
+    elif area[sr][sc] == &#x27;&gt;&#x27;:
+        nr = sr
+        nc = sc
+        i = 0
+        flag = True
+        # 평지나, 물 일 때만 이동
+        while flag:
+            i += 1
+            # 포탄 이동
+            if sc + dc[0]*i &lt; W:
+                nr = sr + dr[0] * i
+                nc = sc + dc[0] * i
+                # 강철벽 만나면 중지
+                if area[nr][nc] == &#x27;#&#x27;:
+                    break
+                # 벽돌벽 만나면 중지하고 평지로 변경
+                if area[nr][nc] == &#x27;*&#x27;:
+                    area[nr][nc] = &#x27;.&#x27;
+                    break
+            # 맵 나갈라하면 정지
+            else:
+                break
+
+    # 현재 바라보고 있는 방향이 왼쪽이면
+    elif area[sr][sc] == &#x27;&lt;&#x27;:
+        nr = sr
+        nc = sc
+        i = 0
+        flag = True
+        # 평지나, 물 일 때만 이동
+        while flag:
+            i += 1
+            # 포탄 이동
+            if 0 &lt;= sc + dc[2]*i:
+                nr = sr + dr[2] * i
+                nc = sc + dc[2] * i
+                # 강철벽 만나면 중지
+                if area[nr][nc] == &#x27;#&#x27;:
+                    break
+                # 벽돌벽 만나면 중지하고 평지로 변경
+                if area[nr][nc] == &#x27;*&#x27;:
+                    area[nr][nc] = &#x27;.&#x27;
+                    break
+            # 맵 나갈라하면 정지
+            else:
+                break
+
+T = int(input())
+for tc in range(1, T+1):
+    H, W = map(int, input().split())
+    area = [list(map(str, input())) for _ in range(H)]
+    N = int(input())
+    action = input()
+
+    # 탱크 찾기
+    sr = sc = 0
+    for r in range(H):
+        for c in range(W):
+            if area[r][c] in (&#x27;^&#x27;, &#x27;v&#x27;, &#x27;&lt;&#x27;, &#x27;&gt;&#x27;):
+               sr = r
+               sc = c
+               break
+        if sr != 0:
+            break
+
+    # 액션 진행
+    for act in action:
+        # shoot 일 때
+        if act == &#x27;S&#x27;:
+            tank_shoot(act)
+        # 이동 액션일 때
+        else:
+            tank_act(act)
+
+    print(f&#x27;#{tc}&#x27;, end=&#x27; &#x27;)
+
+    for lst in area:
+        result = lst
+        print(&#x27;&#x27;.join(result))</code></pre></main></html>

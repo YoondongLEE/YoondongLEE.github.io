@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>그룹별 조건에 맞는 식당 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>그룹별 조건에 맞는 식당 목록 출력하기</h1><p><a href="../..">SQL</a> · 프로그래머스 131124</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131124">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+SELECT m.MEMBER_NAME,
+       r.REVIEW_TEXT,
+       r.REVIEW_DATE
+FROM REST_REVIEW as r
+JOIN MEMBER_PROFILE as m
+    ON r.MEMBER_ID = m.MEMBER_ID
+WHERE r.MEMBER_ID IN (
+    SELECT MEMBER_ID
+    FROM REST_REVIEW
+    GROUP BY MEMBER_ID
+    HAVING count(*) = (
+        SELECT count(*)
+        FROM REST_REVIEW
+        GROUP BY MEMBER_ID
+        ORDER BY count(*) DESC
+        LIMIT 1
+    )
+)
+ORDER BY r.REVIEW_DATE, r.REVIEW_TEXT</code></pre></main></html>

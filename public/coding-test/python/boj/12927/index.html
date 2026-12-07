@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>배수 스위치 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>배수 스위치</h1><p><a href="../..">Python</a> · 백준 12927</p><p><a href="https://www.acmicpc.net/problem/12927">문제 원문</a></p><pre><code>temp = input()
+lamp = [0]
+for l in temp:
+    if l == &#x27;Y&#x27;:
+        lamp.append(1)
+    else:
+        lamp.append(0)
+
+N = len(lamp)
+cnt = 0
+for i in range(1, N):
+    if lamp[i] == 1:
+        cnt += 1
+        k = 1
+        while i*k &lt; N:
+            lamp[i*k] = 1 - lamp[i*k]
+            k += 1
+
+if lamp[1:] == [0]*(N-1):
+    print(cnt)
+else:
+    print(0)</code></pre></main></html>

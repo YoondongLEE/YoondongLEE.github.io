@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오프라인／온라인 판매 데이터 통합하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>오프라인／온라인 판매 데이터 통합하기</h1><p><a href="../..">SQL</a> · 프로그래머스 131537</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131537">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+SELECT *
+FROM (
+    SELECT SALES_DATE, PRODUCT_ID, USER_ID, SALES_AMOUNT
+    FROM ONLINE_SALE
+    
+    UNION ALL
+    
+    SELECT SALES_DATE, PRODUCT_ID, NULL, SALES_AMOUNT
+    FROM OFFLINE_SALE
+) as s
+WHERE SALES_DATE BETWEEN &#x27;2022-03-01&#x27; AND &#x27;2022-03-31&#x27;
+ORDER BY SALES_DATE, PRODUCT_ID, USER_ID
+;</code></pre></main></html>

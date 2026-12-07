@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5월 식품들의 총매출 조회하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>5월 식품들의 총매출 조회하기</h1><p><a href="../..">SQL</a> · 프로그래머스 131117</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131117">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+SELECT p.PRODUCT_ID, p.PRODUCT_NAME,
+    sum(p.PRICE * o.AMOUNT) as TOTAL_SALES
+FROM FOOD_PRODUCT as p
+JOIN FOOD_ORDER as o
+    ON p.PRODUCT_ID = o.PRODUCT_ID
+WHERE o.PRODUCE_DATE &gt;= &#x27;2022-05-01&#x27;
+    AND o.PRODUCE_DATE &lt; &#x27;2022-06-01&#x27;
+GROUP BY p.PRODUCT_ID
+ORDER BY TOTAL_SALES DESC, p.PRODUCT_ID
+;</code></pre></main></html>

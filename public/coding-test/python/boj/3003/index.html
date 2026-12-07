@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>킹， 퀸， 룩， 비숍， 나이트， 폰 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>킹， 퀸， 룩， 비숍， 나이트， 폰</h1><p><a href="../..">Python</a> · 백준 3003</p><p><a href="https://www.acmicpc.net/problem/3003">문제 원문</a></p><pre><code>a = input().split()
+
+target = [&#x27;1&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;2&#x27;, &#x27;2&#x27;, &#x27;8&#x27;]
+
+result = [&#x27;0&#x27;] * 6
+for i in range(len(a)):
+    result[i] = int(target[i]) - int(a[i])
+print(*result)</code></pre></main></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기능개발 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>기능개발</h1><p><a href="../..">Python</a> · 프로그래머스 42586</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42586">문제 원문</a></p><pre><code>def solution(progresses, speeds):
+    answer = []
+    s = 0
+
+    while s &lt; len(progresses):
+        # 하루 작업
+        for i in range(len(progresses)):
+            progresses[i] += speeds[i]
+
+        # 배포 가능한 작업 확인
+        result = 0
+        while s &lt; len(progresses) and progresses[s] &gt;= 100:
+            result += 1
+            s += 1
+
+        if result &gt; 0:  
+            answer.append(result)
+
+    return answer</code></pre></main></html>

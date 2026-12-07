@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>단어 공부 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>단어 공부</h1><p><a href="../..">Python</a> · 백준 1157</p><p><a href="https://www.acmicpc.net/problem/1157">문제 원문</a></p><pre><code>word = input().upper()
+word_list = list(set(word))
+
+cnt = []
+for i in word_list:
+    count = word.count
+    cnt.append(count(i))
+
+if cnt.count(max(cnt)) &gt; 1:
+    result = &#x27;?&#x27;
+else:
+    result = word_list[cnt.index(max(cnt))]
+print(result)</code></pre></main></html>

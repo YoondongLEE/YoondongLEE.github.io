@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［S／W 문제해결 기본］ 3일차 － 회문1 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［S／W 문제해결 기본］ 3일차 － 회문1</h1><p><a href="../..">Python</a> · SWEA 1215</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV14QpAaAAwCFAYi">문제 원문</a></p><pre><code>T = 10
+for tc in range(1, T + 1):
+    N = 8
+    M = int(input())
+    arr = [input() for _ in range(8)]
+
+    cnt = 0
+    for r in range(N):
+        for c in range(N - M + 1):
+            for k in range(M // 2):
+                if arr[r][c + k] != arr[r][c + M - 1 - k]:
+                    break
+            else:
+                cnt += 1
+            for k in range(M // 2):
+                if arr[c + k][r] != arr[c + M - 1 - k][r]:
+                    break
+            else:
+                cnt += 1
+    print(f&#x27;#{tc} {cnt}&#x27;)</code></pre></main></html>

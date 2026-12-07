@@ -1,0 +1,63 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N－Queen · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>N－Queen</h1><p><a href="../..">Python</a> · SWEA 2806</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV7GKs06AU0DFAXB">문제 원문</a></p><pre><code>def check(row, col):
+    # 1. 같은 열에 놓은 적이 있는가
+    for i in range(row):
+        if visited[i][col]:
+            return False
+
+    # 2. 왼쪽 대각선 (\)
+    i, j = row - 1, col - 1
+    while i &gt;= 0 and j &gt;= 0:
+        if visited[i][j]:
+            return False
+        i -= 1
+        j -= 1
+
+    # 3. 오른쪽 대각선 (/)
+    i, j = row - 1, col + 1
+    while i &gt;= 0 and j &lt; N:
+        if visited[i][j]:
+            return False
+        i -= 1
+        j += 1
+
+    return True
+
+
+# 백트래킹을 사용하여 N-Queen 문제를 해결하는 함수
+def dfs(row):
+    global answer
+    # 모든 행에 퀸을 성공적으로 배치한 경우
+    if row == N:  # 모두 놓으면 성공한 케이스
+        answer += 1  # 가능한 배치 방법 1개 추가
+        return
+
+    # 후보군 : N개의 열
+    # 현재 행에서 모든 열을 탐색
+    for col in range(N):
+        # 가지치기 : 유망하지 않은 케이스는 확인하지 않겠다
+        if check(row, col) is False:
+            continue  # 놓을 수 없으면 다음 열로 이동
+
+        # 퀸을 (row, col)에 배치
+        visited[row][col] = 1
+        # 다음 행(row + 1)으로 이동하여 탐색 (재귀 호출)
+        dfs(row + 1)
+        # 백트래킹 : (row, col)에서 퀸을 제거하여 원래 상태로 복구
+        visited[row][col] = 0
+
+
+T = int(input())
+for tc in range(1, T+1):
+
+    # 체스판 크기 (N x N)
+    N = int(input())
+
+    # 퀸이 놓여 있는지 여부를 기록하는 배열 (0 : 비어있음, 1 : 퀸 있음)
+    visited = [[0] * N for _ in range(N)]
+
+    # 가능한 퀸 배치 방법의 개수를 저장하는 변수
+    answer = 0  # 가능한 정답 수
+
+    # DFS 탐색 시작 (첫 번째 행부터 시작)
+    dfs(0)
+    print(f&#x27;#{tc}&#x27;, answer)</code></pre></main></html>

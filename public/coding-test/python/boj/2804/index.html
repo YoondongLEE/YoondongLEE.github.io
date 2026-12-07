@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>크로스워드 만들기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>크로스워드 만들기</h1><p><a href="../..">Python</a> · 백준 2804</p><p><a href="https://www.acmicpc.net/problem/2804">문제 원문</a></p><pre><code>A, B = map(str, input().split())
+
+N = len(A)
+M = len(B)
+row = col = 0
+matrix = [[&#x27;.&#x27;] * N for _ in range(M)]
+
+flag = 0
+# B의 값 순서대로 탐색
+for j in range(N):
+    # A값 하나씩 비교
+    for i in range(M):
+        # 찾으면 A 인덱스 값 col 저장
+        if B[i] == A[j]:
+            col = j
+            row = i
+            flag = 1
+            break
+    if flag == 1:
+        break
+
+for i in range(N):
+    matrix[row][i] = A[i]
+
+for j in range(M):
+    matrix[j][col] = B[j]
+
+for lst in matrix:
+    print(&#x27;&#x27;.join(lst))</code></pre></main></html>

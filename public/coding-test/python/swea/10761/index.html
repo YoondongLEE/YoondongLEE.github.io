@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>신뢰 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>신뢰</h1><p><a href="../..">Python</a> · SWEA 10761</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AXSVc1TqEAYDFAQT">문제 원문</a></p><pre><code>T = int(input())
+for tc in range(1, T+1):
+    command = input().split()[1:]   # N제거 후 저장
+    pos = [1, 1]    # B, O 로봇 위치
+
+    # 눌러야 할 버튼 리스트
+    B = []
+    O = []
+    for i in range(len(command)):
+        if command[i] == &#x27;B&#x27;:
+            B.append(int(command[i+1]))
+        elif command[i] == &#x27;O&#x27;:
+            O.append(int(command[i+1]))
+
+    # command 없어질 때까지 반복, 조건문으로 일치할 경우 command와 리스트 pop으로 제거
+    time = 0
+    while command:
+        if command[0] == &#x27;B&#x27;:
+            if pos[0] &lt; B[0]:
+                pos[0] += 1
+            elif pos[0] &gt; B[0]:
+                pos[0] -= 1
+            elif pos[0] == B[0]:
+                command.pop(0)
+                command.pop(0)
+                B.pop(0)
+
+            if len(O) != 0:
+                if pos[1] &lt; O[0]:
+                    pos[1] += 1
+                elif pos[1] &gt; O[0]:
+                    pos[1] -= 1
+
+        elif command[0] == &#x27;O&#x27;:
+            if pos[1] &lt; O[0]:
+                pos[1] += 1
+            elif pos[1] &gt; O[0]:
+                pos[1] -= 1
+            elif pos[1] == O[0]:
+                command.pop(0)
+                command.pop(0)
+                O.pop(0)
+
+            if len(B) != 0:
+                if pos[0] &lt; B[0]:
+                    pos[0] += 1
+                elif pos[0] &gt; B[0]:
+                    pos[0] -= 1
+
+        time += 1
+    print(f&#x27;#{tc}&#x27;, time)</code></pre></main></html>

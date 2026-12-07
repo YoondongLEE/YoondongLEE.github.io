@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사각형 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>사각형 찾기</h1><p><a href="../..">Python</a> · SWEA 11039</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AXX1q4HKp9oDFAST">문제 원문</a></p><pre><code>T = int(input())
+
+dr = [0, 1, 0, -1]
+dc = [1, 0, -1, 0]
+
+for tc in range(1, T+1):
+    N = int(input())
+    arr = [list(map(int, input().split())) for _ in range(N)]
+
+    # 사각형 첫번째 위치 찾기
+    max_val = 0
+    for r in range(N):
+        for c in range(N):
+            if arr[r][c] == 1:
+                width = height = 0
+                i = j = 0
+                while (r+i &lt; N) and (arr[r+i][c] == 1):
+                    height += 1
+                    i += 1
+                while (c+j &lt; N) and (arr[r][c+j] == 1):
+                    width += 1
+                    j += 1
+
+                result = width * height
+                if max_val &lt;= result:
+                    max_val = result
+
+    print(f&#x27;#{tc}&#x27;, max_val)</code></pre></main></html>

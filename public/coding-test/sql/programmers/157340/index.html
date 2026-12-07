@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>자동차 대여 기록에서 대여중 ／ 대여 가능 여부 구분하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>자동차 대여 기록에서 대여중 ／ 대여 가능 여부 구분하기</h1><p><a href="../..">SQL</a> · 프로그래머스 157340</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/157340">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+SELECT car_id as CAR_ID,
+    CASE
+        WHEN max(&#x27;2022-10-16&#x27; BETWEEN start_date AND end_date) = 1
+        THEN &#x27;대여중&#x27;
+        ELSE &#x27;대여 가능&#x27;
+    END as AVAILABILITY
+FROM CAR_RENTAL_COMPANY_RENTAL_HISTORY
+GROUP BY car_id
+ORDER BY car_id DESC
+;</code></pre></main></html>

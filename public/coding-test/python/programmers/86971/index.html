@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>전력망을 둘로 나누기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>전력망을 둘로 나누기</h1><p><a href="../..">Python</a> · 프로그래머스 86971</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/86971">문제 원문</a></p><pre><code>def solution(n, wires):
+    answer = -1
+    graph = [[] for _ in range(n+1)]
+    for a, b in wires:
+        graph[a].append(b)
+        graph[b].append(a)
+    def dfs(node):
+        visited[node] = True
+        cnt = 1
+        for next_node in graph[node]:
+            if not visited[next_node]:
+                cnt += dfs(next_node)
+        return cnt
+    for a, b, in wires:
+        graph[a].remove(b)
+        graph[b].remove(a)
+        visited = [False] * (n+1)
+        cnt = dfs(a)
+        diff = abs(cnt-(n-cnt))
+        if answer == -1:
+            answer = diff
+        else:
+            answer = min(answer, diff)
+        graph[a].append(b)
+        graph[b].append(a)
+    return answer</code></pre></main></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JadenCase 문자열 만들기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>JadenCase 문자열 만들기</h1><p><a href="../..">Python</a> · 프로그래머스 12951</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12951">문제 원문</a></p><pre><code>def solution(s):
+    answer = &#x27;&#x27;
+    for i in range(len(s)):
+        # 문장의 첫번째 글자가 알파벳이면 Upper
+        if i == 0:
+            if &#x27;A&#x27; &lt;= s[i] &lt;= &#x27;z&#x27;:
+                answer += s[i].upper()
+            else:
+                answer += s[i]
+        else:
+            # 앞글자가 공백이면 Upper
+            if s[i-1] == &#x27; &#x27;:
+                answer += s[i].upper()
+            # 아니면 Lower
+            else:
+                answer += s[i].lower()
+    return answer</code></pre></main></html>

@@ -1,0 +1,70 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>차윤이의 RC카 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>차윤이의 RC카</h1><p><a href="../..">Python</a> · SWEA 22654</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AZIx55YKpg0DFAQP">문제 원문</a></p><pre><code>def move(act):
+    global dir_r, dir_c, r, c
+
+    # 시계방향(상, 우, 하, 좌)
+    dr = [-1, 0, 1, 0]
+    dc = [0, 1, 0, -1]
+
+    # R
+    if act == &#x27;R&#x27;:
+        dir_r += 1
+        dir_c += 1
+        dir_r %= 4
+        dir_c %= 4
+
+    # L
+    if act == &#x27;L&#x27;:
+        dir_r -= 1
+        dir_c -= 1
+        dir_r %= 4
+        dir_c %= 4
+
+    # A
+    if act == &#x27;A&#x27;:
+        nr = r + dr[dir_r]
+        nc = c + dc[dir_c]
+        if 0 &lt;= nr &lt; N and 0 &lt;= nc &lt; N and area[nr][nc] != &#x27;T&#x27;:
+            r = nr
+            c = nc
+
+
+T = int(input())
+for tc in range(1, T+1):
+    N = int(input())
+    area = [list(map(str, input())) for _ in range(N)]
+    Q = int(input())
+
+    # x, y 좌표 찾기
+    start_r = start_c = end_r = end_c = -1
+    for r in range(N):
+        for c in range(N):
+            if area[r][c] == &#x27;X&#x27;:
+                start_r = r
+                start_c = c
+            if area[r][c] == &#x27;Y&#x27;:
+                end_r = r
+                end_c = c
+
+
+    result = []
+    # Q번의 명령 실행
+    for i in range(Q):
+        input_c, command = input().split()
+        C = int(input_c)
+
+        # 현재 바라보는 방향 =&gt; 0, 1, 2, 3 (상 우 하 좌)
+        dir_r = 0
+        dir_c = 0
+
+        r = start_r
+        c = start_c
+        for j in range(C):
+            act = command[j]
+            move(act)
+            if j == C-1:
+                if r == end_r and c == end_c:
+                    result.append(1)
+                else:
+                    result.append(0)
+
+    print(f&#x27;#{tc}&#x27;, *result)</code></pre></main></html>

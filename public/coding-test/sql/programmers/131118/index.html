@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울에 위치한 식당 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>서울에 위치한 식당 목록 출력하기</h1><p><a href="../..">SQL</a> · 프로그래머스 131118</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131118">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+SELECT i.REST_ID,
+        i.REST_NAME,
+        i.FOOD_TYPE,
+        i.FAVORITES,
+        i.ADDRESS,
+        ROUND(AVG(r.REVIEW_SCORE), 2) as SCORE
+FROM REST_INFO as i
+JOIN REST_REVIEW as r
+ON i.REST_ID = r.REST_ID
+WHERE i.ADDRESS like (&#x27;서울%&#x27;)
+GROUP BY i.REST_ID
+ORDER BY SCORE DESC, FAVORITES DESC
+;</code></pre></main></html>

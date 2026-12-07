@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연월일 달력 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>연월일 달력</h1><p><a href="../..">Python</a> · SWEA 2056</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5QLkdKAz4DFAUq">문제 원문</a></p><pre><code>T = int(input())
+for tc in range(1, T+1):
+    date = input()
+
+    year = date[0:4]
+    month = date[4:6]
+    day = date[6:8]
+
+    if 1 &lt;= int(month) &lt;= 12:
+        if month in (1, 3, 5, 7, 8, 10, 12):
+            if 1 &lt;= int(day) &lt;= 31:
+                print(f&#x27;#{tc} {year}/{month}/{day}&#x27;)
+            else:
+                print(f&#x27;#{tc} -1&#x27;)
+        elif int(month) == 2:
+            if 1 &lt;= int(day) &lt;= 28:
+                print(f&#x27;#{tc} {year}/{month}/{day}&#x27;)
+            else:
+                print(f&#x27;#{tc} -1&#x27;)
+        else:
+            if 1 &lt;= int(day) &lt;= 30:
+                print(f&#x27;#{tc} {year}/{month}/{day}&#x27;)
+            else:
+                print(f&#x27;#{tc} -1&#x27;)
+    else:
+        print(f&#x27;#{tc} -1&#x27;)</code></pre></main></html>

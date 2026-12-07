@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>다이얼 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>다이얼</h1><p><a href="../..">Python</a> · 백준 5622</p><p><a href="https://www.acmicpc.net/problem/5622">문제 원문</a></p><pre><code>dial = [&#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;ABC&#x27;, &#x27;DEF&#x27;, &#x27;GHI&#x27;, &#x27;JKL&#x27;, &#x27;MNO&#x27;, &#x27;PQRS&#x27;, &#x27;TUV&#x27;, &#x27;WXYZ&#x27;]
+
+char = input()
+num = []
+for i in char:
+    for j in range(len(dial)):
+        if i in dial[j]:
+            num.append(j)
+
+print(sum(num))</code></pre></main></html>

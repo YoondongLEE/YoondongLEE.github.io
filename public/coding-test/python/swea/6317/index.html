@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 9． 내장함수 10 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 9． 내장함수 10</h1><p><a href="../..">Python</a> · SWEA 6317</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AWcWGolK5YsDFAU4">문제 원문</a></p><pre><code>def max_v(*args):
+    result = args[0]
+    for num in args:
+        if num &gt; result:
+            result = num
+    return result
+
+numbers = (3, 5, 4, 1, 8, 10, 2)
+
+print(f&#x27;max{numbers} =&gt; {max_v(*numbers)}&#x27;)</code></pre></main></html>

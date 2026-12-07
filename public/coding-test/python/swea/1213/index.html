@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［S／W 문제해결 기본］ 3일차 － String · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［S／W 문제해결 기본］ 3일차 － String</h1><p><a href="../..">Python</a> · SWEA 1213</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV14P0c6AAUCFAYi">문제 원문</a></p><pre><code>def pattern_count(p, t):
+    n, m = len(t), len(p)
+    i = j = 0
+    cnt = 0
+    while i &lt; n:
+        if p[j] != t[i]:
+            i = i - j + 1
+            j = 0
+        else:
+            i += 1
+            j += 1
+        if j == m:
+            cnt += 1
+            i = i - j + 1
+            j = 0
+    return cnt
+
+for _ in range(1, 11):
+    tc = int(input())
+    p = input()
+    t = input()
+    print(f&#x27;#{tc} {pattern_count(p, t)}&#x27;)</code></pre></main></html>

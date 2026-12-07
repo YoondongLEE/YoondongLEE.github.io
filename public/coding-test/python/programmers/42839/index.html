@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>소수 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>소수 찾기</h1><p><a href="../..">Python</a> · 프로그래머스 42839</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42839">문제 원문</a></p><pre><code>from itertools import permutations
+def solution(numbers):
+    answer = 0
+    nums = set()
+
+    # 1자리 ~ 전체 길이까지 모든 순열 생성
+    for i in range(1, len(numbers) + 1):
+        for p in permutations(numbers, i):
+            nums.add(int(&#x27;&#x27;.join(p)))
+    # 소수 판별
+    for num in nums:
+        if num &lt; 2:
+            continue
+
+        is_prime = True
+
+        for i in range(2, num):
+            if num % i == 0:
+                is_prime = False
+                break
+
+        if is_prime:
+            answer += 1
+    return answer</code></pre></main></html>

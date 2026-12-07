@@ -1,0 +1,9 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나는 요리사다 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>나는 요리사다</h1><p><a href="../..">Python</a> · 백준 2953</p><p><a href="https://www.acmicpc.net/problem/2953">문제 원문</a></p><pre><code>scores = [list(map(int, input().split())) for _ in range(5)]
+
+max_v = 0
+for i in range(5):
+    score = sum(scores[i])
+    if max_v &lt; score:
+        max_v = score
+        num = i+1
+print(num, max_v)</code></pre></main></html>

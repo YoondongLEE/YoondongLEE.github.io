@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>달팽이 숫자 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>달팽이 숫자</h1><p><a href="../..">Python</a> · SWEA 1954</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5PobmqAPoDFAUq">문제 원문</a></p><pre><code>T = int(input())
+for tc in range(1, T + 1):
+    n = int(input())
+    arr = [[0] * n for _ in range(n)]
+    dr = [0, 1, 0, -1]
+    dc = [1, 0, -1, 0]
+    r = 0
+    c = 0
+    d = 0
+    for num in range(1, (n*n) + 1):
+        arr[r][c] = num
+        nr = r + dr[d]
+        nc = c + dc[d]
+        if 0 &lt;= nr &lt; n and 0 &lt;= nc &lt; n and arr[nr][nc] == 0:
+            r = nr
+            c = nc
+        else:
+            d = (d+1) % 4
+            r = r + dr[d]
+            c = c + dc[d]
+    print(f&#x27;#{tc}&#x27;)
+    for element in arr:
+        print(*element)
+
+</code></pre></main></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>정사각형 방 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>정사각형 방</h1><p><a href="../..">Python</a> · SWEA 1861</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5LtJYKDzsDFAXc">문제 원문</a></p><pre><code>dr = [0, 1, 0, -1]
+dc = [1, 0, -1, 0]
+
+T = int(input())
+for tc in range(1, T+1):
+    N = int(input())
+    room = [list(map(int, input().split())) for _ in range(N)]
+    visited = [0] * (N * N + 1)
+
+    for r in range(N):
+        for c in range(N):
+            for d in range(4):
+                nr = r + dr[d]
+                nc = c + dc[d]
+                if nr &lt; 0 or nr &gt;= N or nc &lt; 0 or nc &gt;= N:
+                    continue
+                if room[r][c] == (room[nr][nc] - 1):
+                    visited[room[r][c]] = 1
+
+    max_v = cnt = start = 0
+    for i in range(1, N * N + 1):
+        if visited[i] == 1:
+            cnt += 1
+        else:
+            if max_v &lt; cnt:
+                max_v = cnt
+                start = i - cnt
+            cnt = 0
+    print(f&#x27;#{tc}&#x27;, start, max_v+1)</code></pre></main></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연도별 대장균 크기의 편차 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>연도별 대장균 크기의 편차 구하기</h1><p><a href="../..">SQL</a> · 프로그래머스 299310</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/299310">문제 원문</a></p><pre><code>-- 코드를 작성해주세요
+SELECT 
+    YEAR(e.DIFFERENTIATION_DATE) as YEAR,
+    m.MAX_SIZE - e.SIZE_OF_COLONY as YEAR_DEV,
+    e.ID
+FROM ECOLI_DATA e
+JOIN(
+    SELECT YEAR(DIFFERENTIATION_DATE) as YEAR, 
+    MAX(SIZE_OF_COLONY) as MAX_SIZE
+    FROM ECOLI_DATA
+    GROUP BY YEAR(DIFFERENTIATION_DATE)
+) m
+ON YEAR(e.DIFFERENTIATION_DATE) = m.YEAR
+ORDER BY YEAR, YEAR_DEV
+;</code></pre></main></html>
