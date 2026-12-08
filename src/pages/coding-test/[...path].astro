@@ -17,7 +17,7 @@ const detail = path.includes('/');
 ---
 <Base title={title}>
   <header class="page-intro">
-    <div class="eyebrow"><a href="/coding-test/">코딩테스트</a>{detail && <> / <a href={'/coding-test/'+language+'/'}>{language === 'sql' ? 'SQL' : 'Python'}</a></>}</div>
+    <div class="eyebrow"><a href="/coding-test/">Coding Test</a>{detail && <> / <a href={'/coding-test/'+language+'/'}>{language === 'sql' ? 'SQL' : 'Python'}</a></>}</div>
     <h1>{title}</h1>
   </header>
   <section class:list={['coding', {detail}]} set:html={body}/>
