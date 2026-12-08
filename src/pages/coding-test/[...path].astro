@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  const files = import.meta.glob('/public/coding-test/**/index.html', {query:'?raw', import:'default', eager:true}) as Record<string,string>;
+  return Object.entries(files).map(([name, html]) => {
+    const path = name.slice('/public/coding-test/'.length).replace(/(?:^|\/)index\.html$/, '');
+    const main = html.match(/<main><h1>(.*?)<\/h1>([\s\S]*)<\/main>/);
+    if (!main) throw new Error('Unexpected solution document: ' + name);
+    const decode = (s:string) => s.replace(/&(amp|lt|gt|quot|#x27);/g, (_,k:string) => ({amp:'&',lt:'<',gt:'>',quot:'"', '#x27':"'"}[k] ?? ''));
+    return {params:{path:path || undefined}, props:{path,title:decode(main[1]),body:main[2]}};
+  });
+}
+const {path,title,body} = Astro.props;
+const language = path.split('/')[0];
+const detail = path.includes('/');
+---
+<Base title={title}>
+  <header class="page-intro">
+    <div class="eyebrow"><a href="/coding-test/">코딩테스트</a>{detail && <> / <a href={'/coding-test/'+language+'/'}>{language === 'sql' ? 'SQL' : 'Python'}</a></>}</div>
+    <h1>{title}</h1>
+  </header>
+  <section class:list={['coding', {detail}]} set:html={body}/>
+</Base>
+<style>
+  .coding{border-top:1px solid var(--line);padding:1rem 0 2rem}
+  .coding :global(ul){list-style:none;padding:0;margin:0}
+  .coding :global(li){padding:1rem 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.88rem}
+  .coding :global(li a){color:var(--fg);font-size:1.05rem;font-weight:600;margin-right:.4rem}
+  .coding :global(a:hover){color:var(--accent);text-decoration:underline}
+  .detail :global(p){color:var(--muted)}
+  .detail :global(p a){text-decoration:underline;text-underline-offset:4px}
+  .detail :global(pre){background:var(--soft);color:var(--fg);border:1px solid var(--line);padding:clamp(1rem,3vw,2rem);overflow:auto;line-height:1.65}
+  .detail :global(code){font-family:var(--mono);font-size:.9rem}
+  @media(max-width:760px){.page-intro h1{overflow-wrap:anywhere}}
+</style>
