@@ -1,0 +1,8 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>정수 제곱근 판별 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>정수 제곱근 판별</h1><p><a href="../..">Python</a> · 프로그래머스 12934</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12934">문제 원문</a></p><pre><code>import math
+def solution(n):
+    x = math.isqrt(n)
+    
+    if x**2 == n:
+        return (x+1)**2
+    
+    return -1</code></pre></main></html>
