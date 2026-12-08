@@ -1,4 +1,38 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사분면 고르기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>사분면 고르기</h1><p><a href="../..">Python</a> · 백준 14681</p><p><a href="https://www.acmicpc.net/problem/14681">문제 원문</a></p><pre><code>x = int(input())
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사분면 고르기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>사분면 고르기</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 14681</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze V] 사분면 고르기 - 14681 
+
+[문제 링크](https://www.acmicpc.net/problem/14681) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 32 ms
+
+### 분류
+
+구현, 기하학
+
+### 제출 일자
+
+2025년 2월 9일 20:55:57
+
+### 문제 설명
+
+&lt;p&gt;흔한 수학 문제 중 하나는 주어진 점이 어느 사분면에 속하는지 알아내는 것이다. 사분면은 아래 그림처럼 1부터 4까지 번호를 갖는다. &quot;Quadrant n&quot;은 &quot;제n사분면&quot;이라는 뜻이다.&lt;/p&gt;
+
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;https://onlinejudgeimages.s3-ap-northeast-1.amazonaws.com/problem/14681/1.png&quot; style=&quot;width: 276px; height: 200px;&quot;&gt;&lt;/p&gt;
+
+&lt;p&gt;예를 들어, 좌표가 (12, 5)인 점 A는 x좌표와 y좌표가 모두 양수이므로 제1사분면에 속한다. 점 B는 x좌표가 음수이고 y좌표가 양수이므로 제2사분면에 속한다.&lt;/p&gt;
+
+&lt;p&gt;점의 좌표를 입력받아 그 점이 어느 사분면에 속하는지 알아내는 프로그램을 작성하시오. 단, x좌표와 y좌표는 모두 양수나 음수라고 가정한다.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;첫 줄에는 정수 x가 주어진다. (−1000 ≤ x ≤ 1000; x ≠ 0) 다음 줄에는 정수 y가 주어진다. (−1000 ≤ y ≤ 1000; y ≠ 0)&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;점 (x, y)의 사분면 번호(1, 2, 3, 4 중 하나)를 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>x = int(input())
 y = int(input())
 
 if x &gt; 0 and y &gt; 0:

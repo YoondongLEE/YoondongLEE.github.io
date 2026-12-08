@@ -1,4 +1,38 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>킹， 퀸， 룩， 비숍， 나이트， 폰 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>킹， 퀸， 룩， 비숍， 나이트， 폰</h1><p><a href="../..">Python</a> · 백준 3003</p><p><a href="https://www.acmicpc.net/problem/3003">문제 원문</a></p><pre><code>a = input().split()
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>킹， 퀸， 룩， 비숍， 나이트， 폰 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>킹， 퀸， 룩， 비숍， 나이트， 폰</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 3003</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze V] 킹, 퀸, 룩, 비숍, 나이트, 폰 - 3003 
+
+[문제 링크](https://www.acmicpc.net/problem/3003) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 48 ms
+
+### 분류
+
+구현, 사칙연산, 수학
+
+### 제출 일자
+
+2025년 12월 17일 23:55:38
+
+### 문제 설명
+
+&lt;p&gt;동혁이는 오래된 창고를 뒤지다가 낡은 체스판과 피스를 발견했다.&lt;/p&gt;
+
+&lt;p&gt;체스판의 먼지를 털어내고 걸레로 닦으니 그럭저럭 쓸만한 체스판이 되었다. 하지만, 검정색 피스는 모두 있었으나, 흰색 피스는 개수가 올바르지 않았다.&lt;/p&gt;
+
+&lt;p&gt;체스는 총 16개의 피스를 사용하며, 킹 1개, 퀸 1개, 룩 2개, 비숍 2개, 나이트 2개, 폰 8개로 구성되어 있다.&lt;/p&gt;
+
+&lt;p&gt;동혁이가 발견한 흰색 피스의 개수가 주어졌을 때, 몇 개를 더하거나 빼야 올바른 세트가 되는지 구하는 프로그램을 작성하시오.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;첫째 줄에 동혁이가 찾은 흰색 킹, 퀸, 룩, 비숍, 나이트, 폰의 개수가 주어진다. 이 값은 0보다 크거나 같고 10보다 작거나 같은 정수이다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;첫째 줄에 입력에서 주어진 순서대로 몇 개의 피스를 더하거나 빼야 되는지를 출력한다. 만약 수가 양수라면 동혁이는 그 개수 만큼 피스를 더해야 하는 것이고, 음수라면 제거해야 하는 것이다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>a = input().split()
 
 target = [&#x27;1&#x27;, &#x27;1&#x27;, &#x27;2&#x27;, &#x27;2&#x27;, &#x27;2&#x27;, &#x27;8&#x27;]
 

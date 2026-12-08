@@ -1,4 +1,18 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 7． 흐름과 제어 － 반복 7 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 7． 흐름과 제어 － 반복 7</h1><p><a href="../..">Python</a> · SWEA 6244</p><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AWcVCgj64roDFAU4">문제 원문</a></p><pre><code>scores = [85, 65, 77, 83, 75, 22, 98, 88, 38, 100]
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 7． 흐름과 제어 － 반복 7 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>［파이썬 프로그래밍 기초（1） 파이썬의 기본 구조와 기초 문법］ 7． 흐름과 제어 － 반복 7</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · SWEA 6244</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [D1] [파이썬 프로그래밍 기초(1) 파이썬의 기본 구조와 기초 문법] 7. 흐름과 제어 - 반복 7 - 6244 
+
+[문제 링크](https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AWcVCgj64roDFAU4) 
+
+### 성능 요약
+
+메모리: 52,480 KB, 시간: 58 ms, 코드길이: 182 Bytes
+
+### 제출 일자
+
+2026-08-16 01:37
+
+
+
+&gt; 출처: SW Expert Academy, https://swexpertacademy.com/main/code/problem/problemList.do</div><h2>내 풀이</h2><pre><code>scores = [85, 65, 77, 83, 75, 22, 98, 88, 38, 100]
 result = 0
 i = -1
 while scores:

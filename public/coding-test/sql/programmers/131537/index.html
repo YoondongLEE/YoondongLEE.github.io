@@ -1,4 +1,266 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오프라인／온라인 판매 데이터 통합하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>오프라인／온라인 판매 데이터 통합하기</h1><p><a href="../..">SQL</a> · 프로그래머스 131537</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131537">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오프라인／온라인 판매 데이터 통합하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>오프라인／온라인 판매 데이터 통합하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 131537</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 4] 오프라인/온라인 판매 데이터 통합하기 - 131537 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/131537) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 09월 01일 00:45:47
+
+### 문제 설명
+
+&lt;p&gt;다음은 어느 의류 쇼핑몰의 온라인 상품 판매 정보를 담은 &lt;code&gt;ONLINE_SALE&lt;/code&gt; 테이블과 오프라인 상품 판매 정보를 담은 &lt;code&gt;OFFLINE_SALE&lt;/code&gt; 테이블 입니다. &lt;code&gt;ONLINE_SALE&lt;/code&gt; 테이블은 아래와 같은 구조로 되어있으며 &lt;code&gt;ONLINE_SALE_ID&lt;/code&gt;, &lt;code&gt;USER_ID&lt;/code&gt;, &lt;code&gt;PRODUCT_ID&lt;/code&gt;, &lt;code&gt;SALES_AMOUNT&lt;/code&gt;, &lt;code&gt;SALES_DATE&lt;/code&gt;는 각각 온라인 상품 판매 ID, 회원 ID, 상품 ID, 판매량, 판매일을 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ONLINE_SALE_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;USER_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PRODUCT_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SALES_AMOUNT&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SALES_DATE&lt;/td&gt;
+&lt;td&gt;DATE&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;동일한 날짜, 회원 ID, 상품 ID 조합에 대해서는 하나의 판매 데이터만 존재합니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;code&gt;OFFLINE_SALE&lt;/code&gt; 테이블은 아래와 같은 구조로 되어있으며 &lt;code&gt;OFFLINE_SALE_ID&lt;/code&gt;, &lt;code&gt;PRODUCT_ID&lt;/code&gt;, &lt;code&gt;SALES_AMOUNT&lt;/code&gt;, &lt;code&gt;SALES_DATE&lt;/code&gt;는 각각 오프라인 상품 판매 ID, 상품 ID, 판매량, 판매일을 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;OFFLINE_SALE_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PRODUCT_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SALES_AMOUNT&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SALES_DATE&lt;/td&gt;
+&lt;td&gt;DATE&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;동일한 날짜, 상품 ID 조합에 대해서는 하나의 판매 데이터만 존재합니다.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;ONLINE_SALE&lt;/code&gt; 테이블과 &lt;code&gt;OFFLINE_SALE&lt;/code&gt; 테이블에서 2022년 3월의 오프라인/온라인 상품 판매 데이터의 판매 날짜, 상품ID, 유저ID, 판매량을 출력하는 SQL문을 작성해주세요. &lt;code&gt;OFFLINE_SALE&lt;/code&gt; 테이블의 판매 데이터의 &lt;code&gt;USER_ID&lt;/code&gt; 값은 NULL 로 표시해주세요. 결과는 판매일을 기준으로 오름차순 정렬해주시고 판매일이 같다면 상품 ID를 기준으로 오름차순, 상품ID까지 같다면 유저 ID를 기준으로 오름차순 정렬해주세요.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;예를 들어 &lt;code&gt;ONLINE_SALE&lt;/code&gt; 테이블이 다음과 같고&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ONLINE_SALE_ID&lt;/th&gt;
+&lt;th&gt;USER_ID&lt;/th&gt;
+&lt;th&gt;PRODUCT_ID&lt;/th&gt;
+&lt;th&gt;SALES_AMOUNT&lt;/th&gt;
+&lt;th&gt;SALES_DATE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2022-02-25&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;2022-03-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2022-03-02&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;2022-03-02&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;2022-03-03&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;7&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;2022-04-06&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;OFFLINE_SALE&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;OFFLINE_SALE_ID&lt;/th&gt;
+&lt;th&gt;PRODUCT_ID&lt;/th&gt;
+&lt;th&gt;SALES_AMOUNT&lt;/th&gt;
+&lt;th&gt;SALES_DATE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2022-02-21&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2022-03-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;2022-03-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;2022-03-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;2022-03-03&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;2022-04-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;각 테이블의 2022년 3월의 판매 데이터를 합쳐서, 정렬한 결과는 다음과 같아야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;SALES_DATE&lt;/th&gt;
+&lt;th&gt;PRODUCT_ID&lt;/th&gt;
+&lt;th&gt;USER_ID&lt;/th&gt;
+&lt;th&gt;SALES_AMOUNT&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;2022-03-01&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;NULL&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2022-03-01&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;NULL&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2022-03-01&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;NULL&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2022-03-01&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2022-03-02&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2022-03-02&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2022-03-03&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;NULL&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2022-03-03&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT *
 FROM (
     SELECT SALES_DATE, PRODUCT_ID, USER_ID, SALES_AMOUNT

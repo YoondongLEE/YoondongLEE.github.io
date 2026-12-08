@@ -1,4 +1,38 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두 수 비교하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>두 수 비교하기</h1><p><a href="../..">Python</a> · 백준 1330</p><p><a href="https://www.acmicpc.net/problem/1330">문제 원문</a></p><pre><code>A, B = map(int, input().split())
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>두 수 비교하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>두 수 비교하기</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 1330</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze V] 두 수 비교하기 - 1330 
+
+[문제 링크](https://www.acmicpc.net/problem/1330) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 32 ms
+
+### 분류
+
+구현
+
+### 제출 일자
+
+2025년 12월 9일 00:44:45
+
+### 문제 설명
+
+&lt;p&gt;두 정수 A와 B가 주어졌을 때, A와 B를 비교하는 프로그램을 작성하시오.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;첫째 줄에 A와 B가 주어진다. A와 B는 공백 한 칸으로 구분되어져 있다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;첫째 줄에 다음 세 가지 중 하나를 출력한다.&lt;/p&gt;
+
+&lt;ul&gt;
+	&lt;li&gt;A가 B보다 큰 경우에는 &#x27;&lt;code&gt;&gt;&lt;/code&gt;&#x27;를 출력한다.&lt;/li&gt;
+	&lt;li&gt;A가 B보다 작은 경우에는 &#x27;&lt;code&gt;&lt;&lt;/code&gt;&#x27;를 출력한다.&lt;/li&gt;
+	&lt;li&gt;A와 B가 같은 경우에는 &#x27;&lt;code&gt;==&lt;/code&gt;&#x27;를 출력한다.&lt;/li&gt;
+&lt;/ul&gt;
+
+</div><h2>내 풀이</h2><pre><code>A, B = map(int, input().split())
 
 if A &gt; B:
     print(&#x27;&gt;&#x27;)

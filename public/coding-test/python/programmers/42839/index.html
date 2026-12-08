@@ -1,4 +1,68 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>소수 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>소수 찾기</h1><p><a href="../..">Python</a> · 프로그래머스 42839</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42839">문제 원문</a></p><pre><code>from itertools import permutations
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>소수 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>소수 찾기</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 42839</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] 소수 찾기 - 42839 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/42839) 
+
+### 성능 요약
+
+메모리: 11.4 MB, 시간: 1099.50 ms
+
+### 구분
+
+코딩테스트 연습 &gt; 완전탐색
+
+### 채점결과
+
+정확성: 100.0&lt;br/&gt;합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 10월 06일 22:41:22
+
+### 문제 설명
+
+&lt;p&gt;한자리 숫자가 적힌 종이 조각이 흩어져있습니다. 흩어진 종이 조각을 붙여 소수를 몇 개 만들 수 있는지 알아내려 합니다.&lt;/p&gt;
+
+&lt;p&gt;각 종이 조각에 적힌 숫자가 적힌 문자열 numbers가 주어졌을 때, 종이 조각으로 만들 수 있는 소수가 몇 개인지 return 하도록 solution 함수를 완성해주세요.&lt;/p&gt;
+
+&lt;h5&gt;제한사항&lt;/h5&gt;
+
+&lt;ul&gt;
+&lt;li&gt;numbers는 길이 1 이상 7 이하인 문자열입니다.&lt;/li&gt;
+&lt;li&gt;numbers는 0~9까지 숫자만으로 이루어져 있습니다.&lt;/li&gt;
+&lt;li&gt;&quot;013&quot;은 0, 1, 3 숫자가 적힌 종이 조각이 흩어져있다는 의미입니다.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h5&gt;입출력 예&lt;/h5&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;numbers&lt;/th&gt;
+&lt;th&gt;return&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;&quot;17&quot;&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&quot;011&quot;&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;h5&gt;입출력 예 설명&lt;/h5&gt;
+
+&lt;p&gt;예제 #1&lt;br&gt;
+[1, 7]으로는 소수 [7, 17, 71]를 만들 수 있습니다.&lt;/p&gt;
+
+&lt;p&gt;예제 #2&lt;br&gt;
+[0, 1, 1]으로는 소수 [11, 101]를 만들 수 있습니다.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;11과 011은 같은 숫자로 취급합니다.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>from itertools import permutations
 def solution(numbers):
     answer = 0
     nums = set()

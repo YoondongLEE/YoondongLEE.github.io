@@ -1,4 +1,83 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모음 사전 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>모음 사전</h1><p><a href="../..">Python</a> · 프로그래머스 84512</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/84512">문제 원문</a></p><pre><code>from itertools import product
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모음 사전 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>모음 사전</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 84512</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] 모음 사전 - 84512 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/84512) 
+
+### 성능 요약
+
+메모리: 11.6 MB, 시간: 0.65 ms
+
+### 구분
+
+코딩테스트 연습 &gt; 완전탐색
+
+### 채점결과
+
+정확성: 100.0&lt;br/&gt;합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 10월 08일 18:19:37
+
+### 문제 설명
+
+&lt;p&gt;사전에 알파벳 모음 &#x27;A&#x27;, &#x27;E&#x27;, &#x27;I&#x27;, &#x27;O&#x27;, &#x27;U&#x27;만을 사용하여 만들 수 있는, 길이 5 이하의 모든 단어가 수록되어 있습니다. 사전에서 첫 번째 단어는 &quot;A&quot;이고, 그다음은 &quot;AA&quot;이며, 마지막 단어는 &quot;UUUUU&quot;입니다.&lt;/p&gt;
+
+&lt;p&gt;단어 하나 word가 매개변수로 주어질 때, 이 단어가 사전에서 몇 번째 단어인지 return 하도록 solution 함수를 완성해주세요.&lt;/p&gt;
+
+&lt;h5&gt;제한사항&lt;/h5&gt;
+
+&lt;ul&gt;
+&lt;li&gt;word의 길이는 1 이상 5 이하입니다.&lt;/li&gt;
+&lt;li&gt;word는 알파벳 대문자 &#x27;A&#x27;, &#x27;E&#x27;, &#x27;I&#x27;, &#x27;O&#x27;, &#x27;U&#x27;로만 이루어져 있습니다.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;입출력 예&lt;/h5&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;word&lt;/th&gt;
+&lt;th&gt;result&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;&quot;AAAAE&quot;&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;&quot;AAAE&quot;&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;10&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;&quot;I&quot;&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;1563&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;&quot;EIO&quot;&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;1189&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;h5&gt;입출력 예 설명&lt;/h5&gt;
+
+&lt;p&gt;입출력 예 #1&lt;/p&gt;
+
+&lt;p&gt;사전에서 첫 번째 단어는 &quot;A&quot;이고, 그다음은 &quot;AA&quot;, &quot;AAA&quot;, &quot;AAAA&quot;, &quot;AAAAA&quot;, &quot;AAAAE&quot;, ... 와 같습니다. &quot;AAAAE&quot;는 사전에서 6번째 단어입니다.&lt;/p&gt;
+
+&lt;p&gt;입출력 예 #2&lt;/p&gt;
+
+&lt;p&gt;&quot;AAAE&quot;는  &quot;A&quot;, &quot;AA&quot;, &quot;AAA&quot;, &quot;AAAA&quot;, &quot;AAAAA&quot;, &quot;AAAAE&quot;, &quot;AAAAI&quot;, &quot;AAAAO&quot;, &quot;AAAAU&quot;의 다음인 10번째 단어입니다.&lt;/p&gt;
+
+&lt;p&gt;입출력 예 #3&lt;/p&gt;
+
+&lt;p&gt;&quot;I&quot;는 1563번째 단어입니다.&lt;/p&gt;
+
+&lt;p&gt;입출력 예 #4&lt;/p&gt;
+
+&lt;p&gt;&quot;EIO&quot;는 1189번째 단어입니다.&lt;/p&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>from itertools import product
 def solution(word):
     answer = 0
     words = []

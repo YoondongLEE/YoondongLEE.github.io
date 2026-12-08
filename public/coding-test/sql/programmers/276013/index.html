@@ -1,4 +1,174 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python 개발자 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>Python 개발자 찾기</h1><p><a href="../..">SQL</a> · 프로그래머스 276013</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/276013">문제 원문</a></p><pre><code>-- 코드를 작성해주세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python 개발자 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>Python 개발자 찾기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 276013</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] Python 개발자 찾기 - 276013 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/276013) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 08월 12일 01:36:04
+
+### 문제 설명
+
+&lt;p&gt;&lt;code&gt;DEVELOPER_INFOS&lt;/code&gt; 테이블은 개발자들의 프로그래밍 스킬 정보를 담은 테이블입니다. &lt;code&gt;DEVELOPER_INFOS&lt;/code&gt; 테이블 구조는 다음과 같으며, &lt;code&gt;ID&lt;/code&gt;, &lt;code&gt;FIRST_NAME&lt;/code&gt;, &lt;code&gt;LAST_NAME&lt;/code&gt;, &lt;code&gt;EMAIL&lt;/code&gt;, &lt;code&gt;SKILL_1&lt;/code&gt;, &lt;code&gt;SKILL_2&lt;/code&gt;, &lt;code&gt;SKILL_3&lt;/code&gt;는 각각 ID,  이름, 성, 이메일, 첫 번째 스킬, 두 번째 스킬, 세 번째 스킬을 의미합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;TYPE&lt;/th&gt;
+&lt;th&gt;UNIQUE&lt;/th&gt;
+&lt;th&gt;NULLABLE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;Y&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;FIRST_NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;td&gt;Y&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;LAST_NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;td&gt;Y&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;EMAIL&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;Y&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SKILL_1&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;td&gt;Y&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SKILL_2&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;td&gt;Y&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SKILL_3&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;td&gt;Y&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;DEVELOPER_INFOS&lt;/code&gt; 테이블에서 Python 스킬을 가진 개발자의 정보를 조회하려 합니다. Python 스킬을 가진 개발자의 ID, 이메일, 이름, 성을 조회하는 SQL 문을 작성해 주세요. &lt;/p&gt;
+
+&lt;p&gt;결과는 ID를 기준으로 오름차순 정렬해 주세요.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;예를 들어 &lt;code&gt;DEVELOPER_INFOS&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ID&lt;/th&gt;
+&lt;th&gt;FIRST_NAME&lt;/th&gt;
+&lt;th&gt;LAST_NAME&lt;/th&gt;
+&lt;th&gt;EMAIL&lt;/th&gt;
+&lt;th&gt;SKILL_1&lt;/th&gt;
+&lt;th&gt;SKILL_2&lt;/th&gt;
+&lt;th&gt;SKILL_3&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;D165&lt;/td&gt;
+&lt;td&gt;Jerami&lt;/td&gt;
+&lt;td&gt;Edwards&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;jerami_edwards@grepp.co&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Java&lt;/td&gt;
+&lt;td&gt;JavaScript&lt;/td&gt;
+&lt;td&gt;Python&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D161&lt;/td&gt;
+&lt;td&gt;Carsen&lt;/td&gt;
+&lt;td&gt;Garza&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;carsen_garza@grepp.co&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;React&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D164&lt;/td&gt;
+&lt;td&gt;Kelly&lt;/td&gt;
+&lt;td&gt;Grant&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;kelly_grant@grepp.co&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;C#&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D163&lt;/td&gt;
+&lt;td&gt;Luka&lt;/td&gt;
+&lt;td&gt;Cory&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;luka_cory@grepp.co&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Node.js&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D162&lt;/td&gt;
+&lt;td&gt;Cade&lt;/td&gt;
+&lt;td&gt;Cunningham&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;cade_cunningham@grepp.co&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Vue&lt;/td&gt;
+&lt;td&gt;C++&lt;/td&gt;
+&lt;td&gt;Python&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;다음과 같이 Python 스킬을 가진 개발자의 정보가 결과에 나와야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ID&lt;/th&gt;
+&lt;th&gt;EMAIL&lt;/th&gt;
+&lt;th&gt;FIRST_NAME&lt;/th&gt;
+&lt;th&gt;LAST_NAME&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;D162&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;cade_cunningham@grepp.co&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Cade&lt;/td&gt;
+&lt;td&gt;Cunningham&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;D165&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;jerami_edwards@grepp.co&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Jerami&lt;/td&gt;
+&lt;td&gt;Edwards&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 작성해주세요
 SELECT ID,	EMAIL,	FIRST_NAME,	LAST_NAME
 from DEVELOPER_INFOS
 WHERE &#x27;Python&#x27; IN (SKILL_1, SKILL_2, SKILL_3)

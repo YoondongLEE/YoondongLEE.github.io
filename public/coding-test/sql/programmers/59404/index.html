@@ -1,4 +1,155 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여러 기준으로 정렬하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>여러 기준으로 정렬하기</h1><p><a href="../..">SQL</a> · 프로그래머스 59404</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/59404">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여러 기준으로 정렬하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>여러 기준으로 정렬하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 59404</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 여러 기준으로 정렬하기 - 59404 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/59404) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 08월 12일 01:18:00
+
+### 문제 설명
+
+&lt;p&gt;&lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블은 동물 보호소에 들어온 동물의 정보를 담은 테이블입니다. &lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블 구조는 다음과 같으며, &lt;code&gt;ANIMAL_ID&lt;/code&gt;, &lt;code&gt;ANIMAL_TYPE&lt;/code&gt;, &lt;code&gt;DATETIME&lt;/code&gt;, &lt;code&gt;INTAKE_CONDITION&lt;/code&gt;, &lt;code&gt;NAME&lt;/code&gt;, &lt;code&gt;SEX_UPON_INTAKE&lt;/code&gt;는 각각 동물의 아이디, 생물 종, 보호 시작일, 보호 시작 시 상태, 이름, 성별 및 중성화 여부를 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;TYPE&lt;/th&gt;
+&lt;th&gt;NULLABLE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ANIMAL_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ANIMAL_TYPE&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DATETIME&lt;/td&gt;
+&lt;td&gt;DATETIME&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;INTAKE_CONDITION&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SEX_UPON_INTAKE&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;동물 보호소에 들어온 모든 동물의 아이디와 이름, 보호 시작일을 이름 순으로 조회하는 SQL문을 작성해주세요. 단, 이름이 같은 동물 중에서는 보호를 나중에 시작한 동물을 먼저 보여줘야 합니다.&lt;/p&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;예를 들어, &lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ANIMAL_ID&lt;/th&gt;
+&lt;th&gt;ANIMAL_TYPE&lt;/th&gt;
+&lt;th&gt;DATETIME&lt;/th&gt;
+&lt;th&gt;INTAKE_CONDITION&lt;/th&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;SEX_UPON_INTAKE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;A349996&lt;/td&gt;
+&lt;td&gt;Cat&lt;/td&gt;
+&lt;td&gt;2018-01-22 14:32:00&lt;/td&gt;
+&lt;td&gt;Normal&lt;/td&gt;
+&lt;td&gt;Sugar&lt;/td&gt;
+&lt;td&gt;Neutered Male&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A350276&lt;/td&gt;
+&lt;td&gt;Cat&lt;/td&gt;
+&lt;td&gt;2017-08-13 13:50:00&lt;/td&gt;
+&lt;td&gt;Normal&lt;/td&gt;
+&lt;td&gt;Jewel&lt;/td&gt;
+&lt;td&gt;Spayed Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A396810&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2016-08-22 16:13:00&lt;/td&gt;
+&lt;td&gt;Injured&lt;/td&gt;
+&lt;td&gt;Raven&lt;/td&gt;
+&lt;td&gt;Spayed Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A410668&lt;/td&gt;
+&lt;td&gt;Cat&lt;/td&gt;
+&lt;td&gt;2015-11-19 13:41:00&lt;/td&gt;
+&lt;td&gt;Normal&lt;/td&gt;
+&lt;td&gt;Raven&lt;/td&gt;
+&lt;td&gt;Spayed Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;ol&gt;
+&lt;li&gt;이름을 사전 순으로 정렬하면 다음과 같으며, &#x27;Jewel&#x27;, &#x27;Raven&#x27;, &#x27;Sugar&#x27;&lt;/li&gt;
+&lt;li&gt;&#x27;Raven&#x27;이라는 이름을 가진 개와 고양이가 있으므로, 이 중에서는 보호를 나중에 시작한 개를 먼저 조회합니다.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;따라서 SQL문을 실행하면 다음과 같이 나와야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ANIMAL_ID&lt;/th&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;DATETIME&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;A350276&lt;/td&gt;
+&lt;td&gt;Jewel&lt;/td&gt;
+&lt;td&gt;2017-08-13 13:50:00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A396810&lt;/td&gt;
+&lt;td&gt;Raven&lt;/td&gt;
+&lt;td&gt;2016-08-22 16:13:00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A410668&lt;/td&gt;
+&lt;td&gt;Raven&lt;/td&gt;
+&lt;td&gt;2015-11-19 13:41:00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A349996&lt;/td&gt;
+&lt;td&gt;Sugar&lt;/td&gt;
+&lt;td&gt;2018-01-22 14:32:00&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;p&gt;본 문제는 &lt;a href=&quot;https://www.kaggle.com/aaronschlegel/austin-animal-center-shelter-intakes-and-outcomes&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Kaggle의 &quot;Austin Animal Center Shelter Intakes and Outcomes&quot;&lt;/a&gt;에서 제공하는 데이터를 사용하였으며 &lt;a href=&quot;https://opendatacommons.org/licenses/odbl/1.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ODbL&lt;/a&gt;의 적용을 받습니다.&lt;/p&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT ANIMAL_ID,	NAME,	DATETIME
 from ANIMAL_INS
 order by NAME, DATETIME DESC

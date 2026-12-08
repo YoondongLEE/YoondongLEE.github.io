@@ -1,4 +1,184 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연도별 대장균 크기의 편차 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>연도별 대장균 크기의 편차 구하기</h1><p><a href="../..">SQL</a> · 프로그래머스 299310</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/299310">문제 원문</a></p><pre><code>-- 코드를 작성해주세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연도별 대장균 크기의 편차 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>연도별 대장균 크기의 편차 구하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 299310</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] 연도별 대장균 크기의 편차 구하기 - 299310 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/299310) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; SUM， MAX， MIN
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 09월 03일 01:58:59
+
+### 문제 설명
+
+&lt;p&gt;대장균들은 일정 주기로 분화하며, 분화를 시작한 개체를 부모 개체, 분화가 되어 나온 개체를 자식 개체라고 합니다.&lt;br&gt;
+다음은 실험실에서 배양한 대장균들의 정보를 담은 &lt;code&gt;ECOLI_DATA&lt;/code&gt; 테이블입니다. &lt;code&gt;ECOLI_DATA&lt;/code&gt; 테이블의 구조는 다음과 같으며,  &lt;code&gt;ID&lt;/code&gt;, &lt;code&gt;PARENT_ID&lt;/code&gt;, &lt;code&gt;SIZE_OF_COLONY&lt;/code&gt;, &lt;code&gt;DIFFERENTIATION_DATE&lt;/code&gt;, &lt;code&gt;GENOTYPE&lt;/code&gt; 은 각각 대장균 개체의 ID, 부모 개체의 ID, 개체의 크기, 분화되어 나온 날짜, 개체의 형질을 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PARENT_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SIZE_OF_COLONY&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DIFFERENTIATION_DATE&lt;/td&gt;
+&lt;td&gt;DATE&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GENOTYPE&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;최초의 대장균 개체의 &lt;code&gt;PARENT_ID&lt;/code&gt; 는 NULL 값입니다.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;분화된 연도(&lt;code&gt;YEAR&lt;/code&gt;), 분화된 연도별 대장균 크기의 편차(&lt;code&gt;YEAR_DEV&lt;/code&gt;), 대장균 개체의 ID(&lt;code&gt;ID&lt;/code&gt;) 를 출력하는 SQL 문을 작성해주세요. 분화된 연도별 대장균 크기의 편차는 분화된 연도별 가장 큰 대장균의 크기 - 각 대장균의 크기로 구하며 결과는 연도에 대해 오름차순으로 정렬하고 같은 연도에 대해서는 대장균 크기의 편차에 대해 오름차순으로 정렬해주세요.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;예를 들어 &lt;code&gt;ECOLI_DATA&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ID&lt;/th&gt;
+&lt;th&gt;PARENT_ID&lt;/th&gt;
+&lt;th&gt;SIZE_OF_COLONY&lt;/th&gt;
+&lt;th&gt;DIFFERENTIATION_DATE&lt;/th&gt;
+&lt;th&gt;GENOTYPE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;NULL&lt;/td&gt;
+&lt;td&gt;10&lt;/td&gt;
+&lt;td&gt;2019/01/01&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;NULL&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;2019/01/01&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;100&lt;/td&gt;
+&lt;td&gt;2020/01/01&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;10&lt;/td&gt;
+&lt;td&gt;2020/01/01&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;17&lt;/td&gt;
+&lt;td&gt;2020/01/01&lt;/td&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;101&lt;/td&gt;
+&lt;td&gt;2021/01/01&lt;/td&gt;
+&lt;td&gt;22&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;분화된 연도별 가장 큰 대장균의 크기는 다음과 같습니다.&lt;/p&gt;
+
+&lt;p&gt;2019 : 10&lt;br&gt;
+2020 : 100&lt;br&gt;
+2021 : 101&lt;/p&gt;
+
+&lt;p&gt;따라서 각 대장균의 분화된 연도별 대장균 크기의 편차는 다음과 같습니다.&lt;/p&gt;
+
+&lt;p&gt;ID 1 : 10 - 10 = 0&lt;br&gt;
+ID 2 : 10 -2 = 8&lt;br&gt;
+ID 3 : 100 - 100 = 0&lt;br&gt;&lt;br&gt;
+ID 4 : 100 - 10 = 90&lt;br&gt;
+ID 5 : 100 - 17 = 83&lt;br&gt;
+ID 6 : 101 -101 - 0&lt;/p&gt;
+
+&lt;p&gt;이를 분화된 연도에 대해 오름차순으로 정렬하고 같은 연도에 대해서는 대장균 크기의 편차에 대해 오름차순으로 정렬하면 결과는 다음과 같아야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;YEAR&lt;/th&gt;
+&lt;th&gt;YEAR_DEV&lt;/th&gt;
+&lt;th&gt;ID&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;2019&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2019&lt;/td&gt;
+&lt;td&gt;8&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2020&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2020&lt;/td&gt;
+&lt;td&gt;83&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2020&lt;/td&gt;
+&lt;td&gt;90&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2021&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 작성해주세요
 SELECT 
     YEAR(e.DIFFERENTIATION_DATE) as YEAR,
     m.MAX_SIZE - e.SIZE_OF_COLONY as YEAR_DEV,

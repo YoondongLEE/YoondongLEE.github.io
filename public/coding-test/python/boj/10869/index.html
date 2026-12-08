@@ -1,4 +1,32 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사칙연산 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>사칙연산</h1><p><a href="../..">Python</a> · 백준 10869</p><p><a href="https://www.acmicpc.net/problem/10869">문제 원문</a></p><pre><code>A, B = map(int, (input().split()))
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사칙연산 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>사칙연산</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 10869</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze V] 사칙연산 - 10869 
+
+[문제 링크](https://www.acmicpc.net/problem/10869) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 36 ms
+
+### 분류
+
+구현, 사칙연산, 수학
+
+### 제출 일자
+
+2025년 2월 6일 20:46:26
+
+### 문제 설명
+
+&lt;p&gt;두 자연수 A와 B가 주어진다. 이때, A+B, A-B, A*B, A/B(몫), A%B(나머지)를 출력하는 프로그램을 작성하시오. &lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;두 자연수 A와 B가 주어진다. (1 ≤ A, B ≤ 10,000)&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;첫째 줄에 A+B, 둘째 줄에 A-B, 셋째 줄에 A*B, 넷째 줄에 A/B, 다섯째 줄에 A%B를 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>A, B = map(int, (input().split()))
 print(A+B)
 print(A-B)
 print(A*B)

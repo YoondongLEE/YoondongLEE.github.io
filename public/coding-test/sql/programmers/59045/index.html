@@ -1,4 +1,235 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보호소에서 중성화한 동물 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>보호소에서 중성화한 동물</h1><p><a href="../..">SQL</a> · 프로그래머스 59045</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/59045">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>보호소에서 중성화한 동물 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>보호소에서 중성화한 동물</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 59045</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 4] 보호소에서 중성화한 동물 - 59045 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/59045) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; JOIN
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 10월 29일 20:21:22
+
+### 문제 설명
+
+&lt;p&gt;&lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블은 동물 보호소에 들어온 동물의 정보를 담은 테이블입니다. &lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블 구조는 다음과 같으며, &lt;code&gt;ANIMAL_ID&lt;/code&gt;, &lt;code&gt;ANIMAL_TYPE&lt;/code&gt;, &lt;code&gt;DATETIME&lt;/code&gt;, &lt;code&gt;INTAKE_CONDITION&lt;/code&gt;, &lt;code&gt;NAME&lt;/code&gt;, &lt;code&gt;SEX_UPON_INTAKE&lt;/code&gt;는 각각 동물의 아이디, 생물 종, 보호 시작일, 보호 시작 시 상태, 이름, 성별 및 중성화 여부를 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;TYPE&lt;/th&gt;
+&lt;th&gt;NULLABLE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ANIMAL_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ANIMAL_TYPE&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DATETIME&lt;/td&gt;
+&lt;td&gt;DATETIME&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;INTAKE_CONDITION&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SEX_UPON_INTAKE&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;ANIMAL_OUTS&lt;/code&gt; 테이블은 동물 보호소에서 입양 보낸 동물의 정보를 담은 테이블입니다. &lt;code&gt;ANIMAL_OUTS&lt;/code&gt; 테이블 구조는 다음과 같으며, &lt;code&gt;ANIMAL_ID&lt;/code&gt;, &lt;code&gt;ANIMAL_TYPE&lt;/code&gt;, &lt;code&gt;DATETIME&lt;/code&gt;, &lt;code&gt;NAME&lt;/code&gt;, &lt;code&gt;SEX_UPON_OUTCOME&lt;/code&gt;는 각각 동물의 아이디, 생물 종, 입양일, 이름, 성별 및 중성화 여부를 나타냅니다. &lt;code&gt;ANIMAL_OUTS&lt;/code&gt; 테이블의 &lt;code&gt;ANIMAL_ID&lt;/code&gt;는 &lt;code&gt;ANIMAL_INS&lt;/code&gt;의 &lt;code&gt;ANIMAL_ID&lt;/code&gt;의 외래 키입니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;TYPE&lt;/th&gt;
+&lt;th&gt;NULLABLE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ANIMAL_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ANIMAL_TYPE&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DATETIME&lt;/td&gt;
+&lt;td&gt;DATETIME&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SEX_UPON_OUTCOME&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;보호소에서 중성화 수술을 거친 동물 정보를 알아보려 합니다. 보호소에 들어올 당시에는 중성화&lt;sup id=&quot;fnref1&quot;&gt;&lt;a href=&quot;#fn1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;되지 않았지만, 보호소를 나갈 당시에는 중성화된 동물의 아이디와 생물 종, 이름을 조회하는 아이디 순으로 조회하는 SQL 문을 작성해주세요.&lt;/p&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;예를 들어, &lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블과 &lt;code&gt;ANIMAL_OUTS&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
+
+&lt;p&gt;&lt;code&gt;ANIMAL_INS&lt;/code&gt;&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ANIMAL_ID&lt;/th&gt;
+&lt;th&gt;ANIMAL_TYPE&lt;/th&gt;
+&lt;th&gt;DATETIME&lt;/th&gt;
+&lt;th&gt;INTAKE_CONDITION&lt;/th&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;SEX_UPON_INTAKE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;A367438&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2015-09-10 16:01:00&lt;/td&gt;
+&lt;td&gt;Normal&lt;/td&gt;
+&lt;td&gt;Cookie&lt;/td&gt;
+&lt;td&gt;Spayed Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A382192&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2015-03-13 13:14:00&lt;/td&gt;
+&lt;td&gt;Normal&lt;/td&gt;
+&lt;td&gt;Maxwell 2&lt;/td&gt;
+&lt;td&gt;Intact Male&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A405494&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2014-05-16 14:17:00&lt;/td&gt;
+&lt;td&gt;Normal&lt;/td&gt;
+&lt;td&gt;Kaila&lt;/td&gt;
+&lt;td&gt;Spayed Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A410330&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2016-09-11 14:09:00&lt;/td&gt;
+&lt;td&gt;Sick&lt;/td&gt;
+&lt;td&gt;Chewy&lt;/td&gt;
+&lt;td&gt;Intact Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;ANIMAL_OUTS&lt;/code&gt;&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ANIMAL_ID&lt;/th&gt;
+&lt;th&gt;ANIMAL_TYPE&lt;/th&gt;
+&lt;th&gt;DATETIME&lt;/th&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;SEX_UPON_OUTCOME&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;A367438&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2015-09-12 13:30:00&lt;/td&gt;
+&lt;td&gt;Cookie&lt;/td&gt;
+&lt;td&gt;Spayed Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A382192&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2015-03-16 13:46:00&lt;/td&gt;
+&lt;td&gt;Maxwell 2&lt;/td&gt;
+&lt;td&gt;Neutered Male&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A405494&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2014-05-20 11:44:00&lt;/td&gt;
+&lt;td&gt;Kaila&lt;/td&gt;
+&lt;td&gt;Spayed Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A410330&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;2016-09-13 13:46:00&lt;/td&gt;
+&lt;td&gt;Chewy&lt;/td&gt;
+&lt;td&gt;Spayed Female&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;Cookie는 보호소에 들어올 당시에 이미 중성화되어있었습니다.&lt;/li&gt;
+&lt;li&gt;Maxwell 2는 보호소에 들어온 후 중성화되었습니다.&lt;/li&gt;
+&lt;li&gt;Kaila는 보호소에 들어올 당시에 이미 중성화되어있었습니다.&lt;/li&gt;
+&lt;li&gt;Chewy는 보호소에 들어온 후 중성화되었습니다.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;따라서 SQL문을 실행하면 다음과 같이 나와야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ANIMAL_ID&lt;/th&gt;
+&lt;th&gt;ANIMAL_TYPE&lt;/th&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;A382192&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;Maxwell 2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A410330&lt;/td&gt;
+&lt;td&gt;Dog&lt;/td&gt;
+&lt;td&gt;Chewy&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;p&gt;본 문제는 &lt;a href=&quot;https://www.kaggle.com/aaronschlegel/austin-animal-center-shelter-intakes-and-outcomes&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Kaggle의 &quot;Austin Animal Center Shelter Intakes and Outcomes&quot;&lt;/a&gt;에서 제공하는 데이터를 사용하였으며 &lt;a href=&quot;https://opendatacommons.org/licenses/odbl/1.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ODbL&lt;/a&gt;의 적용을 받습니다.&lt;/p&gt;
+
+&lt;div class=&quot;footnotes&quot;&gt;
+&lt;hr&gt;
+&lt;ol&gt;
+
+&lt;li id=&quot;fn1&quot;&gt;
+&lt;p&gt;중성화를 거치지 않은 동물은 &lt;code&gt;성별 및 중성화 여부&lt;/code&gt;에 Intact, 중성화를 거친 동물은 &lt;code&gt;Spayed&lt;/code&gt; 또는 &lt;code&gt;Neutered&lt;/code&gt;라고 표시되어있습니다.&amp;nbsp;&lt;a href=&quot;#fnref1&quot;&gt;↩&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+
+&lt;/ol&gt;
+&lt;/div&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 /*
 INS에서 중성화 안된거
 OUTS에서 중성화 된거

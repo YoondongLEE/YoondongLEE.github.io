@@ -1,4 +1,161 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>최댓값 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>최댓값</h1><p><a href="../..">Python</a> · 백준 2566</p><p><a href="https://www.acmicpc.net/problem/2566">문제 원문</a></p><pre><code>arr = [list(map(int, input().split())) for _ in range(9)]
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>최댓값 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>최댓값</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 2566</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze III] 최댓값 - 2566 
+
+[문제 링크](https://www.acmicpc.net/problem/2566) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 32 ms
+
+### 분류
+
+구현
+
+### 제출 일자
+
+2025년 2월 17일 16:49:12
+
+### 문제 설명
+
+&lt;p&gt;&lt;그림 1&gt;과 같이 9×9 격자판에 쓰여진 81개의 자연수 또는 0이 주어질 때, 이들 중 최댓값을 찾고 그 최댓값이 몇 행 몇 열에 위치한 수인지 구하는 프로그램을 작성하시오.&lt;/p&gt;
+
+&lt;p&gt;예를 들어, 다음과 같이 81개의 수가 주어지면&lt;/p&gt;
+
+&lt;table class=&quot;table table-bordered td-center th-center table-center-40&quot;&gt;
+	&lt;tbody&gt;
+		&lt;tr&gt;
+			&lt;th&gt; &lt;/th&gt;
+			&lt;th&gt;1열&lt;/th&gt;
+			&lt;th&gt;2열&lt;/th&gt;
+			&lt;th&gt;3열&lt;/th&gt;
+			&lt;th&gt;4열&lt;/th&gt;
+			&lt;th&gt;5열&lt;/th&gt;
+			&lt;th&gt;6열&lt;/th&gt;
+			&lt;th&gt;7열&lt;/th&gt;
+			&lt;th&gt;8열&lt;/th&gt;
+			&lt;th&gt;9열&lt;/th&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;1행&lt;/th&gt;
+			&lt;td&gt;3&lt;/td&gt;
+			&lt;td&gt;23&lt;/td&gt;
+			&lt;td&gt;85&lt;/td&gt;
+			&lt;td&gt;34&lt;/td&gt;
+			&lt;td&gt;17&lt;/td&gt;
+			&lt;td&gt;74&lt;/td&gt;
+			&lt;td&gt;25&lt;/td&gt;
+			&lt;td&gt;52&lt;/td&gt;
+			&lt;td&gt;65&lt;/td&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;2행&lt;/th&gt;
+			&lt;td&gt;10&lt;/td&gt;
+			&lt;td&gt;7&lt;/td&gt;
+			&lt;td&gt;39&lt;/td&gt;
+			&lt;td&gt;42&lt;/td&gt;
+			&lt;td&gt;88&lt;/td&gt;
+			&lt;td&gt;52&lt;/td&gt;
+			&lt;td&gt;14&lt;/td&gt;
+			&lt;td&gt;72&lt;/td&gt;
+			&lt;td&gt;63&lt;/td&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;3행&lt;/th&gt;
+			&lt;td&gt;87&lt;/td&gt;
+			&lt;td&gt;42&lt;/td&gt;
+			&lt;td&gt;18&lt;/td&gt;
+			&lt;td&gt;78&lt;/td&gt;
+			&lt;td&gt;53&lt;/td&gt;
+			&lt;td&gt;45&lt;/td&gt;
+			&lt;td&gt;18&lt;/td&gt;
+			&lt;td&gt;84&lt;/td&gt;
+			&lt;td&gt;53&lt;/td&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;4행&lt;/th&gt;
+			&lt;td&gt;34&lt;/td&gt;
+			&lt;td&gt;28&lt;/td&gt;
+			&lt;td&gt;64&lt;/td&gt;
+			&lt;td&gt;85&lt;/td&gt;
+			&lt;td&gt;12&lt;/td&gt;
+			&lt;td&gt;16&lt;/td&gt;
+			&lt;td&gt;75&lt;/td&gt;
+			&lt;td&gt;36&lt;/td&gt;
+			&lt;td&gt;55&lt;/td&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;5행&lt;/th&gt;
+			&lt;td&gt;21&lt;/td&gt;
+			&lt;td&gt;77&lt;/td&gt;
+			&lt;td&gt;45&lt;/td&gt;
+			&lt;td&gt;35&lt;/td&gt;
+			&lt;td&gt;28&lt;/td&gt;
+			&lt;td&gt;75&lt;/td&gt;
+			&lt;td&gt;90&lt;/td&gt;
+			&lt;td&gt;76&lt;/td&gt;
+			&lt;td&gt;1&lt;/td&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;6행&lt;/th&gt;
+			&lt;td&gt;25&lt;/td&gt;
+			&lt;td&gt;87&lt;/td&gt;
+			&lt;td&gt;65&lt;/td&gt;
+			&lt;td&gt;15&lt;/td&gt;
+			&lt;td&gt;28&lt;/td&gt;
+			&lt;td&gt;11&lt;/td&gt;
+			&lt;td&gt;37&lt;/td&gt;
+			&lt;td&gt;28&lt;/td&gt;
+			&lt;td&gt;74&lt;/td&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;7행&lt;/th&gt;
+			&lt;td&gt;65&lt;/td&gt;
+			&lt;td&gt;27&lt;/td&gt;
+			&lt;td&gt;75&lt;/td&gt;
+			&lt;td&gt;41&lt;/td&gt;
+			&lt;td&gt;7&lt;/td&gt;
+			&lt;td&gt;89&lt;/td&gt;
+			&lt;td&gt;78&lt;/td&gt;
+			&lt;td&gt;64&lt;/td&gt;
+			&lt;td&gt;39&lt;/td&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;8행&lt;/th&gt;
+			&lt;td&gt;47&lt;/td&gt;
+			&lt;td&gt;47&lt;/td&gt;
+			&lt;td&gt;70&lt;/td&gt;
+			&lt;td&gt;45&lt;/td&gt;
+			&lt;td&gt;23&lt;/td&gt;
+			&lt;td&gt;65&lt;/td&gt;
+			&lt;td&gt;3&lt;/td&gt;
+			&lt;td&gt;41&lt;/td&gt;
+			&lt;td&gt;44&lt;/td&gt;
+		&lt;/tr&gt;
+		&lt;tr&gt;
+			&lt;th&gt;9행&lt;/th&gt;
+			&lt;td&gt;87&lt;/td&gt;
+			&lt;td&gt;13&lt;/td&gt;
+			&lt;td&gt;82&lt;/td&gt;
+			&lt;td&gt;38&lt;/td&gt;
+			&lt;td&gt;31&lt;/td&gt;
+			&lt;td&gt;12&lt;/td&gt;
+			&lt;td&gt;29&lt;/td&gt;
+			&lt;td&gt;29&lt;/td&gt;
+			&lt;td&gt;80&lt;/td&gt;
+		&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;이들 중 최댓값은 90이고, 이 값은 5행 7열에 위치한다.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;첫째 줄부터 아홉 번째 줄까지 한 줄에 아홉 개씩 수가 주어진다. 주어지는 수는 100보다 작은 자연수 또는 0이다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;첫째 줄에 최댓값을 출력하고, 둘째 줄에 최댓값이 위치한 행 번호와 열 번호를 빈칸을 사이에 두고 차례로 출력한다. 최댓값이 두 개 이상인 경우 그 중 한 곳의 위치를 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>arr = [list(map(int, input().split())) for _ in range(9)]
 
 max_v = 0
 max_r = 0

@@ -1,4 +1,62 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가장 큰 수 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>가장 큰 수</h1><p><a href="../..">Python</a> · 프로그래머스 42746</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42746">문제 원문</a></p><pre><code>def solution(numbers):
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가장 큰 수 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>가장 큰 수</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 42746</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] 가장 큰 수 - 42746 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/42746) 
+
+### 성능 요약
+
+메모리: 26.6 MB, 시간: 32.37 ms
+
+### 구분
+
+코딩테스트 연습 &gt; 정렬
+
+### 채점결과
+
+정확성: 100.0&lt;br/&gt;합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 10월 05일 00:35:03
+
+### 문제 설명
+
+&lt;p&gt;0 또는 양의 정수가 주어졌을 때, 정수를 이어 붙여 만들 수 있는 가장 큰 수를 알아내 주세요.&lt;/p&gt;
+
+&lt;p&gt;예를 들어, 주어진 정수가 [6, 10, 2]라면 [6102, 6210, 1062, 1026, 2610, 2106]를 만들 수 있고, 이중 가장 큰 수는 6210입니다.&lt;/p&gt;
+
+&lt;p&gt;0 또는 양의 정수가 담긴 배열 numbers가 매개변수로 주어질 때, 순서를 재배치하여 만들 수 있는 가장 큰 수를 문자열로 바꾸어 return 하도록 solution 함수를 작성해주세요.&lt;/p&gt;
+
+&lt;h5&gt;제한 사항&lt;/h5&gt;
+
+&lt;ul&gt;
+&lt;li&gt;numbers의 길이는 1 이상 100,000 이하입니다.&lt;/li&gt;
+&lt;li&gt;numbers의 원소는 0 이상 1,000 이하입니다.&lt;/li&gt;
+&lt;li&gt;정답이 너무 클 수 있으니 문자열로 바꾸어 return 합니다.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h5&gt;입출력 예&lt;/h5&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;numbers&lt;/th&gt;
+&lt;th&gt;return&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;[6, 10, 2]&lt;/td&gt;
+&lt;td&gt;&quot;6210&quot;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;[3, 30, 34, 5, 9]&lt;/td&gt;
+&lt;td&gt;&quot;9534330&quot;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;p&gt;※ 공지 - 2021년 10월 20일 테스트케이스가 추가되었습니다.&lt;/p&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>def solution(numbers):
     numbers = list(map(str, numbers))
     numbers.sort(key=lambda x: x * 3, reverse=True)
 

@@ -1,4 +1,223 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>흉부외과 또는 일반외과 의사 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>흉부외과 또는 일반외과 의사 목록 출력하기</h1><p><a href="../..">SQL</a> · 프로그래머스 132203</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/132203">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>흉부외과 또는 일반외과 의사 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>흉부외과 또는 일반외과 의사 목록 출력하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 132203</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 흉부외과 또는 일반외과 의사 목록 출력하기 - 132203 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/132203) 
+
+### 성능 요약
+
+메모리: 0.0 MB, 시간: 0.00 ms
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+Empty
+
+### 제출 일자
+
+2025년 12월 11일 00:32:52
+
+### 문제 설명
+
+&lt;p&gt;다음은 종합병원에 속한 의사 정보를 담은&lt;code&gt;DOCTOR&lt;/code&gt; 테이블입니다. &lt;code&gt;DOCTOR&lt;/code&gt; 테이블은 다음과 같으며 &lt;code&gt;DR_NAME&lt;/code&gt;, &lt;code&gt;DR_ID&lt;/code&gt;, &lt;code&gt;LCNS_NO&lt;/code&gt;, &lt;code&gt;HIRE_YMD&lt;/code&gt;, &lt;code&gt;MCDP_CD&lt;/code&gt;, &lt;code&gt;TLNO&lt;/code&gt;는 각각 의사이름, 의사ID, 면허번호, 고용일자, 진료과코드, 전화번호를 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;DR_NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(20)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DR_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(10)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;LCNS_NO&lt;/td&gt;
+&lt;td&gt;VARCHAR(30)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;HIRE_YMD&lt;/td&gt;
+&lt;td&gt;DATE&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MCDP_CD&lt;/td&gt;
+&lt;td&gt;VARCHAR(6)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TLNO&lt;/td&gt;
+&lt;td&gt;VARCHAR(50)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;DOCTOR&lt;/code&gt; 테이블에서 진료과가 흉부외과(CS)이거나 일반외과(GS)인 의사의 이름, 의사ID, 진료과, 고용일자를 조회하는 SQL문을 작성해주세요. 이때 결과는 고용일자를 기준으로 내림차순 정렬하고, 고용일자가 같다면 이름을 기준으로 오름차순 정렬해주세요.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;DOCTOR&lt;/code&gt; 테이블이 다음과 같을 때&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;DR_NAME&lt;/th&gt;
+&lt;th&gt;DR_ID&lt;/th&gt;
+&lt;th&gt;LCNS_NO&lt;/th&gt;
+&lt;th&gt;HIRE_YMD&lt;/th&gt;
+&lt;th&gt;MCDP_CD&lt;/th&gt;
+&lt;th&gt;TLNO&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;루피&lt;/td&gt;
+&lt;td&gt;DR20090029&lt;/td&gt;
+&lt;td&gt;LC00010001&lt;/td&gt;
+&lt;td&gt;2009-03-01&lt;/td&gt;
+&lt;td&gt;CS&lt;/td&gt;
+&lt;td&gt;01085482011&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;패티&lt;/td&gt;
+&lt;td&gt;DR20090001&lt;/td&gt;
+&lt;td&gt;LC00010901&lt;/td&gt;
+&lt;td&gt;2009-07-01&lt;/td&gt;
+&lt;td&gt;CS&lt;/td&gt;
+&lt;td&gt;01085220122&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;뽀로로&lt;/td&gt;
+&lt;td&gt;DR20170123&lt;/td&gt;
+&lt;td&gt;LC00091201&lt;/td&gt;
+&lt;td&gt;2017-03-01&lt;/td&gt;
+&lt;td&gt;GS&lt;/td&gt;
+&lt;td&gt;01034969210&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;티거&lt;/td&gt;
+&lt;td&gt;DR20100011&lt;/td&gt;
+&lt;td&gt;LC00011201&lt;/td&gt;
+&lt;td&gt;2010-03-01&lt;/td&gt;
+&lt;td&gt;NP&lt;/td&gt;
+&lt;td&gt;01034229818&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;품바&lt;/td&gt;
+&lt;td&gt;DR20090231&lt;/td&gt;
+&lt;td&gt;LC00011302&lt;/td&gt;
+&lt;td&gt;2015-11-01&lt;/td&gt;
+&lt;td&gt;OS&lt;/td&gt;
+&lt;td&gt;01049840278&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;티몬&lt;/td&gt;
+&lt;td&gt;DR20090112&lt;/td&gt;
+&lt;td&gt;LC00011162&lt;/td&gt;
+&lt;td&gt;2010-03-01&lt;/td&gt;
+&lt;td&gt;FM&lt;/td&gt;
+&lt;td&gt;01094622190&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;니모&lt;/td&gt;
+&lt;td&gt;DR20200012&lt;/td&gt;
+&lt;td&gt;LC00911162&lt;/td&gt;
+&lt;td&gt;2020-03-01&lt;/td&gt;
+&lt;td&gt;CS&lt;/td&gt;
+&lt;td&gt;01089483921&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;오로라&lt;/td&gt;
+&lt;td&gt;DR20100031&lt;/td&gt;
+&lt;td&gt;LC00010327&lt;/td&gt;
+&lt;td&gt;2010-11-01&lt;/td&gt;
+&lt;td&gt;OS&lt;/td&gt;
+&lt;td&gt;01098428957&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;자스민&lt;/td&gt;
+&lt;td&gt;DR20100032&lt;/td&gt;
+&lt;td&gt;LC00010192&lt;/td&gt;
+&lt;td&gt;2010-03-01&lt;/td&gt;
+&lt;td&gt;GS&lt;/td&gt;
+&lt;td&gt;01023981922&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;벨&lt;/td&gt;
+&lt;td&gt;DR20100039&lt;/td&gt;
+&lt;td&gt;LC00010562&lt;/td&gt;
+&lt;td&gt;2010-07-01&lt;/td&gt;
+&lt;td&gt;GS&lt;/td&gt;
+&lt;td&gt;01058390758&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;SQL을 실행하면 다음과 같이 출력되어야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;DR_NAME&lt;/th&gt;
+&lt;th&gt;DR_ID&lt;/th&gt;
+&lt;th&gt;MCDP_CD&lt;/th&gt;
+&lt;th&gt;HIRE_YMD&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;니모&lt;/td&gt;
+&lt;td&gt;DR20200012&lt;/td&gt;
+&lt;td&gt;CS&lt;/td&gt;
+&lt;td&gt;2020-03-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;뽀로로&lt;/td&gt;
+&lt;td&gt;DR20170123&lt;/td&gt;
+&lt;td&gt;GS&lt;/td&gt;
+&lt;td&gt;2017-03-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;벨&lt;/td&gt;
+&lt;td&gt;DR20100039&lt;/td&gt;
+&lt;td&gt;GS&lt;/td&gt;
+&lt;td&gt;2010-07-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;자스민&lt;/td&gt;
+&lt;td&gt;DR20100032&lt;/td&gt;
+&lt;td&gt;GS&lt;/td&gt;
+&lt;td&gt;2010-03-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;패티&lt;/td&gt;
+&lt;td&gt;DR20090001&lt;/td&gt;
+&lt;td&gt;CS&lt;/td&gt;
+&lt;td&gt;2009-07-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;루피&lt;/td&gt;
+&lt;td&gt;DR20090029&lt;/td&gt;
+&lt;td&gt;CS&lt;/td&gt;
+&lt;td&gt;2009-03-01&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;h5&gt;주의사항&lt;/h5&gt;
+
+&lt;p&gt;날짜 포맷은 예시와 동일하게 나와야합니다.&lt;/p&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT DR_NAME, DR_ID, MCDP_CD, DATE_FORMAT(HIRE_YMD, &#x27;%Y-%m-%d&#x27;) as HIRE_YMD
 from DOCTOR
 where MCDP_CD in (&#x27;CS&#x27;, &#x27;GS&#x27;)

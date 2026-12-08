@@ -1,4 +1,206 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>업그레이드 된 아이템 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>업그레이드 된 아이템 구하기</h1><p><a href="../..">SQL</a> · 프로그래머스 273711</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/273711">문제 원문</a></p><pre><code>-- 코드를 작성해주세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>업그레이드 된 아이템 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>업그레이드 된 아이템 구하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 273711</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] 업그레이드 된 아이템 구하기 - 273711 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/273711#qna) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 08월 15일 01:54:32
+
+### 문제 설명
+
+&lt;p&gt;어느 한 게임에서 사용되는 아이템들은 업그레이드가 가능합니다.&lt;br&gt;
+&#x27;ITEM_A&#x27;-&amp;gt;&#x27;ITEM_B&#x27;와 같이 업그레이드가 가능할 때 &lt;br&gt;
+&#x27;ITEM_A&#x27;를 &#x27;ITEM_B&#x27; 의 PARENT 아이템,&lt;br&gt;
+ PARENT 아이템이 없는 아이템을 ROOT 아이템이라고 합니다.&lt;/p&gt;
+
+&lt;p&gt;예를 들어 &#x27;ITEM_A&#x27;-&amp;gt;&#x27;ITEM_B&#x27;-&amp;gt;&#x27;ITEM_C&#x27;와 같이 업그레이드가 가능한 아이템이 있다면&lt;br&gt;
+&#x27;ITEM_C&#x27;의 PARENT 아이템은 &#x27;ITEM_B&#x27;&lt;br&gt;
+&#x27;ITEM_B&#x27;의 PARENT 아이템은 &#x27;ITEM_A&#x27;&lt;br&gt;
+ROOT 아이템은 &#x27;ITEM_A&#x27;가 됩니다.&lt;/p&gt;
+
+&lt;p&gt;다음은 해당 게임에서 사용되는 아이템 정보를 담은 &lt;code&gt;ITEM_INFO&lt;/code&gt; 테이블과 아이템 관계를 나타낸 &lt;code&gt;ITEM_TREE&lt;/code&gt; 테이블입니다. &lt;code&gt;ITEM_INFO&lt;/code&gt; 테이블은 다음과 같으며, &lt;code&gt;ITEM_ID&lt;/code&gt;, &lt;code&gt;ITEM_NAME&lt;/code&gt;, &lt;code&gt;RARITY&lt;/code&gt;, &lt;code&gt;PRICE&lt;/code&gt;는 각각 아이템 ID, 아이템 명, 아이템의 희귀도, 아이템의 가격을 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ITEM_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ITEM_NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;RARITY&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PRICE&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;ITEM_TREE&lt;/code&gt; 테이블은 다음과 같으며, &lt;code&gt;ITEM_ID&lt;/code&gt;, &lt;code&gt;PARENT_ITEM_ID&lt;/code&gt;는 각각 아이템 ID, PARENT 아이템의 ID를 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ITEM_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PARENT_ITEM_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;단, 각 아이템들은 오직 하나의 PARENT 아이템 ID를 가지며, ROOT 아이템의 PARENT 아이템 ID는 NULL 입니다.&lt;/p&gt;
+
+&lt;p&gt;ROOT 아이템이 없는 경우는 존재하지 않습니다.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;아이템의 희귀도가 &#x27;RARE&#x27;인 아이템들의 모든 다음 업그레이드 아이템의 아이템 ID(ITEM_ID),  아이템 명(ITEM_NAME), 아이템의 희귀도(RARITY)를 출력하는 SQL 문을 작성해 주세요. 이때 결과는 아이템 ID를 기준으로 내림차순 정렬주세요.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;예를 들어 &lt;code&gt;ITEM_INFO&lt;/code&gt; 테이블이 다음과 같고&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ITEM_ID&lt;/th&gt;
+&lt;th&gt;ITEM_NAME&lt;/th&gt;
+&lt;th&gt;RARITY&lt;/th&gt;
+&lt;th&gt;PRICE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;ITEM_A&lt;/td&gt;
+&lt;td&gt;RARE&lt;/td&gt;
+&lt;td&gt;10000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;ITEM_B&lt;/td&gt;
+&lt;td&gt;RARE&lt;/td&gt;
+&lt;td&gt;9000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;ITEM_C&lt;/td&gt;
+&lt;td&gt;LEGEND&lt;/td&gt;
+&lt;td&gt;11000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;ITEM_D&lt;/td&gt;
+&lt;td&gt;RARE&lt;/td&gt;
+&lt;td&gt;10000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;ITEM_E&lt;/td&gt;
+&lt;td&gt;RARE&lt;/td&gt;
+&lt;td&gt;12000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;ITEM_TREE&lt;/code&gt;  테이블이 다음과 같다면&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ITEM_ID&lt;/th&gt;
+&lt;th&gt;PARENT_ITEM_ID&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;NULL&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;아이템의 희귀도가 &#x27;RARE&#x27;인 아이템은 &#x27;ITEM_A&#x27;, &#x27;ITEM_B&#x27;, &#x27;ITEM_D&#x27;, &#x27;ITEM_E&#x27; 입니다. &lt;br&gt;
+이 중 &#x27;ITEM_A&#x27; 는 &#x27;ITEM_B&#x27;, &#x27;ITEM_C&#x27; 로 업그레이드가 가능하며 &#x27;ITEM_B&#x27; 는 &#x27;ITEM_D&#x27; , &#x27;ITEM_E&#x27; 로 업그레이드가 가능합니다. &#x27;ITEM_D&#x27; 와 &#x27;ITEM_E&#x27;는 더 이상 업그레이드가 가능하지 않습니다. 따라서 결과는 다음과 같이 나와야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ITEM_ID&lt;/th&gt;
+&lt;th&gt;ITEM_NAME&lt;/th&gt;
+&lt;th&gt;RARITY&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;ITEM_E&lt;/td&gt;
+&lt;td&gt;RARE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;ITEM_D&lt;/td&gt;
+&lt;td&gt;RARE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;ITEM_C&lt;/td&gt;
+&lt;td&gt;LEGEND&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;ITEM_B&lt;/td&gt;
+&lt;td&gt;RARE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;p&gt;※ 참고: 본 문제는 제출 내역 확인 기능을 지원하지 않습니다.&lt;/p&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 작성해주세요
 SELECT I.ITEM_ID, I.ITEM_NAME, I.RARITY
 FROM ITEM_INFO as I
 LEFT JOIN ITEM_TREE as T

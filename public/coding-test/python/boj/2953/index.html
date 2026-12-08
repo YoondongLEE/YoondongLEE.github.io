@@ -1,4 +1,36 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나는 요리사다 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>나는 요리사다</h1><p><a href="../..">Python</a> · 백준 2953</p><p><a href="https://www.acmicpc.net/problem/2953">문제 원문</a></p><pre><code>scores = [list(map(int, input().split())) for _ in range(5)]
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나는 요리사다 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>나는 요리사다</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 2953</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze III] 나는 요리사다 - 2953 
+
+[문제 링크](https://www.acmicpc.net/problem/2953) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 32 ms
+
+### 분류
+
+사칙연산, 구현, 수학
+
+### 제출 일자
+
+2025년 3월 3일 02:07:58
+
+### 문제 설명
+
+&lt;p&gt;&quot;나는 요리사다&quot;는 다섯 참가자들이 서로의 요리 실력을 뽐내는 티비 프로이다. 각 참가자는 자신있는 음식을 하나씩 만들어오고, 서로 다른 사람의 음식을 점수로 평가해준다. 점수는 1점부터 5점까지 있다.&lt;/p&gt;
+
+&lt;p&gt;각 참가자가 얻은 점수는 다른 사람이 평가해 준 점수의 합이다. 이 쇼의 우승자는 가장 많은 점수를 얻은 사람이 된다.&lt;/p&gt;
+
+&lt;p&gt;각 참가자가 얻은 평가 점수가 주어졌을 때, 우승자와 그의 점수를 구하는 프로그램을 작성하시오.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;총 다섯 개 줄에 각 참가자가 얻은 네 개의 평가 점수가 공백으로 구분되어 주어진다. 첫 번째 참가자부터 다섯 번째 참가자까지 순서대로 주어진다. 항상 우승자가 유일한 경우만 입력으로 주어진다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;첫째 줄에 우승자의 번호와 그가 얻은 점수를 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>scores = [list(map(int, input().split())) for _ in range(5)]
 
 max_v = 0
 for i in range(5):

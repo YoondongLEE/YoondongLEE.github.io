@@ -1,4 +1,45 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>영수증 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>영수증</h1><p><a href="../..">Python</a> · 백준 25304</p><p><a href="https://www.acmicpc.net/problem/25304">문제 원문</a></p><pre><code>X = int(input())
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>영수증 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>영수증</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 25304</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze IV] 영수증 - 25304 
+
+[문제 링크](https://www.acmicpc.net/problem/25304) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 36 ms
+
+### 분류
+
+사칙연산, 구현, 수학
+
+### 제출 일자
+
+2025년 2월 10일 00:32:21
+
+### 문제 설명
+
+&lt;p&gt;준원이는 저번 주에 살면서 처음으로 코스트코를 가 봤다. 정말 멋졌다. 그런데, 몇 개 담지도 않았는데 수상하게 높은 금액이 나오는 것이다! 준원이는 영수증을 보면서 정확하게 계산된 것이 맞는지 확인해보려 한다.&lt;/p&gt;
+
+&lt;p&gt;영수증에 적힌,&lt;/p&gt;
+
+&lt;ul&gt;
+	&lt;li&gt;구매한 각 물건의 가격과 개수&lt;/li&gt;
+	&lt;li&gt;구매한 물건들의 총 금액&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;을 보고, 구매한 물건의 가격과 개수로 계산한 총 금액이 영수증에 적힌 총 금액과 일치하는지 검사해보자.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;첫째 줄에는 영수증에 적힌 총 금액 &lt;mjx-container class=&quot;MathJax&quot; jax=&quot;CHTML&quot; style=&quot;font-size: 109%; position: relative;&quot;&gt;&lt;mjx-math class=&quot;MJX-TEX&quot; aria-hidden=&quot;true&quot;&gt;&lt;mjx-mi class=&quot;mjx-i&quot;&gt;&lt;mjx-c class=&quot;mjx-c1D44B TEX-I&quot;&gt;&lt;/mjx-c&gt;&lt;/mjx-mi&gt;&lt;/mjx-math&gt;&lt;mjx-assistive-mml unselectable=&quot;on&quot; display=&quot;inline&quot;&gt;&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;X&lt;/mi&gt;&lt;/math&gt;&lt;/mjx-assistive-mml&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;no-mathjax mjx-copytext&quot;&gt;$X$&lt;/span&gt;&lt;/mjx-container&gt;가 주어진다.&lt;/p&gt;
+
+&lt;p&gt;둘째 줄에는 영수증에 적힌 구매한 물건의 종류의 수 &lt;mjx-container class=&quot;MathJax&quot; jax=&quot;CHTML&quot; style=&quot;font-size: 109%; position: relative;&quot;&gt;&lt;mjx-math class=&quot;MJX-TEX&quot; aria-hidden=&quot;true&quot;&gt;&lt;mjx-mi class=&quot;mjx-i&quot;&gt;&lt;mjx-c class=&quot;mjx-c1D441 TEX-I&quot;&gt;&lt;/mjx-c&gt;&lt;/mjx-mi&gt;&lt;/mjx-math&gt;&lt;mjx-assistive-mml unselectable=&quot;on&quot; display=&quot;inline&quot;&gt;&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;/math&gt;&lt;/mjx-assistive-mml&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;no-mathjax mjx-copytext&quot;&gt;$N$&lt;/span&gt;&lt;/mjx-container&gt;이 주어진다.&lt;/p&gt;
+
+&lt;p&gt;이후 &lt;mjx-container class=&quot;MathJax&quot; jax=&quot;CHTML&quot; style=&quot;font-size: 109%; position: relative;&quot;&gt;&lt;mjx-math class=&quot;MJX-TEX&quot; aria-hidden=&quot;true&quot;&gt;&lt;mjx-mi class=&quot;mjx-i&quot;&gt;&lt;mjx-c class=&quot;mjx-c1D441 TEX-I&quot;&gt;&lt;/mjx-c&gt;&lt;/mjx-mi&gt;&lt;/mjx-math&gt;&lt;mjx-assistive-mml unselectable=&quot;on&quot; display=&quot;inline&quot;&gt;&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;N&lt;/mi&gt;&lt;/math&gt;&lt;/mjx-assistive-mml&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;no-mathjax mjx-copytext&quot;&gt;$N$&lt;/span&gt;&lt;/mjx-container&gt;개의 줄에는 각 물건의 가격 &lt;mjx-container class=&quot;MathJax&quot; jax=&quot;CHTML&quot; style=&quot;font-size: 109%; position: relative;&quot;&gt;&lt;mjx-math class=&quot;MJX-TEX&quot; aria-hidden=&quot;true&quot;&gt;&lt;mjx-mi class=&quot;mjx-i&quot;&gt;&lt;mjx-c class=&quot;mjx-c1D44E TEX-I&quot;&gt;&lt;/mjx-c&gt;&lt;/mjx-mi&gt;&lt;/mjx-math&gt;&lt;mjx-assistive-mml unselectable=&quot;on&quot; display=&quot;inline&quot;&gt;&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;/math&gt;&lt;/mjx-assistive-mml&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;no-mathjax mjx-copytext&quot;&gt;$a$&lt;/span&gt;&lt;/mjx-container&gt;와 개수 &lt;mjx-container class=&quot;MathJax&quot; jax=&quot;CHTML&quot; style=&quot;font-size: 109%; position: relative;&quot;&gt;&lt;mjx-math class=&quot;MJX-TEX&quot; aria-hidden=&quot;true&quot;&gt;&lt;mjx-mi class=&quot;mjx-i&quot;&gt;&lt;mjx-c class=&quot;mjx-c1D44F TEX-I&quot;&gt;&lt;/mjx-c&gt;&lt;/mjx-mi&gt;&lt;/mjx-math&gt;&lt;mjx-assistive-mml unselectable=&quot;on&quot; display=&quot;inline&quot;&gt;&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;b&lt;/mi&gt;&lt;/math&gt;&lt;/mjx-assistive-mml&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;no-mathjax mjx-copytext&quot;&gt;$b$&lt;/span&gt;&lt;/mjx-container&gt;가 공백을 사이에 두고 주어진다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;구매한 물건의 가격과 개수로 계산한 총 금액이 영수증에 적힌 총 금액과 일치하면 &lt;code&gt;Yes&lt;/code&gt;를 출력한다. 일치하지 않는다면 &lt;code&gt;No&lt;/code&gt;를 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>X = int(input())
 N = int(input())
 total = 0
 for _ in range(N):

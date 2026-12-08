@@ -1,4 +1,57 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>최댓값과 최솟값 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>최댓값과 최솟값</h1><p><a href="../..">Python</a> · 프로그래머스 12939</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12939">문제 원문</a></p><pre><code>def solution(s):
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>최댓값과 최솟값 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>최댓값과 최솟값</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 12939</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] 최댓값과 최솟값 - 12939 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/12939) 
+
+### 성능 요약
+
+메모리: 11.2 MB, 시간: 0.01 ms
+
+### 구분
+
+코딩테스트 연습 &gt; 연습문제
+
+### 채점결과
+
+정확성: 100.0&lt;br/&gt;합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 10월 24일 16:51:49
+
+### 문제 설명
+
+&lt;p&gt;문자열 s에는 공백으로 구분된 숫자들이 저장되어 있습니다. str에 나타나는 숫자 중 최소값과 최대값을 찾아 이를 &quot;(최소값) (최대값)&quot;형태의 문자열을 반환하는 함수, solution을 완성하세요.&lt;br&gt;
+예를들어 s가 &quot;1 2 3 4&quot;라면 &quot;1 4&quot;를 리턴하고, &quot;-1 -2 -3 -4&quot;라면 &quot;-4 -1&quot;을 리턴하면 됩니다.&lt;/p&gt;
+
+&lt;h5&gt;제한 조건&lt;/h5&gt;
+
+&lt;ul&gt;
+&lt;li&gt;s에는 둘 이상의 정수가 공백으로 구분되어 있습니다.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h5&gt;입출력 예&lt;/h5&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;s&lt;/th&gt;
+&lt;th style=&quot;text-align: center&quot;&gt;return&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;&quot;1 2 3 4&quot;&lt;/td&gt;
+&lt;td style=&quot;text-align: center&quot;&gt;&quot;1 4&quot;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&quot;-1 -2 -3 -4&quot;&lt;/td&gt;
+&lt;td style=&quot;text-align: center&quot;&gt;&quot;-4 -1&quot;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&quot;-1 -1&quot;&lt;/td&gt;
+&lt;td style=&quot;text-align: center&quot;&gt;&quot;-1 -1&quot;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>def solution(s):
     answer = &#x27;&#x27;
     numbers = list(map(int, s.split()))
     min_v = min(numbers)

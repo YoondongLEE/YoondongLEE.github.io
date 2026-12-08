@@ -1,4 +1,49 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>덱 2 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>덱 2</h1><p><a href="../..">Python</a> · 백준 28279</p><p><a href="https://www.acmicpc.net/problem/28279">문제 원문</a></p><pre><code>import sys
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>덱 2 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>덱 2</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 28279</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Silver IV] 덱 2 - 28279 
+
+[문제 링크](https://www.acmicpc.net/problem/28279) 
+
+### 성능 요약
+
+메모리: 87916 KB, 시간: 936 ms
+
+### 분류
+
+자료 구조, 덱
+
+### 제출 일자
+
+2025년 3월 21일 13:03:43
+
+### 문제 설명
+
+&lt;p&gt;정수를 저장하는 덱을 구현한 다음, 입력으로 주어지는 명령을 처리하는 프로그램을 작성하시오.&lt;/p&gt;
+
+&lt;p&gt;명령은 총 여덟 가지이다.&lt;/p&gt;
+
+&lt;ol&gt;
+	&lt;li&gt;&lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;1 X&lt;/code&gt;&lt;/span&gt;: 정수 &lt;var&gt;X&lt;/var&gt;를 덱의 앞에 넣는다. (1 ≤ &lt;var&gt;X&lt;/var&gt; ≤ 100,000)&lt;/li&gt;
+	&lt;li&gt;&lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;2 X&lt;/code&gt;&lt;/span&gt;: 정수 &lt;var&gt;X&lt;/var&gt;를 덱의 뒤에 넣는다. (1 ≤ &lt;var&gt;X&lt;/var&gt; ≤ 100,000)&lt;/li&gt;
+	&lt;li&gt;&lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;3&lt;/code&gt;&lt;/span&gt;: 덱에 정수가 있다면 맨 앞의 정수를 빼고 출력한다. 없다면 &lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;-1&lt;/code&gt;&lt;/span&gt;을 대신 출력한다.&lt;/li&gt;
+	&lt;li&gt;&lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;4&lt;/code&gt;&lt;/span&gt;: 덱에 정수가 있다면 맨 뒤의 정수를 빼고 출력한다. 없다면 &lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;-1&lt;/code&gt;&lt;/span&gt;을 대신 출력한다.&lt;/li&gt;
+	&lt;li&gt;&lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;5&lt;/code&gt;&lt;/span&gt;: 덱에 들어있는 정수의 개수를 출력한다.&lt;/li&gt;
+	&lt;li&gt;&lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;6&lt;/code&gt;&lt;/span&gt;: 덱이 비어있으면 &lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;1&lt;/code&gt;&lt;/span&gt;, 아니면 &lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;0&lt;/code&gt;&lt;/span&gt;을 출력한다.&lt;/li&gt;
+	&lt;li&gt;&lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;7&lt;/code&gt;&lt;/span&gt;: 덱에 정수가 있다면 맨 앞의 정수를 출력한다. 없다면 &lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;-1&lt;/code&gt;&lt;/span&gt;을 대신 출력한다.&lt;/li&gt;
+	&lt;li&gt;&lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;8&lt;/code&gt;&lt;/span&gt;: 덱에 정수가 있다면 맨 뒤의 정수를 출력한다. 없다면 &lt;span style=&quot;color:#e74c3c;&quot;&gt;&lt;code&gt;-1&lt;/code&gt;&lt;/span&gt;을 대신 출력한다.&lt;/li&gt;
+&lt;/ol&gt;
+
+### 입력 
+
+ &lt;p&gt;첫째 줄에 명령의 수 &lt;var&gt;N&lt;/var&gt;이 주어진다. (1 ≤ &lt;var&gt;N&lt;/var&gt; ≤ 1,000,000)&lt;/p&gt;
+
+&lt;p&gt;둘째 줄부터 &lt;var&gt;N&lt;/var&gt;개 줄에 명령이 하나씩 주어진다.&lt;/p&gt;
+
+&lt;p&gt;출력을 요구하는 명령은 하나 이상 주어진다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;출력을 요구하는 명령이 주어질 때마다 명령의 결과를 한 줄에 하나씩 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>import sys
 from collections import deque
 
 q = deque()

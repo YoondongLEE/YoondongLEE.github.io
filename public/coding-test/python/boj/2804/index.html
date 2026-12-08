@@ -1,4 +1,39 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>크로스워드 만들기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>크로스워드 만들기</h1><p><a href="../..">Python</a> · 백준 2804</p><p><a href="https://www.acmicpc.net/problem/2804">문제 원문</a></p><pre><code>A, B = map(str, input().split())
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>크로스워드 만들기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>크로스워드 만들기</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 2804</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze I] 크로스워드 만들기 - 2804 
+
+[문제 링크](https://www.acmicpc.net/problem/2804) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 32 ms
+
+### 분류
+
+구현, 문자열
+
+### 제출 일자
+
+2025년 4월 2일 16:56:46
+
+### 문제 설명
+
+&lt;p&gt;창영이는 크로스워드 퍼즐을 만들려고 한다.&lt;/p&gt;
+
+&lt;p&gt;두 단어 A와 B가 주어진다. A는 가로로 놓여야 하고, B는 세로로 놓여야 한다. 또, 두 단어는 서로 교차해야 한다. (정확히 한 글자를 공유해야 한다) 공유하는 글자는 A와 B에 동시에 포함되어 있는 글자여야 하고, 그런 글자가 여럿인 경우 A에서 제일 먼저 등장하는 글자를 선택한다. 마찬가지로 이 글자가 B에서도 여러 번 등장하면 B에서 제일 처음 나오는 것을 선택한다. 예를 들어, A = &quot;ABBA&quot;이고, B = &quot;CCBB&quot;라면, 아래와 같이 만들 수 있다.&lt;/p&gt;
+
+&lt;pre style=&quot;text-align: center;&quot;&gt;.C..
+.C..
+ABBA
+.B..&lt;/pre&gt;
+
+### 입력 
+
+ &lt;p&gt;첫째 줄에 두 단어 A와 B가 주어진다. 두 단어는 30글자 이내이고, 공백으로 구분되어져 있다. 또, 대문자로만 이루어져 있고, 적어도 한 글자는 두 단어에 포함되어 있다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;A의 길이를 N, B의 길이를 M이라고 했을 때, 출력은 총 M줄이고, 각 줄에는 N개 문자가 있어야 한다. 문제 설명에 나온 것 같이 두 단어가 교차된 형태로 출력되어야 한다. 나머지 글자는 &#x27;.&#x27;로 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>A, B = map(str, input().split())
 
 N = len(A)
 M = len(B)

@@ -1,4 +1,129 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>잡은 물고기 중 가장 큰 물고기의 길이 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>잡은 물고기 중 가장 큰 물고기의 길이 구하기</h1><p><a href="../..">SQL</a> · 프로그래머스 298515</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/298515">문제 원문</a></p><pre><code>-- 코드를 작성해주세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>잡은 물고기 중 가장 큰 물고기의 길이 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>잡은 물고기 중 가장 큰 물고기의 길이 구하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 298515</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 잡은 물고기 중 가장 큰 물고기의 길이 구하기 - 298515 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/298515) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; SUM， MAX， MIN
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 09월 03일 01:28:30
+
+### 문제 설명
+
+&lt;p&gt;낚시앱에서 사용하는 &lt;code&gt;FISH_INFO&lt;/code&gt; 테이블은 잡은 물고기들의 정보를 담고 있습니다. &lt;code&gt;FISH_INFO&lt;/code&gt; 테이블의 구조는 다음과 같으며 &lt;code&gt;ID&lt;/code&gt;, &lt;code&gt;FISH_TYPE&lt;/code&gt;, &lt;code&gt;LENGTH&lt;/code&gt;, &lt;code&gt;TIME&lt;/code&gt;은 각각 잡은 물고기의 ID, 물고기의 종류(숫자), 잡은 물고기의 길이(cm), 물고기를 잡은 날짜를 나타냅니다. &lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;FISH_TYPE&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;LENGTH&lt;/td&gt;
+&lt;td&gt;FLOAT&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TIME&lt;/td&gt;
+&lt;td&gt;DATE&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;단, 잡은 물고기의 길이가 10cm 이하일 경우에는 &lt;code&gt;LENGTH&lt;/code&gt; 가 NULL 이며, &lt;code&gt;LENGTH&lt;/code&gt; 에 NULL 만 있는 경우는 없습니다.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;FISH_INFO&lt;/code&gt; 테이블에서 잡은 물고기 중 가장 큰 물고기의 길이를 &#x27;cm&#x27; 를 붙여 출력하는 SQL 문을 작성해주세요.&lt;/p&gt;
+
+&lt;p&gt;이 때 컬럼명은 &#x27;MAX_LENGTH&#x27; 로 지정해주세요.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;예를 들어 &lt;code&gt;FISH_INFO&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ID&lt;/th&gt;
+&lt;th&gt;FISH_TYPE&lt;/th&gt;
+&lt;th&gt;LENGTH&lt;/th&gt;
+&lt;th&gt;TIME&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;13.37&lt;/td&gt;
+&lt;td&gt;2021/12/04&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;50.00&lt;/td&gt;
+&lt;td&gt;2020/03/07&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;0&lt;/td&gt;
+&lt;td&gt;40.00&lt;/td&gt;
+&lt;td&gt;2020/03/07&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;43.33&lt;/td&gt;
+&lt;td&gt;2022/03/09&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;NULL&lt;/td&gt;
+&lt;td&gt;2022/04/08&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;32.00&lt;/td&gt;
+&lt;td&gt;2020/04/28&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;가장 큰 물고기의 길이는 50cm 이므로 결과는 다음과 같아야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;MAX_LENGTH&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;50.00cm&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 작성해주세요
 SELECT concat(max(LENGTH), &#x27;cm&#x27;) as MAX_LENGTH
 FROM FISH_INFO
 ;</code></pre></main></html>

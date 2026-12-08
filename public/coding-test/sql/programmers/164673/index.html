@@ -1,4 +1,269 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조건에 부합하는 중고거래 댓글 조회하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>조건에 부합하는 중고거래 댓글 조회하기</h1><p><a href="../..">SQL</a> · 프로그래머스 164673</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/164673">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조건에 부합하는 중고거래 댓글 조회하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>조건에 부합하는 중고거래 댓글 조회하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 164673</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 조건에 부합하는 중고거래 댓글 조회하기 - 164673 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/164673) 
+
+### 성능 요약
+
+메모리: 0.0 MB, 시간: 0.00 ms
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+Empty
+
+### 제출 일자
+
+2025년 12월 01일 23:53:04
+
+### 문제 설명
+
+&lt;p&gt;다음은 중고거래 게시판 정보를 담은 &lt;code&gt;USED_GOODS_BOARD&lt;/code&gt; 테이블과 중고거래 게시판 첨부파일 정보를 담은 &lt;code&gt;USED_GOODS_REPLY&lt;/code&gt; 테이블입니다. &lt;code&gt;USED_GOODS_BOARD&lt;/code&gt; 테이블은 다음과 같으며 &lt;code&gt;BOARD_ID&lt;/code&gt;, &lt;code&gt;WRITER_ID&lt;/code&gt;, &lt;code&gt;TITLE&lt;/code&gt;, &lt;code&gt;CONTENTS&lt;/code&gt;, &lt;code&gt;PRICE&lt;/code&gt;, &lt;code&gt;CREATED_DATE&lt;/code&gt;, &lt;code&gt;STATUS&lt;/code&gt;, &lt;code&gt;VIEWS&lt;/code&gt;은 게시글 ID, 작성자 ID, 게시글 제목, 게시글 내용, 가격, 작성일, 거래상태, 조회수를 의미합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;BOARD_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(5)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;WRITER_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(50)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TITLE&lt;/td&gt;
+&lt;td&gt;VARCHAR(100)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CONTENTS&lt;/td&gt;
+&lt;td&gt;VARCHAR(1000)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PRICE&lt;/td&gt;
+&lt;td&gt;NUMBER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CREATED_DATE&lt;/td&gt;
+&lt;td&gt;DATE&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;STATUS&lt;/td&gt;
+&lt;td&gt;VARCHAR(10)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;VIEWS&lt;/td&gt;
+&lt;td&gt;NUMBER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;USED_GOODS_REPLY&lt;/code&gt; 테이블은 다음과 같으며 &lt;code&gt;REPLY_ID&lt;/code&gt;, &lt;code&gt;BOARD_ID&lt;/code&gt;, &lt;code&gt;WRITER_ID&lt;/code&gt;, &lt;code&gt;CONTENTS&lt;/code&gt;, &lt;code&gt;CREATED_DATE&lt;/code&gt;는 각각 댓글 ID, 게시글 ID, 작성자 ID, 댓글 내용, 작성일을 의미합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;REPLY_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(10)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;BOARD_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(5)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;WRITER_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(50)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CONTENTS&lt;/td&gt;
+&lt;td&gt;VARCHAR(1000)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CREATED_DATE&lt;/td&gt;
+&lt;td&gt;DATE&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;USED_GOODS_BOARD&lt;/code&gt;와 &lt;code&gt;USED_GOODS_REPLY&lt;/code&gt; 테이블에서 2022년 10월에 작성된 게시글 제목, 게시글  ID, 댓글 ID, 댓글 작성자 ID, 댓글 내용, 댓글 작성일을 조회하는 SQL문을 작성해주세요. 결과는 댓글 작성일을 기준으로 오름차순 정렬해주시고, 댓글 작성일이 같다면 게시글  제목을 기준으로 오름차순 정렬해주세요.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;USED_GOODS_BOARD&lt;/code&gt; 테이블이 다음과 같고&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;BOARD_ID&lt;/th&gt;
+&lt;th&gt;WRITER_ID&lt;/th&gt;
+&lt;th&gt;TITLE&lt;/th&gt;
+&lt;th&gt;CONTENTS&lt;/th&gt;
+&lt;th&gt;PRICE&lt;/th&gt;
+&lt;th&gt;CREATED_DATE&lt;/th&gt;
+&lt;th&gt;STATUS&lt;/th&gt;
+&lt;th&gt;VIEWS&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;B0001&lt;/td&gt;
+&lt;td&gt;kwag98&lt;/td&gt;
+&lt;td&gt;반려견 배변패드 팝니다&lt;/td&gt;
+&lt;td&gt;정말 저렴히 판매합니다. 전부 미개봉 새상품입니다.&lt;/td&gt;
+&lt;td&gt;12000&lt;/td&gt;
+&lt;td&gt;2022-10-01&lt;/td&gt;
+&lt;td&gt;DONE&lt;/td&gt;
+&lt;td&gt;250&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;B0002&lt;/td&gt;
+&lt;td&gt;lee871201&lt;/td&gt;
+&lt;td&gt;국내산 볶음참깨&lt;/td&gt;
+&lt;td&gt;직접 농사지은 참깨입니다.&lt;/td&gt;
+&lt;td&gt;3000&lt;/td&gt;
+&lt;td&gt;2022-10-02&lt;/td&gt;
+&lt;td&gt;DONE&lt;/td&gt;
+&lt;td&gt;121&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;B0003&lt;/td&gt;
+&lt;td&gt;goung12&lt;/td&gt;
+&lt;td&gt;배드민턴 라켓&lt;/td&gt;
+&lt;td&gt;사놓고 방치만 해서 팝니다.&lt;/td&gt;
+&lt;td&gt;9000&lt;/td&gt;
+&lt;td&gt;2022-10-02&lt;/td&gt;
+&lt;td&gt;SALE&lt;/td&gt;
+&lt;td&gt;212&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;B0004&lt;/td&gt;
+&lt;td&gt;keel1990&lt;/td&gt;
+&lt;td&gt;디올 귀걸이&lt;/td&gt;
+&lt;td&gt;신세계강남점에서 구입. 정품 아닐시 백퍼센트 환불&lt;/td&gt;
+&lt;td&gt;130000&lt;/td&gt;
+&lt;td&gt;2022-10-02&lt;/td&gt;
+&lt;td&gt;SALE&lt;/td&gt;
+&lt;td&gt;199&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;B0005&lt;/td&gt;
+&lt;td&gt;haphli01&lt;/td&gt;
+&lt;td&gt;스팸클래식 팔아요&lt;/td&gt;
+&lt;td&gt;유통기한 2025년까지에요&lt;/td&gt;
+&lt;td&gt;10000&lt;/td&gt;
+&lt;td&gt;2022-10-02&lt;/td&gt;
+&lt;td&gt;SALE&lt;/td&gt;
+&lt;td&gt;121&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;USED_GOODS_REPLY&lt;/code&gt; 테이블이 다음과 같을 때&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;REPLY_ID&lt;/th&gt;
+&lt;th&gt;BOARD_ID&lt;/th&gt;
+&lt;th&gt;WRITER_ID&lt;/th&gt;
+&lt;th&gt;CONTENTS&lt;/th&gt;
+&lt;th&gt;CREATED_DATE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;R000000001&lt;/td&gt;
+&lt;td&gt;B0001&lt;/td&gt;
+&lt;td&gt;s2s2123&lt;/td&gt;
+&lt;td&gt;구매하겠습니다. 쪽지 드립니다.&lt;/td&gt;
+&lt;td&gt;2022-10-02&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R000000002&lt;/td&gt;
+&lt;td&gt;B0002&lt;/td&gt;
+&lt;td&gt;hoho1112&lt;/td&gt;
+&lt;td&gt;쪽지 주세요.&lt;/td&gt;
+&lt;td&gt;2022-10-03&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R000000003&lt;/td&gt;
+&lt;td&gt;B0006&lt;/td&gt;
+&lt;td&gt;hwahwa2&lt;/td&gt;
+&lt;td&gt;삽니다. 연락주세요.&lt;/td&gt;
+&lt;td&gt;2022-10-03&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R000000004&lt;/td&gt;
+&lt;td&gt;B0007&lt;/td&gt;
+&lt;td&gt;hong02&lt;/td&gt;
+&lt;td&gt;예약중&lt;/td&gt;
+&lt;td&gt;2022-10-06&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R000000005&lt;/td&gt;
+&lt;td&gt;B0009&lt;/td&gt;
+&lt;td&gt;hanju23&lt;/td&gt;
+&lt;td&gt;구매완료&lt;/td&gt;
+&lt;td&gt;2022-10-07&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;SQL을 실행하면 다음과 같이 출력되어야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;TITLE&lt;/th&gt;
+&lt;th&gt;BOARD_ID&lt;/th&gt;
+&lt;th&gt;REPLY_ID&lt;/th&gt;
+&lt;th&gt;WRITER_ID&lt;/th&gt;
+&lt;th&gt;CONTENTS&lt;/th&gt;
+&lt;th&gt;CREATED_DATE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;반려견 배변패드 팝니다&lt;/td&gt;
+&lt;td&gt;B0001&lt;/td&gt;
+&lt;td&gt;R000000001&lt;/td&gt;
+&lt;td&gt;s2s2123&lt;/td&gt;
+&lt;td&gt;구매하겠습니다. 쪽지 드립니다.&lt;/td&gt;
+&lt;td&gt;2022-10-02&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;국내산 볶음참깨&lt;/td&gt;
+&lt;td&gt;B0002&lt;/td&gt;
+&lt;td&gt;R000000002&lt;/td&gt;
+&lt;td&gt;hoho1112&lt;/td&gt;
+&lt;td&gt;쪽지 주세요.&lt;/td&gt;
+&lt;td&gt;2022-10-03&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;h5&gt;주의사항&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;CREATED_DATE&lt;/code&gt;의 포맷이 예시의 포맷과 일치해야 정답처리 됩니다.&lt;/p&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT B.TITLE, B.BOARD_ID, R.REPLY_ID, R.WRITER_ID, R.CONTENTS, 
         DATE_FORMAT(R.CREATED_DATE, &#x27;%Y-%m-%d&#x27;) AS CREATED_DATE
 FROM USED_GOODS_BOARD AS B

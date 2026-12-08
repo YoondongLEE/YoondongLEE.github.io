@@ -1,4 +1,38 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>슈퍼 마리오 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>슈퍼 마리오</h1><p><a href="../..">Python</a> · 백준 2851</p><p><a href="https://www.acmicpc.net/problem/2851">문제 원문</a></p><pre><code>mushrooms = [int(input()) for _ in range(10)]
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>슈퍼 마리오 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>슈퍼 마리오</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 2851</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze I] 슈퍼 마리오 - 2851 
+
+[문제 링크](https://www.acmicpc.net/problem/2851) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 36 ms
+
+### 분류
+
+브루트포스 알고리즘, 구현, 누적 합
+
+### 제출 일자
+
+2025년 3월 3일 01:47:03
+
+### 문제 설명
+
+&lt;p&gt;슈퍼 마리오 앞에 10개의 버섯이 일렬로 놓여져 있다. 이 버섯을 먹으면 점수를 받는다.&lt;/p&gt;
+
+&lt;p&gt;슈퍼 마리오는 버섯을 처음부터 나온 순서대로 집으려고 한다. 하지만, 모든 버섯을 집을 필요는 없고 중간에 중단할 수 있다. 중간에 버섯을 먹는 것을 중단했다면, 그 이후에 나온 버섯은 모두 먹을 수 없다. 따라서 첫 버섯을 먹지 않았다면, 그 이후 버섯도 모두 먹을 수 없다.&lt;/p&gt;
+
+&lt;p&gt;마리오는 받은 점수의 합을 최대한 100에 가깝게 만들려고 한다.&lt;/p&gt;
+
+&lt;p&gt;버섯의 점수가 주어졌을 때, 마리오가 받는 점수를 출력하는 프로그램을 작성하시오.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;총 10개의 줄에 각각의 버섯의 점수가 주어진다. 이 값은 100보다 작거나 같은 양의 정수이다. 버섯이 나온 순서대로 점수가 주어진다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;첫째 줄에 마리오가 받는 점수를 출력한다. 만약 100에 가까운 수가 2개라면 (예: 98, 102) 마리오는 큰 값을 선택한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>mushrooms = [int(input()) for _ in range(10)]
 
 total = 0
 result = 0

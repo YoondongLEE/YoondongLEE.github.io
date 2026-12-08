@@ -1,4 +1,34 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X보다 작은 수 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>X보다 작은 수</h1><p><a href="../..">Python</a> · 백준 10871</p><p><a href="https://www.acmicpc.net/problem/10871">문제 원문</a></p><pre><code>N, X = map(int, input().split())
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X보다 작은 수 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>X보다 작은 수</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 10871</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze V] X보다 작은 수 - 10871 
+
+[문제 링크](https://www.acmicpc.net/problem/10871) 
+
+### 성능 요약
+
+메모리: 33432 KB, 시간: 40 ms
+
+### 분류
+
+구현
+
+### 제출 일자
+
+2025년 4월 7일 16:49:30
+
+### 문제 설명
+
+&lt;p&gt;정수 N개로 이루어진 수열 A와 정수 X가 주어진다. 이때, A에서 X보다 작은 수를 모두 출력하는 프로그램을 작성하시오.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;첫째 줄에 N과 X가 주어진다. (1 ≤ N, X ≤ 10,000)&lt;/p&gt;
+
+&lt;p&gt;둘째 줄에 수열 A를 이루는 정수 N개가 주어진다. 주어지는 정수는 모두 1보다 크거나 같고, 10,000보다 작거나 같은 정수이다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;X보다 작은 수를 입력받은 순서대로 공백으로 구분해 출력한다. X보다 작은 수는 적어도 하나 존재한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>N, X = map(int, input().split())
 arr = list(map(int, input().split()))
 
 for i in range(N):

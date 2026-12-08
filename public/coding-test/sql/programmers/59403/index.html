@@ -1,4 +1,110 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>동물의 아이디와 이름 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>동물의 아이디와 이름</h1><p><a href="../..">SQL</a> · 프로그래머스 59403</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/59403">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>동물의 아이디와 이름 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>동물의 아이디와 이름</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 59403</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 동물의 아이디와 이름 - 59403 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/59403?language=mysql) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 08월 12일 01:16:11
+
+### 문제 설명
+
+&lt;p&gt;&lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블은 동물 보호소에 들어온 동물의 정보를 담은 테이블입니다. &lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블 구조는 다음과 같으며, &lt;code&gt;ANIMAL_ID&lt;/code&gt;, &lt;code&gt;ANIMAL_TYPE&lt;/code&gt;, &lt;code&gt;DATETIME&lt;/code&gt;, &lt;code&gt;INTAKE_CONDITION&lt;/code&gt;, &lt;code&gt;NAME&lt;/code&gt;, &lt;code&gt;SEX_UPON_INTAKE&lt;/code&gt;는 각각 동물의 아이디, 생물 종, 보호 시작일, 보호 시작 시 상태, 이름, 성별 및 중성화 여부를 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;th&gt;TYPE&lt;/th&gt;
+&lt;th&gt;NULLABLE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;ANIMAL_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ANIMAL_TYPE&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DATETIME&lt;/td&gt;
+&lt;td&gt;DATETIME&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;INTAKE_CONDITION&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SEX_UPON_INTAKE&lt;/td&gt;
+&lt;td&gt;VARCHAR(N)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;동물 보호소에 들어온 모든 동물의 아이디와 이름을 ANIMAL_ID순으로 조회하는 SQL문을 작성해주세요. SQL을 실행하면 다음과 같이 출력되어야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;ANIMAL_ID&lt;/th&gt;
+&lt;th&gt;NAME&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;A349996&lt;/td&gt;
+&lt;td&gt;Sugar&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A350276&lt;/td&gt;
+&lt;td&gt;Jewel&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A350375&lt;/td&gt;
+&lt;td&gt;Meo&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A352555&lt;/td&gt;
+&lt;td&gt;Harley&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A352713&lt;/td&gt;
+&lt;td&gt;Gia&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A352872&lt;/td&gt;
+&lt;td&gt;Peanutbutter&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;A353259&lt;/td&gt;
+&lt;td&gt;Bj&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;((이하 생략))&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;p&gt;본 문제는 &lt;a href=&quot;https://www.kaggle.com/aaronschlegel/austin-animal-center-shelter-intakes-and-outcomes&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Kaggle의 &quot;Austin Animal Center Shelter Intakes and Outcomes&quot;&lt;/a&gt;에서 제공하는 데이터를 사용하였으며 &lt;a href=&quot;https://opendatacommons.org/licenses/odbl/1.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ODbL&lt;/a&gt;의 적용을 받습니다.&lt;/p&gt;
+
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT ANIMAL_ID, NAME
 from ANIMAL_INS
 order by ANIMAL_ID;</code></pre></main></html>

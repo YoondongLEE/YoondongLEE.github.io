@@ -1,4 +1,246 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울에 위치한 식당 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>서울에 위치한 식당 목록 출력하기</h1><p><a href="../..">SQL</a> · 프로그래머스 131118</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131118">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울에 위치한 식당 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>서울에 위치한 식당 목록 출력하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 131118</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 4] 서울에 위치한 식당 목록 출력하기 - 131118 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/131118) 
+
+### 성능 요약
+
+메모리: undefined, 시간: 
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+합계: 100.0 / 100.0
+
+### 제출 일자
+
+2026년 08월 29일 23:36:21
+
+### 문제 설명
+
+&lt;p&gt;다음은 식당의 정보를 담은 &lt;code&gt;REST_INFO&lt;/code&gt; 테이블과 식당의 리뷰 정보를 담은  &lt;code&gt;REST_REVIEW&lt;/code&gt; 테이블입니다. &lt;code&gt;REST_INFO&lt;/code&gt; 테이블은 다음과 같으며 &lt;code&gt;REST_ID&lt;/code&gt;, &lt;code&gt;REST_NAME&lt;/code&gt;, &lt;code&gt;FOOD_TYPE&lt;/code&gt;, &lt;code&gt;VIEWS&lt;/code&gt;, &lt;code&gt;FAVORITES&lt;/code&gt;, &lt;code&gt;PARKING_LOT&lt;/code&gt;, &lt;code&gt;ADDRESS&lt;/code&gt;, &lt;code&gt;TEL&lt;/code&gt;은 식당 ID, 식당 이름, 음식 종류, 조회수, 즐겨찾기수, 주차장 유무, 주소, 전화번호를 의미합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;REST_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(5)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;REST_NAME&lt;/td&gt;
+&lt;td&gt;VARCHAR(50)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;FOOD_TYPE&lt;/td&gt;
+&lt;td&gt;VARCHAR(20)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;VIEWS&lt;/td&gt;
+&lt;td&gt;NUMBER&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;FAVORITES&lt;/td&gt;
+&lt;td&gt;NUMBER&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PARKING_LOT&lt;/td&gt;
+&lt;td&gt;VARCHAR(1)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ADDRESS&lt;/td&gt;
+&lt;td&gt;VARCHAR(100)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TEL&lt;/td&gt;
+&lt;td&gt;VARCHAR(100)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;REST_REVIEW&lt;/code&gt; 테이블은 다음과 같으며 &lt;code&gt;REVIEW_ID&lt;/code&gt;, &lt;code&gt;REST_ID&lt;/code&gt;, &lt;code&gt;MEMBER_ID&lt;/code&gt;, &lt;code&gt;REVIEW_SCORE&lt;/code&gt;, &lt;code&gt;REVIEW_TEXT&lt;/code&gt;,&lt;code&gt;REVIEW_DATE&lt;/code&gt;는 각각 리뷰 ID, 식당 ID, 회원 ID, 점수, 리뷰 텍스트, 리뷰 작성일을 의미합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;REVIEW_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(10)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;REST_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(10)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MEMBER_ID&lt;/td&gt;
+&lt;td&gt;VARCHAR(100)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;REVIEW_SCORE&lt;/td&gt;
+&lt;td&gt;NUMBER&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;REVIEW_TEXT&lt;/td&gt;
+&lt;td&gt;VARCHAR(1000)&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;REVIEW_DATE&lt;/td&gt;
+&lt;td&gt;DATE&lt;/td&gt;
+&lt;td&gt;TRUE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;REST_INFO&lt;/code&gt;와 &lt;code&gt;REST_REVIEW&lt;/code&gt; 테이블에서 서울에 위치한 식당들의 식당 ID, 식당 이름, 음식 종류, 즐겨찾기수, 주소, 리뷰 평균 점수를 조회하는 SQL문을 작성해주세요. 이때 리뷰 평균점수는 소수점 세 번째 자리에서 반올림 해주시고 결과는 평균점수를 기준으로 내림차순 정렬해주시고, 평균점수가 같다면 즐겨찾기수를 기준으로 내림차순 정렬해주세요. &lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;REST_INFO&lt;/code&gt; 테이블이 다음과 같고&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;REST_ID&lt;/th&gt;
+&lt;th&gt;REST_NAME&lt;/th&gt;
+&lt;th&gt;FOOD_TYPE&lt;/th&gt;
+&lt;th&gt;VIEWS&lt;/th&gt;
+&lt;th&gt;FAVORITES&lt;/th&gt;
+&lt;th&gt;PARKING_LOT&lt;/th&gt;
+&lt;th&gt;ADDRESS&lt;/th&gt;
+&lt;th&gt;TEL&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;00028&lt;/td&gt;
+&lt;td&gt;대우부대찌개&lt;/td&gt;
+&lt;td&gt;한식&lt;/td&gt;
+&lt;td&gt;52310&lt;/td&gt;
+&lt;td&gt;10&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;td&gt;경기도 용인시 처인구 남사읍 처인성로 309&lt;/td&gt;
+&lt;td&gt;031-235-1235&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;00039&lt;/td&gt;
+&lt;td&gt;광주식당&lt;/td&gt;
+&lt;td&gt;한식&lt;/td&gt;
+&lt;td&gt;23001&lt;/td&gt;
+&lt;td&gt;20&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;td&gt;경기도 부천시 산업로8번길 60&lt;/td&gt;
+&lt;td&gt;031-235-6423&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;00035&lt;/td&gt;
+&lt;td&gt;삼촌식당&lt;/td&gt;
+&lt;td&gt;일식&lt;/td&gt;
+&lt;td&gt;532123&lt;/td&gt;
+&lt;td&gt;80&lt;/td&gt;
+&lt;td&gt;N&lt;/td&gt;
+&lt;td&gt;서울특별시 강서구 가로공원로76가길&lt;/td&gt;
+&lt;td&gt;02-135-1266&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&lt;code&gt;REST_REVIEW&lt;/code&gt; 테이블이 다음과 같을 때&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;REVIEW_ID&lt;/th&gt;
+&lt;th&gt;REST_ID&lt;/th&gt;
+&lt;th&gt;MEMBER_ID&lt;/th&gt;
+&lt;th&gt;REVIEW_SCORE&lt;/th&gt;
+&lt;th&gt;REVIEW_TEXT&lt;/th&gt;
+&lt;th&gt;REVIEW_DATE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;R000000065&lt;/td&gt;
+&lt;td&gt;00028&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;soobin97@naver.com&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;부찌 국물에서 샤브샤브 맛이나고 깔끔&lt;/td&gt;
+&lt;td&gt;2022-04-12&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R000000066&lt;/td&gt;
+&lt;td&gt;00039&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;yelin1130@gmail.com&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;김치찌개 최곱니다.&lt;/td&gt;
+&lt;td&gt;2022-02-12&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R000000067&lt;/td&gt;
+&lt;td&gt;00028&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;yelin1130@gmail.com&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;햄이 많아서 좋아요&lt;/td&gt;
+&lt;td&gt;2022-02-22&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R000000068&lt;/td&gt;
+&lt;td&gt;00035&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;ksyi0316@gmail.com&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;5&lt;/td&gt;
+&lt;td&gt;숙성회가 끝내줍니다.&lt;/td&gt;
+&lt;td&gt;2022-02-15&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R000000069&lt;/td&gt;
+&lt;td&gt;00035&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;yoonsy95@naver.com&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;4&lt;/td&gt;
+&lt;td&gt;비린내가 전혀없어요.&lt;/td&gt;
+&lt;td&gt;2022-04-16&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;SQL을 실행하면 다음과 같이 출력되어야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;REST_ID&lt;/th&gt;
+&lt;th&gt;REST_NAME&lt;/th&gt;
+&lt;th&gt;FOOD_TYPE&lt;/th&gt;
+&lt;th&gt;FAVORITES&lt;/th&gt;
+&lt;th&gt;ADDRESS&lt;/th&gt;
+&lt;th&gt;SCORE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;00035&lt;/td&gt;
+&lt;td&gt;삼촌식당&lt;/td&gt;
+&lt;td&gt;일식&lt;/td&gt;
+&lt;td&gt;80&lt;/td&gt;
+&lt;td&gt;서울특별시 강서구 가로공원로76가길&lt;/td&gt;
+&lt;td&gt;4.50&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT i.REST_ID,
         i.REST_NAME,
         i.FOOD_TYPE,

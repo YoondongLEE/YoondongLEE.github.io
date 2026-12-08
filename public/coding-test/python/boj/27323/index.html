@@ -1,4 +1,37 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>직사각형 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>직사각형</h1><p><a href="../..">Python</a> · 백준 27323</p><p><a href="https://www.acmicpc.net/problem/27323">문제 원문</a></p><pre><code>A = int(input())
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>직사각형 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>직사각형</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 27323</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze V] 직사각형 - 27323 
+
+[문제 링크](https://www.acmicpc.net/problem/27323) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 32 ms
+
+### 분류
+
+수학, 기하학, 사칙연산
+
+### 제출 일자
+
+2026년 3월 5일 00:07:46
+
+### 문제 설명
+
+&lt;p&gt;정수 &lt;var&gt;A, B&lt;/var&gt; 가 주어진다. 세로 길이가 &lt;var&gt;A&lt;/var&gt; cm, 가로 길이가 &lt;var&gt;B&lt;/var&gt; cm 인 아래와 같은 직사각형의 넓이를 cm&lt;sup&gt;2&lt;/sup&gt; 단위로 구하시오.&lt;/p&gt;
+
+&lt;p style=&quot;text-align: center;&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;https://upload.acmicpc.net/4709c305-92ed-40a0-ab2e-3ade81daed95/-/preview/&quot;&gt;&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;표준 입력에 다음과 같은 형태로 입력이 주어진다.&lt;/p&gt;
+
+&lt;pre&gt;&lt;var&gt;A&lt;/var&gt;
+&lt;var&gt;B&lt;/var&gt;&lt;/pre&gt;
+
+### 출력 
+
+ &lt;p&gt;세로 길이가 &lt;var&gt;A&lt;/var&gt; cm, 가로 길이가 &lt;var&gt;B&lt;/var&gt; cm인 직사각형의 넓이를 cm&lt;sup&gt;2&lt;/sup&gt; 단위로 구하고, 단위 (cm&lt;sup&gt;2&lt;/sup&gt;)를 생략하여 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>A = int(input())
 B = int(input())
 
 result = A * B

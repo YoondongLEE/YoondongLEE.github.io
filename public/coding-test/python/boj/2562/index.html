@@ -1,4 +1,38 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>최댓값 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>최댓값</h1><p><a href="../..">Python</a> · 백준 2562</p><p><a href="https://www.acmicpc.net/problem/2562">문제 원문</a></p><pre><code>arr = [0] * 9
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>최댓값 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>최댓값</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 백준 2562</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze III] 최댓값 - 2562 
+
+[문제 링크](https://www.acmicpc.net/problem/2562) 
+
+### 성능 요약
+
+메모리: 32412 KB, 시간: 32 ms
+
+### 분류
+
+구현
+
+### 제출 일자
+
+2025년 12월 11일 23:25:13
+
+### 문제 설명
+
+&lt;p&gt;9개의 서로 다른 자연수가 주어질 때, 이들 중 최댓값을 찾고 그 최댓값이 몇 번째 수인지를 구하는 프로그램을 작성하시오.&lt;/p&gt;
+
+&lt;p&gt;예를 들어, 서로 다른 9개의 자연수&lt;/p&gt;
+
+&lt;p&gt;3, 29, 38, 12, 57, 74, 40, 85, 61&lt;/p&gt;
+
+&lt;p&gt;이 주어지면, 이들 중 최댓값은 85이고, 이 값은 8번째 수이다.&lt;/p&gt;
+
+### 입력 
+
+ &lt;p&gt;첫째 줄부터 아홉 번째 줄까지 한 줄에 하나의 자연수가 주어진다. 주어지는 자연수는 100 보다 작다.&lt;/p&gt;
+
+### 출력 
+
+ &lt;p&gt;첫째 줄에 최댓값을 출력하고, 둘째 줄에 최댓값이 몇 번째 수인지를 출력한다.&lt;/p&gt;
+
+</div><h2>내 풀이</h2><pre><code>arr = [0] * 9
 
 for i in range(9):
     x = int(input())

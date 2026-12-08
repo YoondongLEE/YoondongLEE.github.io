@@ -1,4 +1,109 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>평균 일일 대여 요금 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>평균 일일 대여 요금 구하기</h1><p><a href="../..">SQL</a> · 프로그래머스 151136</p><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/151136">문제 원문</a></p><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>평균 일일 대여 요금 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>평균 일일 대여 요금 구하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 151136</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 평균 일일 대여 요금 구하기 - 151136 
+
+[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/151136) 
+
+### 성능 요약
+
+메모리: 0.0 MB, 시간: 0.00 ms
+
+### 구분
+
+코딩테스트 연습 &gt; SELECT
+
+### 채점결과
+
+Empty
+
+### 제출 일자
+
+2025년 12월 01일 23:21:12
+
+### 문제 설명
+
+&lt;p&gt;다음은 어느 자동차 대여 회사에서 대여중인 자동차들의 정보를 담은 &lt;code&gt;CAR_RENTAL_COMPANY_CAR&lt;/code&gt; 테이블입니다. &lt;code&gt;CAR_RENTAL_COMPANY_CAR&lt;/code&gt; 테이블은 아래와 같은 구조로 되어있으며, &lt;code&gt;CAR_ID&lt;/code&gt;, &lt;code&gt;CAR_TYPE&lt;/code&gt;, &lt;code&gt;DAILY_FEE&lt;/code&gt;, &lt;code&gt;OPTIONS&lt;/code&gt; 는 각각 자동차 ID, 자동차 종류, 일일 대여 요금(원), 자동차 옵션 리스트를 나타냅니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;Column name&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;th&gt;Nullable&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;CAR_ID&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CAR_TYPE&lt;/td&gt;
+&lt;td&gt;VARCHAR(255)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DAILY_FEE&lt;/td&gt;
+&lt;td&gt;INTEGER&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OPTIONS&lt;/td&gt;
+&lt;td&gt;VARCHAR(255)&lt;/td&gt;
+&lt;td&gt;FALSE&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;자동차 종류는 &#x27;세단&#x27;, &#x27;SUV&#x27;, &#x27;승합차&#x27;, &#x27;트럭&#x27;, &#x27;리무진&#x27; 이 있습니다. 자동차 옵션 리스트는 콤마(&#x27;,&#x27;)로 구분된 키워드 리스트(예: &#x27;열선시트&#x27;, &#x27;스마트키&#x27;, &#x27;주차감지센서&#x27;)로 되어있으며, 키워드 종류는 &#x27;주차감지센서&#x27;, &#x27;스마트키&#x27;, &#x27;네비게이션&#x27;, &#x27;통풍시트&#x27;, &#x27;열선시트&#x27;, &#x27;후방카메라&#x27;, &#x27;가죽시트&#x27; 가 있습니다.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;문제&lt;/h5&gt;
+
+&lt;p&gt;&lt;code&gt;CAR_RENTAL_COMPANY_CAR&lt;/code&gt; 테이블에서 자동차 종류가 &#x27;SUV&#x27;인 자동차들의 평균 일일 대여 요금을 출력하는 SQL문을 작성해주세요. 이때 평균 일일 대여 요금은 소수 첫 번째 자리에서 반올림하고, 컬럼명은 &lt;code&gt;AVERAGE_FEE&lt;/code&gt; 로 지정해주세요.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h5&gt;예시&lt;/h5&gt;
+
+&lt;p&gt;예를 들어 &lt;code&gt;CAR_RENTAL_COMPANY_CAR&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;CAR_ID&lt;/th&gt;
+&lt;th&gt;CAR_TYPE&lt;/th&gt;
+&lt;th&gt;DAILY_FEE&lt;/th&gt;
+&lt;th&gt;OPTIONS&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;세단&lt;/td&gt;
+&lt;td&gt;16000&lt;/td&gt;
+&lt;td&gt;가죽시트,열선시트,후방카메라&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;SUV&lt;/td&gt;
+&lt;td&gt;14000&lt;/td&gt;
+&lt;td&gt;스마트키,네비게이션,열선시트&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;SUV&lt;/td&gt;
+&lt;td&gt;22000&lt;/td&gt;
+&lt;td&gt;주차감지센서,후방카메라,가죽시트&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+&lt;p&gt;&#x27;SUV&#x27; 에 해당하는 자동차들의 평균 일일 대여 요금은 18,000 원 이므로, 다음과 같은 결과가 나와야 합니다.&lt;/p&gt;
+&lt;table class=&quot;table&quot;&gt;
+        &lt;thead&gt;&lt;tr&gt;
+&lt;th&gt;AVERAGE_FEE&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;18000&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+      &lt;/table&gt;
+
+&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT round(avg(daily_fee),0) as AVERAGE_FEE
 FROM CAR_RENTAL_COMPANY_CAR
 WHERE car_type = &#x27;SUV&#x27;
