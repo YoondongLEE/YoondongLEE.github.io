@@ -6,7 +6,7 @@
 <h3>채점결과</h3>
 <p>정확성: 100.0<br>합계: 100.0 / 100.0</p>
 <h3>제출 일자</h3>
-<p>2026년 12월 08일 15:21:52</p>
+<p>2026년 12월 08일 15:23:09</p>
 <blockquote>
 <p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
 </blockquote>
@@ -14,9 +14,7 @@
     answer = 0
     for i in range(len(signs)):
         if signs[i] == True:
-            value = absolutes[i]
-            answer += value
+            answer += absolutes[i]
         else:
-            value = -absolutes[i]
-            answer += value
+            answer += -absolutes[i]
     return answer</code></pre></main></html>
