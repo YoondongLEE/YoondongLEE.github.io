@@ -1,88 +1,65 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>베스트앨범 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>베스트앨범</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 42579</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 3] 베스트앨범 - 42579 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/42579) 
-
-### 성능 요약
-
-메모리: 11.4 MB, 시간: 0.05 ms
-
-### 구분
-
-코딩테스트 연습 &gt; 해시
-
-### 채점결과
-
-정확성: 100.0&lt;br/&gt;합계: 100.0 / 100.0
-
-### 제출 일자
-
-2026년 10월 04일 23:31:42
-
-### 문제 설명
-
-&lt;p&gt;스트리밍 사이트에서 장르 별로 가장 많이 재생된 노래를 두 개씩 모아 베스트 앨범을 출시하려 합니다. 노래는 고유 번호로 구분하며, 노래를 수록하는 기준은 다음과 같습니다.&lt;/p&gt;
-
-&lt;ol&gt;
-&lt;li&gt;속한 노래가 많이 재생된 장르를 먼저 수록합니다.&lt;/li&gt;
-&lt;li&gt;장르 내에서 많이 재생된 노래를 먼저 수록합니다.&lt;/li&gt;
-&lt;li&gt;장르 내에서 재생 횟수가 같은 노래 중에서는 고유 번호가 낮은 노래를 먼저 수록합니다.&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;노래의 장르를 나타내는 문자열 배열 genres와 노래별 재생 횟수를 나타내는 정수 배열 plays가 주어질 때, 베스트 앨범에 들어갈 노래의 고유 번호를 순서대로 return 하도록 solution 함수를 완성하세요.&lt;/p&gt;
-
-&lt;h5&gt;제한사항&lt;/h5&gt;
-
-&lt;ul&gt;
-&lt;li&gt;genres[i]는 고유번호가 i인 노래의 장르입니다.&lt;/li&gt;
-&lt;li&gt;plays[i]는 고유번호가 i인 노래가 재생된 횟수입니다.&lt;/li&gt;
-&lt;li&gt;genres와 plays의 길이는 같으며, 이는 1 이상 10,000 이하입니다.&lt;/li&gt;
-&lt;li&gt;장르 종류는 100개 미만입니다.&lt;/li&gt;
-&lt;li&gt;장르에 속한 곡이 하나라면, 하나의 곡만 선택합니다.&lt;/li&gt;
-&lt;li&gt;모든 장르는 재생된 횟수가 다릅니다.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h5&gt;입출력 예&lt;/h5&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;genres&lt;/th&gt;
-&lt;th&gt;plays&lt;/th&gt;
-&lt;th&gt;return&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;[&quot;classic&quot;, &quot;pop&quot;, &quot;classic&quot;, &quot;classic&quot;, &quot;pop&quot;]&lt;/td&gt;
-&lt;td&gt;[500, 600, 150, 800, 2500]&lt;/td&gt;
-&lt;td&gt;[4, 1, 3, 0]&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;h5&gt;입출력 예 설명&lt;/h5&gt;
-
-&lt;p&gt;classic 장르는 1,450회 재생되었으며, classic 노래는 다음과 같습니다.&lt;/p&gt;
-
-&lt;ul&gt;
-&lt;li&gt;고유 번호 3: 800회 재생&lt;/li&gt;
-&lt;li&gt;고유 번호 0: 500회 재생&lt;/li&gt;
-&lt;li&gt;고유 번호 2: 150회 재생&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;pop 장르는 3,100회 재생되었으며, pop 노래는 다음과 같습니다.&lt;/p&gt;
-
-&lt;ul&gt;
-&lt;li&gt;고유 번호 4: 2,500회 재생&lt;/li&gt;
-&lt;li&gt;고유 번호 1: 600회 재생&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;따라서 pop 장르의 [4, 1]번 노래를 먼저, classic 장르의 [3, 0]번 노래를 그다음에 수록합니다.&lt;/p&gt;
-
-&lt;ul&gt;
-&lt;li&gt;장르 별로 가장 많이 재생된 노래를 최대 두 개까지 모아 베스트 앨범을 출시하므로 2번 노래는 수록되지 않습니다.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;※ 공지 - 2019년 2월 28일 테스트케이스가 추가되었습니다.&lt;/p&gt;
-
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>def solution(genres, plays):
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>베스트앨범 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>베스트앨범</h1><p><a href="/coding-test/python/groups/%ED%95%B4%EC%8B%9C-8c311c49/">해시</a> · 프로그래머스 42579</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42579" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 11.4 MB, 시간: 0.05 ms</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; 해시</p>
+<h3>채점결과</h3>
+<p>정확성: 100.0<br>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 10월 04일 23:31:42</p>
+<h3>문제 설명</h3>
+<p>스트리밍 사이트에서 장르 별로 가장 많이 재생된 노래를 두 개씩 모아 베스트 앨범을 출시하려 합니다. 노래는 고유 번호로 구분하며, 노래를 수록하는 기준은 다음과 같습니다.</p>
+<ol>
+<li>속한 노래가 많이 재생된 장르를 먼저 수록합니다.</li>
+<li>장르 내에서 많이 재생된 노래를 먼저 수록합니다.</li>
+<li>장르 내에서 재생 횟수가 같은 노래 중에서는 고유 번호가 낮은 노래를 먼저 수록합니다.</li>
+</ol>
+<p>노래의 장르를 나타내는 문자열 배열 genres와 노래별 재생 횟수를 나타내는 정수 배열 plays가 주어질 때, 베스트 앨범에 들어갈 노래의 고유 번호를 순서대로 return 하도록 solution 함수를 완성하세요.</p>
+<h5>제한사항</h5>
+<ul>
+<li>genres[i]는 고유번호가 i인 노래의 장르입니다.</li>
+<li>plays[i]는 고유번호가 i인 노래가 재생된 횟수입니다.</li>
+<li>genres와 plays의 길이는 같으며, 이는 1 이상 10,000 이하입니다.</li>
+<li>장르 종류는 100개 미만입니다.</li>
+<li>장르에 속한 곡이 하나라면, 하나의 곡만 선택합니다.</li>
+<li>모든 장르는 재생된 횟수가 다릅니다.</li>
+</ul>
+<h5>입출력 예</h5>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>genres</th>
+<th>plays</th>
+<th>return</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>["classic", "pop", "classic", "classic", "pop"]</td>
+<td>[500, 600, 150, 800, 2500]</td>
+<td>[4, 1, 3, 0]</td>
+</tr>
+</tbody>
+      </table></div>
+<h5>입출력 예 설명</h5>
+<p>classic 장르는 1,450회 재생되었으며, classic 노래는 다음과 같습니다.</p>
+<ul>
+<li>고유 번호 3: 800회 재생</li>
+<li>고유 번호 0: 500회 재생</li>
+<li>고유 번호 2: 150회 재생</li>
+</ul>
+<p>pop 장르는 3,100회 재생되었으며, pop 노래는 다음과 같습니다.</p>
+<ul>
+<li>고유 번호 4: 2,500회 재생</li>
+<li>고유 번호 1: 600회 재생</li>
+</ul>
+<p>따라서 pop 장르의 [4, 1]번 노래를 먼저, classic 장르의 [3, 0]번 노래를 그다음에 수록합니다.</p>
+<ul>
+<li>장르 별로 가장 많이 재생된 노래를 최대 두 개까지 모아 베스트 앨범을 출시하므로 2번 노래는 수록되지 않습니다.</li>
+</ul>
+<p>※ 공지 - 2019년 2월 28일 테스트케이스가 추가되었습니다.</p>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>def solution(genres, plays):
     answer = []
     genre_sum = {}
     songs = {}

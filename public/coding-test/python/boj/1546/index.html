@@ -1,35 +1,18 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>평균 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>평균</h1><p><a href="/coding-test/python/groups/%EC%88%98%ED%95%99-5c67e857/">수학</a> · <a href="/coding-test/python/groups/%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-5faada11/">사칙연산</a> · 백준 1546</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze I] 평균 - 1546 
-
-[문제 링크](https://www.acmicpc.net/problem/1546) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 28 ms
-
-### 분류
-
-수학, 사칙연산
-
-### 제출 일자
-
-2025년 12월 12일 01:03:49
-
-### 문제 설명
-
-&lt;p&gt;세준이는 기말고사를 망쳤다. 세준이는 점수를 조작해서 집에 가져가기로 했다. 일단 세준이는 자기 점수 중에 최댓값을 골랐다. 이 값을 M이라고 한다. 그리고 나서 모든 점수를 점수/M*100으로 고쳤다.&lt;/p&gt;
-
-&lt;p&gt;예를 들어, 세준이의 최고점이 70이고, 수학점수가 50이었으면 수학점수는 50/70*100이 되어 71.43점이 된다.&lt;/p&gt;
-
-&lt;p&gt;세준이의 성적을 위의 방법대로 새로 계산했을 때, 새로운 평균을 구하는 프로그램을 작성하시오.&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;첫째 줄에 시험 본 과목의 개수 N이 주어진다. 이 값은 1000보다 작거나 같다. 둘째 줄에 세준이의 현재 성적이 주어진다. 이 값은 100보다 작거나 같은 음이 아닌 정수이고, 적어도 하나의 값은 0보다 크다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;첫째 줄에 새로운 평균을 출력한다. 실제 정답과 출력값의 절대오차 또는 상대오차가 10&lt;sup&gt;-2&lt;/sup&gt; 이하이면 정답이다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>평균 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>평균</h1><p><a href="/coding-test/python/groups/%EC%88%98%ED%95%99-5c67e857/">수학</a> · <a href="/coding-test/python/groups/%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-5faada11/">사칙연산</a> · 백준 1546</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/1546" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 28 ms</p>
+<h3>분류</h3>
+<p>수학, 사칙연산</p>
+<h3>제출 일자</h3>
+<p>2025년 12월 12일 01:03:49</p>
+<h3>문제 설명</h3>
+<p>세준이는 기말고사를 망쳤다. 세준이는 점수를 조작해서 집에 가져가기로 했다. 일단 세준이는 자기 점수 중에 최댓값을 골랐다. 이 값을 M이라고 한다. 그리고 나서 모든 점수를 점수/M*100으로 고쳤다.</p>
+<p>예를 들어, 세준이의 최고점이 70이고, 수학점수가 50이었으면 수학점수는 50/70*100이 되어 71.43점이 된다.</p>
+<p>세준이의 성적을 위의 방법대로 새로 계산했을 때, 새로운 평균을 구하는 프로그램을 작성하시오.</p>
+<h3>입력</h3>
+ <p>첫째 줄에 시험 본 과목의 개수 N이 주어진다. 이 값은 1000보다 작거나 같다. 둘째 줄에 세준이의 현재 성적이 주어진다. 이 값은 100보다 작거나 같은 음이 아닌 정수이고, 적어도 하나의 값은 0보다 크다.</p>
+<h3>출력</h3>
+ <p>첫째 줄에 새로운 평균을 출력한다. 실제 정답과 출력값의 절대오차 또는 상대오차가 10<sup>-2</sup> 이하이면 정답이다.</p>
 </div><h2>내 풀이</h2><pre><code>N = int(input())
 score = list(map(int, input().split()))
 

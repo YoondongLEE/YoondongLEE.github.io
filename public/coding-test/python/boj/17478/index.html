@@ -1,39 +1,20 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>재귀함수가 뭔가요？ · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>재귀함수가 뭔가요？</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · <a href="/coding-test/python/groups/%EC%9E%AC%EA%B7%80-f172d642/">재귀</a> · 백준 17478</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Silver V] 재귀함수가 뭔가요? - 17478 
-
-[문제 링크](https://www.acmicpc.net/problem/17478) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 36 ms
-
-### 분류
-
-구현, 재귀
-
-### 제출 일자
-
-2025년 3월 19일 17:51:07
-
-### 문제 설명
-
-&lt;p&gt;평소에 질문을 잘 받아주기로 유명한 중앙대학교의 JH 교수님은 학생들로부터 재귀함수가 무엇인지에 대하여 많은 질문을 받아왔다.&lt;/p&gt;
-
-&lt;p&gt;매번 질문을 잘 받아주셨던 JH 교수님이지만 그는 중앙대학교가 자신과 맞는가에 대한 고민을 항상 해왔다.&lt;/p&gt;
-
-&lt;p&gt;중앙대학교와 자신의 길이 맞지 않다고 생각한 JH 교수님은 결국 중앙대학교를 떠나기로 결정하였다.&lt;/p&gt;
-
-&lt;p&gt;떠나기 전까지도 제자들을 생각하셨던 JH 교수님은 재귀함수가 무엇인지 물어보는 학생들을 위한 작은 선물로 자동 응답 챗봇을 준비하기로 했다.&lt;/p&gt;
-
-&lt;p&gt;JH 교수님이 만들 챗봇의 응답을 출력하는 프로그램을 만들어보자.&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;교수님이 출력을 원하는 재귀 횟수 N(1 ≤ N ≤ 50)이 주어진다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;출력 예시를 보고 재귀 횟수에 따른 챗봇의 응답을 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>재귀함수가 뭔가요？ · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>재귀함수가 뭔가요？</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · <a href="/coding-test/python/groups/%EC%9E%AC%EA%B7%80-f172d642/">재귀</a> · 백준 17478</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/17478" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 36 ms</p>
+<h3>분류</h3>
+<p>구현, 재귀</p>
+<h3>제출 일자</h3>
+<p>2025년 3월 19일 17:51:07</p>
+<h3>문제 설명</h3>
+<p>평소에 질문을 잘 받아주기로 유명한 중앙대학교의 JH 교수님은 학생들로부터 재귀함수가 무엇인지에 대하여 많은 질문을 받아왔다.</p>
+<p>매번 질문을 잘 받아주셨던 JH 교수님이지만 그는 중앙대학교가 자신과 맞는가에 대한 고민을 항상 해왔다.</p>
+<p>중앙대학교와 자신의 길이 맞지 않다고 생각한 JH 교수님은 결국 중앙대학교를 떠나기로 결정하였다.</p>
+<p>떠나기 전까지도 제자들을 생각하셨던 JH 교수님은 재귀함수가 무엇인지 물어보는 학생들을 위한 작은 선물로 자동 응답 챗봇을 준비하기로 했다.</p>
+<p>JH 교수님이 만들 챗봇의 응답을 출력하는 프로그램을 만들어보자.</p>
+<h3>입력</h3>
+ <p>교수님이 출력을 원하는 재귀 횟수 N(1 ≤ N ≤ 50)이 주어진다.</p>
+<h3>출력</h3>
+ <p>출력 예시를 보고 재귀 횟수에 따른 챗봇의 응답을 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>
 N = int(input())
 

@@ -1,118 +1,105 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모든 레코드 조회하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>모든 레코드 조회하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 59034</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 모든 레코드 조회하기 - 59034 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/59034) 
-
-### 성능 요약
-
-메모리: undefined, 시간: 
-
-### 구분
-
-코딩테스트 연습 &gt; SELECT
-
-### 채점결과
-
-합계: 100.0 / 100.0
-
-### 제출 일자
-
-2026년 08월 12일 01:00:39
-
-### 문제 설명
-
-&lt;p&gt;&lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블은 동물 보호소에 들어온 동물의 정보를 담은 테이블입니다. &lt;code&gt;ANIMAL_INS&lt;/code&gt; 테이블 구조는 다음과 같으며, &lt;code&gt;ANIMAL_ID&lt;/code&gt;, &lt;code&gt;ANIMAL_TYPE&lt;/code&gt;, &lt;code&gt;DATETIME&lt;/code&gt;, &lt;code&gt;INTAKE_CONDITION&lt;/code&gt;, &lt;code&gt;NAME&lt;/code&gt;, &lt;code&gt;SEX_UPON_INTAKE&lt;/code&gt;는 각각 동물의 아이디, 생물 종, 보호 시작일, 보호 시작 시 상태, 이름, 성별 및 중성화 여부를 나타냅니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;NAME&lt;/th&gt;
-&lt;th&gt;TYPE&lt;/th&gt;
-&lt;th&gt;NULLABLE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;ANIMAL_ID&lt;/td&gt;
-&lt;td&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;ANIMAL_TYPE&lt;/td&gt;
-&lt;td&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;DATETIME&lt;/td&gt;
-&lt;td&gt;DATETIME&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;INTAKE_CONDITION&lt;/td&gt;
-&lt;td&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;NAME&lt;/td&gt;
-&lt;td&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;TRUE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;SEX_UPON_INTAKE&lt;/td&gt;
-&lt;td&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;동물 보호소에 들어온 모든 동물의 정보를 ANIMAL_ID순으로 조회하는 SQL문을 작성해주세요. SQL을 실행하면 다음과 같이 출력되어야 합니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;ANIMAL_ID&lt;/th&gt;
-&lt;th&gt;ANIMAL_TYPE&lt;/th&gt;
-&lt;th&gt;DATETIME&lt;/th&gt;
-&lt;th&gt;INTAKE_CONDITION&lt;/th&gt;
-&lt;th&gt;NAME&lt;/th&gt;
-&lt;th&gt;SEX_UPON_INTAKE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;A349996&lt;/td&gt;
-&lt;td&gt;Cat&lt;/td&gt;
-&lt;td&gt;2018-01-22 14:32:00&lt;/td&gt;
-&lt;td&gt;Normal&lt;/td&gt;
-&lt;td&gt;Sugar&lt;/td&gt;
-&lt;td&gt;Neutered Male&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;A350276&lt;/td&gt;
-&lt;td&gt;Cat&lt;/td&gt;
-&lt;td&gt;2017-08-13 13:50:00&lt;/td&gt;
-&lt;td&gt;Normal&lt;/td&gt;
-&lt;td&gt;Jewel&lt;/td&gt;
-&lt;td&gt;Spayed Female&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;A350375&lt;/td&gt;
-&lt;td&gt;Cat&lt;/td&gt;
-&lt;td&gt;2017-03-06 15:01:00&lt;/td&gt;
-&lt;td&gt;Normal&lt;/td&gt;
-&lt;td&gt;Meo&lt;/td&gt;
-&lt;td&gt;Neutered Male&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;A352555&lt;/td&gt;
-&lt;td&gt;Dog&lt;/td&gt;
-&lt;td&gt;2014-08-08 04:20:00&lt;/td&gt;
-&lt;td&gt;Normal&lt;/td&gt;
-&lt;td&gt;Harley&lt;/td&gt;
-&lt;td&gt;Spayed Female&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;..이하 생략&lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;p&gt;본 문제는 &lt;a href=&quot;https://www.kaggle.com/aaronschlegel/austin-animal-center-shelter-intakes-and-outcomes&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Kaggle의 &quot;Austin Animal Center Shelter Intakes and Outcomes&quot;&lt;/a&gt;에서 제공하는 데이터를 사용하였으며 &lt;a href=&quot;https://opendatacommons.org/licenses/odbl/1.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ODbL&lt;/a&gt;의 적용을 받습니다.&lt;/p&gt;
-
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모든 레코드 조회하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>모든 레코드 조회하기</h1><p><a href="/coding-test/sql/groups/select-6e426169/">SELECT</a> · 프로그래머스 59034</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/59034" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: undefined, 시간:</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; SELECT</p>
+<h3>채점결과</h3>
+<p>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 08월 12일 01:00:39</p>
+<h3>문제 설명</h3>
+<p><code>ANIMAL_INS</code> 테이블은 동물 보호소에 들어온 동물의 정보를 담은 테이블입니다. <code>ANIMAL_INS</code> 테이블 구조는 다음과 같으며, <code>ANIMAL_ID</code>, <code>ANIMAL_TYPE</code>, <code>DATETIME</code>, <code>INTAKE_CONDITION</code>, <code>NAME</code>, <code>SEX_UPON_INTAKE</code>는 각각 동물의 아이디, 생물 종, 보호 시작일, 보호 시작 시 상태, 이름, 성별 및 중성화 여부를 나타냅니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>NAME</th>
+<th>TYPE</th>
+<th>NULLABLE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>ANIMAL_ID</td>
+<td>VARCHAR(N)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>ANIMAL_TYPE</td>
+<td>VARCHAR(N)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>DATETIME</td>
+<td>DATETIME</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>INTAKE_CONDITION</td>
+<td>VARCHAR(N)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>NAME</td>
+<td>VARCHAR(N)</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>SEX_UPON_INTAKE</td>
+<td>VARCHAR(N)</td>
+<td>FALSE</td>
+</tr>
+</tbody>
+      </table></div>
+<p>동물 보호소에 들어온 모든 동물의 정보를 ANIMAL_ID순으로 조회하는 SQL문을 작성해주세요. SQL을 실행하면 다음과 같이 출력되어야 합니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>ANIMAL_ID</th>
+<th>ANIMAL_TYPE</th>
+<th>DATETIME</th>
+<th>INTAKE_CONDITION</th>
+<th>NAME</th>
+<th>SEX_UPON_INTAKE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>A349996</td>
+<td>Cat</td>
+<td>2018-01-22 14:32:00</td>
+<td>Normal</td>
+<td>Sugar</td>
+<td>Neutered Male</td>
+</tr>
+<tr>
+<td>A350276</td>
+<td>Cat</td>
+<td>2017-08-13 13:50:00</td>
+<td>Normal</td>
+<td>Jewel</td>
+<td>Spayed Female</td>
+</tr>
+<tr>
+<td>A350375</td>
+<td>Cat</td>
+<td>2017-03-06 15:01:00</td>
+<td>Normal</td>
+<td>Meo</td>
+<td>Neutered Male</td>
+</tr>
+<tr>
+<td>A352555</td>
+<td>Dog</td>
+<td>2014-08-08 04:20:00</td>
+<td>Normal</td>
+<td>Harley</td>
+<td>Spayed Female</td>
+</tr>
+</tbody>
+      </table></div>
+<p>..이하 생략</p>
+<hr>
+<p>본 문제는 <a href="https://www.kaggle.com/aaronschlegel/austin-animal-center-shelter-intakes-and-outcomes" rel="noopener noreferrer">Kaggle의 "Austin Animal Center Shelter Intakes and Outcomes"</a>에서 제공하는 데이터를 사용하였으며 <a href="https://opendatacommons.org/licenses/odbl/1.0/" rel="noopener noreferrer">ODbL</a>의 적용을 받습니다.</p>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT ANIMAL_ID, ANIMAL_TYPE, DATETIME, INTAKE_CONDITION, NAME, SEX_UPON_INTAKE
 from ANIMAL_INS
 order by ANIMAL_ID

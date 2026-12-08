@@ -1,100 +1,84 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가장 비싼 상품 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>가장 비싼 상품 구하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 131697</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 가장 비싼 상품 구하기 - 131697 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/131697) 
-
-### 성능 요약
-
-메모리: undefined, 시간: 
-
-### 구분
-
-코딩테스트 연습 &gt; SUM， MAX， MIN
-
-### 채점결과
-
-합계: 100.0 / 100.0
-
-### 제출 일자
-
-2026년 09월 03일 00:48:08
-
-### 문제 설명
-
-&lt;p&gt;다음은 어느 의류 쇼핑몰에서 판매 중인 상품들의 정보를 담은 &lt;code&gt;PRODUCT&lt;/code&gt; 테이블입니다. &lt;code&gt;PRODUCT&lt;/code&gt; 테이블은 아래와 같은 구조로 되어있으며, &lt;code&gt;PRODUCT_ID&lt;/code&gt;, &lt;code&gt;PRODUCT_CODE&lt;/code&gt;, &lt;code&gt;PRICE&lt;/code&gt;는 각각 상품 ID, 상품코드, 판매가를 나타냅니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;Column name&lt;/th&gt;
-&lt;th&gt;Type&lt;/th&gt;
-&lt;th&gt;Nullable&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;PRODUCT_ID&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PRODUCT_CODE&lt;/td&gt;
-&lt;td&gt;VARCHAR(8)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PRICE&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;상품 별로 중복되지 않는 8자리 상품코드 값을 가지며, 앞 2자리는 카테고리 코드를 의미합니다.&lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;h5&gt;문제&lt;/h5&gt;
-
-&lt;p&gt;&lt;code&gt;PRODUCT&lt;/code&gt; 테이블에서 판매 중인 상품 중 가장 높은 판매가를 출력하는 SQL문을 작성해주세요. 이때 컬럼명은 MAX_PRICE로 지정해주세요.&lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;h5&gt;예시&lt;/h5&gt;
-
-&lt;p&gt;예를 들어 &lt;code&gt;PRODUCT&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;PRODUCT_ID&lt;/th&gt;
-&lt;th&gt;PRODUCT_CODE&lt;/th&gt;
-&lt;th&gt;PRICE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;A1000001&lt;/td&gt;
-&lt;td&gt;10000&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;A2000005&lt;/td&gt;
-&lt;td&gt;9000&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;C1000006&lt;/td&gt;
-&lt;td&gt;22000&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;가장 높은 판매가는 22,000 원 이므로, 다음과 같은 결과가 나와야 합니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;MAX_PRICE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;22000&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가장 비싼 상품 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>가장 비싼 상품 구하기</h1><p><a href="/coding-test/sql/groups/sum-max-min-c3707f39/">SUM, MAX, MIN</a> · 프로그래머스 131697</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131697" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: undefined, 시간:</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; SUM， MAX， MIN</p>
+<h3>채점결과</h3>
+<p>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 09월 03일 00:48:08</p>
+<h3>문제 설명</h3>
+<p>다음은 어느 의류 쇼핑몰에서 판매 중인 상품들의 정보를 담은 <code>PRODUCT</code> 테이블입니다. <code>PRODUCT</code> 테이블은 아래와 같은 구조로 되어있으며, <code>PRODUCT_ID</code>, <code>PRODUCT_CODE</code>, <code>PRICE</code>는 각각 상품 ID, 상품코드, 판매가를 나타냅니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>Column name</th>
+<th>Type</th>
+<th>Nullable</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>PRODUCT_ID</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>PRODUCT_CODE</td>
+<td>VARCHAR(8)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>PRICE</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+</tr>
+</tbody>
+      </table></div>
+<p>상품 별로 중복되지 않는 8자리 상품코드 값을 가지며, 앞 2자리는 카테고리 코드를 의미합니다.</p>
+<hr>
+<h5>문제</h5>
+<p><code>PRODUCT</code> 테이블에서 판매 중인 상품 중 가장 높은 판매가를 출력하는 SQL문을 작성해주세요. 이때 컬럼명은 MAX_PRICE로 지정해주세요.</p>
+<hr>
+<h5>예시</h5>
+<p>예를 들어 <code>PRODUCT</code> 테이블이 다음과 같다면</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>PRODUCT_ID</th>
+<th>PRODUCT_CODE</th>
+<th>PRICE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>1</td>
+<td>A1000001</td>
+<td>10000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A2000005</td>
+<td>9000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C1000006</td>
+<td>22000</td>
+</tr>
+</tbody>
+      </table></div>
+<p>가장 높은 판매가는 22,000 원 이므로, 다음과 같은 결과가 나와야 합니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>MAX_PRICE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>22000</td>
+</tr>
+</tbody>
+      </table></div>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT max(price) as MAX_PRICE
 FROM PRODUCT
 ;</code></pre></main></html>

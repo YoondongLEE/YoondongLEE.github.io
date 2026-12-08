@@ -1,18 +1,12 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>중간값 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>중간값 찾기</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · SWEA 2063</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [D1] 중간값 찾기 - 2063 
-
-[문제 링크](https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5QPsXKA2UDFAUq) 
-
-### 성능 요약
-
-메모리: 60,544 KB, 시간: 68 ms, 코드길이: 250 Bytes
-
-### 제출 일자
-
-2025-02-09 14:21
-
-
-
-&gt; 출처: SW Expert Academy, https://swexpertacademy.com/main/code/problem/problemList.do</div><h2>내 풀이</h2><pre><code>N = int(input())
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>중간값 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>중간값 찾기</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · SWEA 2063</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://swexpertacademy.com/main/code/problem/problemDetail.do?contestProbId=AV5QPsXKA2UDFAUq" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 60,544 KB, 시간: 68 ms, 코드길이: 250 Bytes</p>
+<h3>제출 일자</h3>
+<p>2025-02-09 14:21</p>
+<blockquote>
+<p>출처: SW Expert Academy, https://swexpertacademy.com/main/code/problem/problemList.do</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>N = int(input())
 score = list(map(int, input().split()))
 
 for i in range(N-1, 0, -1):

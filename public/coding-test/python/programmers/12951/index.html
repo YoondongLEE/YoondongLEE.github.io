@@ -1,64 +1,48 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JadenCase 문자열 만들기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>JadenCase 문자열 만들기</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 12951</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] JadenCase 문자열 만들기 - 12951 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/12951) 
-
-### 성능 요약
-
-메모리: 11.2 MB, 시간: 0.02 ms
-
-### 구분
-
-코딩테스트 연습 &gt; 연습문제
-
-### 채점결과
-
-정확성: 100.0&lt;br/&gt;합계: 100.0 / 100.0
-
-### 제출 일자
-
-2026년 10월 24일 17:07:18
-
-### 문제 설명
-
-&lt;p&gt;JadenCase란 모든 단어의 첫 문자가 대문자이고, 그 외의 알파벳은 소문자인 문자열입니다. 단, 첫 문자가 알파벳이 아닐 때에는 이어지는 알파벳은 소문자로 쓰면 됩니다. (첫 번째 입출력 예 참고)&lt;br&gt;
-문자열 s가 주어졌을 때, s를 JadenCase로 바꾼 문자열을 리턴하는 함수, solution을 완성해주세요.&lt;/p&gt;
-
-&lt;h5&gt;제한 조건&lt;/h5&gt;
-
-&lt;ul&gt;
-&lt;li&gt;s는 길이 1 이상 200 이하인 문자열입니다.&lt;/li&gt;
-&lt;li&gt;s는 알파벳과 숫자, 공백문자(&quot; &quot;)로 이루어져 있습니다.
-
-&lt;ul&gt;
-&lt;li&gt;숫자는 단어의 첫 문자로만 나옵니다.&lt;/li&gt;
-&lt;li&gt;숫자로만 이루어진 단어는 없습니다.&lt;/li&gt;
-&lt;li&gt;공백문자가 연속해서 나올 수 있습니다.&lt;/li&gt;
-&lt;/ul&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h5&gt;입출력 예&lt;/h5&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;s&lt;/th&gt;
-&lt;th style=&quot;text-align: center&quot;&gt;return&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;&quot;3people unFollowed me&quot;&lt;/td&gt;
-&lt;td style=&quot;text-align: center&quot;&gt;&quot;3people Unfollowed Me&quot;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;&quot;for the last week&quot;&lt;/td&gt;
-&lt;td style=&quot;text-align: center&quot;&gt;&quot;For The Last Week&quot;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;hr&gt;
-
-&lt;p&gt;※ 공지 - 2022년 1월 14일 제한 조건과 테스트 케이스가 추가되었습니다.&lt;/p&gt;
-
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>def solution(s):
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JadenCase 문자열 만들기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>JadenCase 문자열 만들기</h1><p><a href="/coding-test/python/groups/%EC%97%B0%EC%8A%B5%EB%AC%B8%EC%A0%9C-77e8cb87/">연습문제</a> · 프로그래머스 12951</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12951" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 11.2 MB, 시간: 0.02 ms</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; 연습문제</p>
+<h3>채점결과</h3>
+<p>정확성: 100.0<br>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 10월 24일 17:07:18</p>
+<h3>문제 설명</h3>
+<p>JadenCase란 모든 단어의 첫 문자가 대문자이고, 그 외의 알파벳은 소문자인 문자열입니다. 단, 첫 문자가 알파벳이 아닐 때에는 이어지는 알파벳은 소문자로 쓰면 됩니다. (첫 번째 입출력 예 참고)<br>
+문자열 s가 주어졌을 때, s를 JadenCase로 바꾼 문자열을 리턴하는 함수, solution을 완성해주세요.</p>
+<h5>제한 조건</h5>
+<ul>
+<li>s는 길이 1 이상 200 이하인 문자열입니다.</li>
+<li>s는 알파벳과 숫자, 공백문자(" ")로 이루어져 있습니다.
+<ul>
+<li>숫자는 단어의 첫 문자로만 나옵니다.</li>
+<li>숫자로만 이루어진 단어는 없습니다.</li>
+<li>공백문자가 연속해서 나올 수 있습니다.</li>
+</ul></li>
+</ul>
+<h5>입출력 예</h5>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>s</th>
+<th>return</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>"3people unFollowed me"</td>
+<td>"3people Unfollowed Me"</td>
+</tr>
+<tr>
+<td>"for the last week"</td>
+<td>"For The Last Week"</td>
+</tr>
+</tbody>
+      </table></div>
+<hr>
+<p>※ 공지 - 2022년 1월 14일 제한 조건과 테스트 케이스가 추가되었습니다.</p>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>def solution(s):
     answer = &#x27;&#x27;
     for i in range(len(s)):
         # 문장의 첫번째 글자가 알파벳이면 Upper

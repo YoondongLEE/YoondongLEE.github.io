@@ -1,33 +1,17 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>성 지키기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>성 지키기</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · 백준 1236</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze I] 성 지키기 - 1236 
-
-[문제 링크](https://www.acmicpc.net/problem/1236) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 36 ms
-
-### 분류
-
-구현
-
-### 제출 일자
-
-2025년 3월 3일 18:54:40
-
-### 문제 설명
-
-&lt;p&gt;영식이는 직사각형 모양의 성을 가지고 있다. 성의 1층은 몇 명의 경비원에 의해서 보호되고 있다. 영식이는 모든 행과 모든 열에 한 명 이상의 경비원이 있으면 좋겠다고 생각했다.&lt;/p&gt;
-
-&lt;p&gt;성의 크기와 경비원이 어디있는지 주어졌을 때, 몇 명의 경비원을 최소로 추가해야 영식이를 만족시키는지 구하는 프로그램을 작성하시오.&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;첫째 줄에 성의 세로 크기 N과 가로 크기 M이 주어진다. N과 M은 50보다 작거나 같은 자연수이다. 둘째 줄부터 N개의 줄에는 성의 상태가 주어진다. 성의 상태는 .은 빈칸, X는 경비원이 있는 칸이다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;첫째 줄에 추가해야 하는 경비원의 최솟값을 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>성 지키기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>성 지키기</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · 백준 1236</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/1236" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 36 ms</p>
+<h3>분류</h3>
+<p>구현</p>
+<h3>제출 일자</h3>
+<p>2025년 3월 3일 18:54:40</p>
+<h3>문제 설명</h3>
+<p>영식이는 직사각형 모양의 성을 가지고 있다. 성의 1층은 몇 명의 경비원에 의해서 보호되고 있다. 영식이는 모든 행과 모든 열에 한 명 이상의 경비원이 있으면 좋겠다고 생각했다.</p>
+<p>성의 크기와 경비원이 어디있는지 주어졌을 때, 몇 명의 경비원을 최소로 추가해야 영식이를 만족시키는지 구하는 프로그램을 작성하시오.</p>
+<h3>입력</h3>
+ <p>첫째 줄에 성의 세로 크기 N과 가로 크기 M이 주어진다. N과 M은 50보다 작거나 같은 자연수이다. 둘째 줄부터 N개의 줄에는 성의 상태가 주어진다. 성의 상태는 .은 빈칸, X는 경비원이 있는 칸이다.</p>
+<h3>출력</h3>
+ <p>첫째 줄에 추가해야 하는 경비원의 최솟값을 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>N, M = map(int, input().split())
 cas = [list(input()) for _ in range(N)]
 

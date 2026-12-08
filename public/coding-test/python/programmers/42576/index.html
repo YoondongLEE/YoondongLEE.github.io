@@ -1,80 +1,60 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>완주하지 못한 선수 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>완주하지 못한 선수</h1><p><a href="/coding-test/python/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 42576</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 완주하지 못한 선수 - 42576 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/42576) 
-
-### 성능 요약
-
-메모리: 25.3 MB, 시간: 44.08 ms
-
-### 구분
-
-코딩테스트 연습 &gt; 해시
-
-### 채점결과
-
-정확성: 58.3&lt;br/&gt;효율성: 41.7&lt;br/&gt;합계: 100.0 / 100.0
-
-### 제출 일자
-
-2026년 10월 04일 20:40:19
-
-### 문제 설명
-
-&lt;p&gt;수많은 마라톤 선수들이 마라톤에 참여하였습니다. 단 한 명의 선수를 제외하고는 모든 선수가 마라톤을 완주하였습니다.&lt;/p&gt;
-
-&lt;p&gt;마라톤에 참여한 선수들의 이름이 담긴 배열 participant와 완주한 선수들의 이름이 담긴 배열 completion이 주어질 때, 완주하지 못한 선수의 이름을 return 하도록 solution 함수를 작성해주세요.&lt;/p&gt;
-
-&lt;h5&gt;제한사항&lt;/h5&gt;
-
-&lt;ul&gt;
-&lt;li&gt;마라톤 경기에 참여한 선수의 수는 1명 이상 100,000명 이하입니다.&lt;/li&gt;
-&lt;li&gt;completion의 길이는 participant의 길이보다 1 작습니다.&lt;/li&gt;
-&lt;li&gt;참가자의 이름은 1개 이상 20개 이하의 알파벳 소문자로 이루어져 있습니다.&lt;/li&gt;
-&lt;li&gt;참가자 중에는 동명이인이 있을 수 있습니다.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h5&gt;입출력 예&lt;/h5&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;participant&lt;/th&gt;
-&lt;th&gt;completion&lt;/th&gt;
-&lt;th&gt;return&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;[&quot;leo&quot;, &quot;kiki&quot;, &quot;eden&quot;]&lt;/td&gt;
-&lt;td&gt;[&quot;eden&quot;, &quot;kiki&quot;]&lt;/td&gt;
-&lt;td&gt;&quot;leo&quot;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;[&quot;marina&quot;, &quot;josipa&quot;, &quot;nikola&quot;, &quot;vinko&quot;, &quot;filipa&quot;]&lt;/td&gt;
-&lt;td&gt;[&quot;josipa&quot;, &quot;filipa&quot;, &quot;marina&quot;, &quot;nikola&quot;]&lt;/td&gt;
-&lt;td&gt;&quot;vinko&quot;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;[&quot;mislav&quot;, &quot;stanko&quot;, &quot;mislav&quot;, &quot;ana&quot;]&lt;/td&gt;
-&lt;td&gt;[&quot;stanko&quot;, &quot;ana&quot;, &quot;mislav&quot;]&lt;/td&gt;
-&lt;td&gt;&quot;mislav&quot;&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;h5&gt;입출력 예 설명&lt;/h5&gt;
-
-&lt;p&gt;예제 #1&lt;br&gt;
-&quot;leo&quot;는 참여자 명단에는 있지만, 완주자 명단에는 없기 때문에 완주하지 못했습니다.&lt;/p&gt;
-
-&lt;p&gt;예제 #2&lt;br&gt;
-&quot;vinko&quot;는 참여자 명단에는 있지만, 완주자 명단에는 없기 때문에 완주하지 못했습니다.&lt;/p&gt;
-
-&lt;p&gt;예제 #3&lt;br&gt;
-&quot;mislav&quot;는 참여자 명단에는 두 명이 있지만, 완주자 명단에는 한 명밖에 없기 때문에 한명은 완주하지 못했습니다.&lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;p&gt;※ 공지 - 2023년 01월 25일 테스트케이스가 추가되었습니다.&lt;/p&gt;
-
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>def solution(participant, completion):
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>완주하지 못한 선수 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>완주하지 못한 선수</h1><p><a href="/coding-test/python/groups/%ED%95%B4%EC%8B%9C-8c311c49/">해시</a> · 프로그래머스 42576</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/42576" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 25.3 MB, 시간: 44.08 ms</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; 해시</p>
+<h3>채점결과</h3>
+<p>정확성: 58.3<br>효율성: 41.7<br>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 10월 04일 20:40:19</p>
+<h3>문제 설명</h3>
+<p>수많은 마라톤 선수들이 마라톤에 참여하였습니다. 단 한 명의 선수를 제외하고는 모든 선수가 마라톤을 완주하였습니다.</p>
+<p>마라톤에 참여한 선수들의 이름이 담긴 배열 participant와 완주한 선수들의 이름이 담긴 배열 completion이 주어질 때, 완주하지 못한 선수의 이름을 return 하도록 solution 함수를 작성해주세요.</p>
+<h5>제한사항</h5>
+<ul>
+<li>마라톤 경기에 참여한 선수의 수는 1명 이상 100,000명 이하입니다.</li>
+<li>completion의 길이는 participant의 길이보다 1 작습니다.</li>
+<li>참가자의 이름은 1개 이상 20개 이하의 알파벳 소문자로 이루어져 있습니다.</li>
+<li>참가자 중에는 동명이인이 있을 수 있습니다.</li>
+</ul>
+<h5>입출력 예</h5>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>participant</th>
+<th>completion</th>
+<th>return</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>["leo", "kiki", "eden"]</td>
+<td>["eden", "kiki"]</td>
+<td>"leo"</td>
+</tr>
+<tr>
+<td>["marina", "josipa", "nikola", "vinko", "filipa"]</td>
+<td>["josipa", "filipa", "marina", "nikola"]</td>
+<td>"vinko"</td>
+</tr>
+<tr>
+<td>["mislav", "stanko", "mislav", "ana"]</td>
+<td>["stanko", "ana", "mislav"]</td>
+<td>"mislav"</td>
+</tr>
+</tbody>
+      </table></div>
+<h5>입출력 예 설명</h5>
+<p>예제 #1<br>
+"leo"는 참여자 명단에는 있지만, 완주자 명단에는 없기 때문에 완주하지 못했습니다.</p>
+<p>예제 #2<br>
+"vinko"는 참여자 명단에는 있지만, 완주자 명단에는 없기 때문에 완주하지 못했습니다.</p>
+<p>예제 #3<br>
+"mislav"는 참여자 명단에는 두 명이 있지만, 완주자 명단에는 한 명밖에 없기 때문에 한명은 완주하지 못했습니다.</p>
+<hr>
+<p>※ 공지 - 2023년 01월 25일 테스트케이스가 추가되었습니다.</p>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>def solution(participant, completion):
     participant.sort()
     completion.sort()
     for i in range(len(completion)):

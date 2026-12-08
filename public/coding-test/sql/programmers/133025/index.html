@@ -1,223 +1,208 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>과일로 만든 아이스크림 고르기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>과일로 만든 아이스크림 고르기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 133025</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 과일로 만든 아이스크림 고르기 - 133025 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/133025) 
-
-### 성능 요약
-
-메모리: 0.0 MB, 시간: 0.00 ms
-
-### 구분
-
-코딩테스트 연습 &gt; SELECT
-
-### 채점결과
-
-Empty
-
-### 제출 일자
-
-2025년 12월 11일 00:25:20
-
-### 문제 설명
-
-&lt;p&gt;다음은 아이스크림 가게의 상반기 주문 정보를 담은 &lt;code&gt;FIRST_HALF&lt;/code&gt; 테이블과 아이스크림 성분에 대한 정보를 담은 &lt;code&gt;ICECREAM_INFO&lt;/code&gt; 테이블입니다. &lt;code&gt;FIRST_HALF&lt;/code&gt; 테이블 구조는 다음과 같으며, &lt;code&gt;SHIPMENT_ID&lt;/code&gt;, &lt;code&gt;FLAVOR&lt;/code&gt;, &lt;code&gt;TOTAL_ORDER&lt;/code&gt; 는 각각 아이스크림 공장에서 아이스크림 가게까지의 출하 번호, 아이스크림 맛, 상반기 아이스크림 총주문량을 나타냅니다. &lt;code&gt;FIRST_HALF&lt;/code&gt; 테이블의 기본 키는 &lt;code&gt;FLAVOR&lt;/code&gt;입니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th style=&quot;text-align: left&quot;&gt;NAME&lt;/th&gt;
-&lt;th style=&quot;text-align: left&quot;&gt;TYPE&lt;/th&gt;
-&lt;th&gt;NULLABLE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;SHIPMENT_ID&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;INT(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;FLAVOR&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;TOTAL_ORDER&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;INT(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;&lt;code&gt;ICECREAM_INFO&lt;/code&gt; 테이블 구조는 다음과 같으며, &lt;code&gt;FLAVOR&lt;/code&gt;, &lt;code&gt;INGREDITENT_TYPE&lt;/code&gt; 은 각각 아이스크림 맛, 아이스크림의 성분 타입을 나타냅니다. &lt;code&gt;INGREDIENT_TYPE&lt;/code&gt;에는 아이스크림의 주 성분이 설탕이면 &lt;code&gt;sugar_based&lt;/code&gt;라고 입력되고, 아이스크림의 주 성분이 과일이면 &lt;code&gt;fruit_based&lt;/code&gt;라고 입력됩니다. &lt;code&gt;ICECREAM_INFO&lt;/code&gt;의 기본 키는 &lt;code&gt;FLAVOR&lt;/code&gt;입니다. &lt;code&gt;ICECREAM_INFO&lt;/code&gt;테이블의 &lt;code&gt;FLAVOR&lt;/code&gt;는 &lt;code&gt;FIRST_HALF&lt;/code&gt; 테이블의  &lt;code&gt;FLAVOR&lt;/code&gt;의 외래 키입니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th style=&quot;text-align: left&quot;&gt;NAME&lt;/th&gt;
-&lt;th style=&quot;text-align: left&quot;&gt;TYPE&lt;/th&gt;
-&lt;th&gt;NULLABLE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;FLAVOR&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;INGREDIENT_TYPE&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;hr&gt;
-
-&lt;h5&gt;문제&lt;/h5&gt;
-
-&lt;p&gt;상반기 아이스크림 총주문량이 3,000보다 높으면서 아이스크림의 주 성분이 과일인 아이스크림의 맛을 총주문량이 큰 순서대로 조회하는 SQL 문을 작성해주세요.&lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;h5&gt;예시&lt;/h5&gt;
-
-&lt;p&gt;예를 들어 &lt;code&gt;FIRST_HALF&lt;/code&gt; 테이블이 다음과 같고&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th style=&quot;text-align: left&quot;&gt;SHIPMENT_ID&lt;/th&gt;
-&lt;th style=&quot;text-align: left&quot;&gt;FLAVOR&lt;/th&gt;
-&lt;th&gt;TOTAL_ORDER&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;101&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;chocolate&lt;/td&gt;
-&lt;td&gt;3200&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;102&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;vanilla&lt;/td&gt;
-&lt;td&gt;2800&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;103&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;mint_chocolate&lt;/td&gt;
-&lt;td&gt;1700&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;104&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;caramel&lt;/td&gt;
-&lt;td&gt;2600&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;105&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;white_chocolate&lt;/td&gt;
-&lt;td&gt;3100&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;106&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;peach&lt;/td&gt;
-&lt;td&gt;2450&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;107&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;watermelon&lt;/td&gt;
-&lt;td&gt;2150&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;108&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;mango&lt;/td&gt;
-&lt;td&gt;2900&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;109&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;strawberry&lt;/td&gt;
-&lt;td&gt;3100&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;110&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;melon&lt;/td&gt;
-&lt;td&gt;3150&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;111&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;orange&lt;/td&gt;
-&lt;td&gt;2900&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;112&lt;/td&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;pineapple&lt;/td&gt;
-&lt;td&gt;2900&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;&lt;code&gt;ICECREAM_INFO&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th style=&quot;text-align: left&quot;&gt;FLAVOR&lt;/th&gt;
-&lt;th&gt;INGREDIENT_TYPE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;chocolate&lt;/td&gt;
-&lt;td&gt;sugar_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;vanilla&lt;/td&gt;
-&lt;td&gt;sugar_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;mint_chocolate&lt;/td&gt;
-&lt;td&gt;sugar_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;caramel&lt;/td&gt;
-&lt;td&gt;sugar_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;white_chocolate&lt;/td&gt;
-&lt;td&gt;sugar_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;peach&lt;/td&gt;
-&lt;td&gt;fruit_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;watermelon&lt;/td&gt;
-&lt;td&gt;fruit_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;mango&lt;/td&gt;
-&lt;td&gt;fruit_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;strawberry&lt;/td&gt;
-&lt;td&gt;fruit_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;melon&lt;/td&gt;
-&lt;td&gt;fruit_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;orange&lt;/td&gt;
-&lt;td&gt;fruit_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;pineapple&lt;/td&gt;
-&lt;td&gt;fruit_based&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;상반기 아이스크림 총주문량이 3,000보다 높은 아이스크림 맛은 chocolate, strawberry, melon, white_chocolate입니다. 이 중에 아이스크림의 주 성분이 과일인 아이스크림 맛은 strawberry와 melon이고 총주문량이 큰 순서대로 아이스크림 맛을 조회하면 melon, strawberry 순으로 조회되어야 합니다. 따라서 SQL 문을 실행하면 다음과 같이 나와야 합니다. &lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th style=&quot;text-align: left&quot;&gt;FLAVOR&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;melon&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td style=&quot;text-align: left&quot;&gt;strawberry&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>과일로 만든 아이스크림 고르기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>과일로 만든 아이스크림 고르기</h1><p><a href="/coding-test/sql/groups/select-6e426169/">SELECT</a> · 프로그래머스 133025</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/133025" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 0.0 MB, 시간: 0.00 ms</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; SELECT</p>
+<h3>채점결과</h3>
+<p>Empty</p>
+<h3>제출 일자</h3>
+<p>2025년 12월 11일 00:25:20</p>
+<h3>문제 설명</h3>
+<p>다음은 아이스크림 가게의 상반기 주문 정보를 담은 <code>FIRST_HALF</code> 테이블과 아이스크림 성분에 대한 정보를 담은 <code>ICECREAM_INFO</code> 테이블입니다. <code>FIRST_HALF</code> 테이블 구조는 다음과 같으며, <code>SHIPMENT_ID</code>, <code>FLAVOR</code>, <code>TOTAL_ORDER</code> 는 각각 아이스크림 공장에서 아이스크림 가게까지의 출하 번호, 아이스크림 맛, 상반기 아이스크림 총주문량을 나타냅니다. <code>FIRST_HALF</code> 테이블의 기본 키는 <code>FLAVOR</code>입니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>NAME</th>
+<th>TYPE</th>
+<th>NULLABLE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>SHIPMENT_ID</td>
+<td>INT(N)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>FLAVOR</td>
+<td>VARCHAR(N)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>TOTAL_ORDER</td>
+<td>INT(N)</td>
+<td>FALSE</td>
+</tr>
+</tbody>
+      </table></div>
+<p><code>ICECREAM_INFO</code> 테이블 구조는 다음과 같으며, <code>FLAVOR</code>, <code>INGREDITENT_TYPE</code> 은 각각 아이스크림 맛, 아이스크림의 성분 타입을 나타냅니다. <code>INGREDIENT_TYPE</code>에는 아이스크림의 주 성분이 설탕이면 <code>sugar_based</code>라고 입력되고, 아이스크림의 주 성분이 과일이면 <code>fruit_based</code>라고 입력됩니다. <code>ICECREAM_INFO</code>의 기본 키는 <code>FLAVOR</code>입니다. <code>ICECREAM_INFO</code>테이블의 <code>FLAVOR</code>는 <code>FIRST_HALF</code> 테이블의  <code>FLAVOR</code>의 외래 키입니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>NAME</th>
+<th>TYPE</th>
+<th>NULLABLE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>FLAVOR</td>
+<td>VARCHAR(N)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>INGREDIENT_TYPE</td>
+<td>VARCHAR(N)</td>
+<td>FALSE</td>
+</tr>
+</tbody>
+      </table></div>
+<hr>
+<h5>문제</h5>
+<p>상반기 아이스크림 총주문량이 3,000보다 높으면서 아이스크림의 주 성분이 과일인 아이스크림의 맛을 총주문량이 큰 순서대로 조회하는 SQL 문을 작성해주세요.</p>
+<hr>
+<h5>예시</h5>
+<p>예를 들어 <code>FIRST_HALF</code> 테이블이 다음과 같고</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>SHIPMENT_ID</th>
+<th>FLAVOR</th>
+<th>TOTAL_ORDER</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>101</td>
+<td>chocolate</td>
+<td>3200</td>
+</tr>
+<tr>
+<td>102</td>
+<td>vanilla</td>
+<td>2800</td>
+</tr>
+<tr>
+<td>103</td>
+<td>mint_chocolate</td>
+<td>1700</td>
+</tr>
+<tr>
+<td>104</td>
+<td>caramel</td>
+<td>2600</td>
+</tr>
+<tr>
+<td>105</td>
+<td>white_chocolate</td>
+<td>3100</td>
+</tr>
+<tr>
+<td>106</td>
+<td>peach</td>
+<td>2450</td>
+</tr>
+<tr>
+<td>107</td>
+<td>watermelon</td>
+<td>2150</td>
+</tr>
+<tr>
+<td>108</td>
+<td>mango</td>
+<td>2900</td>
+</tr>
+<tr>
+<td>109</td>
+<td>strawberry</td>
+<td>3100</td>
+</tr>
+<tr>
+<td>110</td>
+<td>melon</td>
+<td>3150</td>
+</tr>
+<tr>
+<td>111</td>
+<td>orange</td>
+<td>2900</td>
+</tr>
+<tr>
+<td>112</td>
+<td>pineapple</td>
+<td>2900</td>
+</tr>
+</tbody>
+      </table></div>
+<p><code>ICECREAM_INFO</code> 테이블이 다음과 같다면</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>FLAVOR</th>
+<th>INGREDIENT_TYPE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>chocolate</td>
+<td>sugar_based</td>
+</tr>
+<tr>
+<td>vanilla</td>
+<td>sugar_based</td>
+</tr>
+<tr>
+<td>mint_chocolate</td>
+<td>sugar_based</td>
+</tr>
+<tr>
+<td>caramel</td>
+<td>sugar_based</td>
+</tr>
+<tr>
+<td>white_chocolate</td>
+<td>sugar_based</td>
+</tr>
+<tr>
+<td>peach</td>
+<td>fruit_based</td>
+</tr>
+<tr>
+<td>watermelon</td>
+<td>fruit_based</td>
+</tr>
+<tr>
+<td>mango</td>
+<td>fruit_based</td>
+</tr>
+<tr>
+<td>strawberry</td>
+<td>fruit_based</td>
+</tr>
+<tr>
+<td>melon</td>
+<td>fruit_based</td>
+</tr>
+<tr>
+<td>orange</td>
+<td>fruit_based</td>
+</tr>
+<tr>
+<td>pineapple</td>
+<td>fruit_based</td>
+</tr>
+</tbody>
+      </table></div>
+<p>상반기 아이스크림 총주문량이 3,000보다 높은 아이스크림 맛은 chocolate, strawberry, melon, white_chocolate입니다. 이 중에 아이스크림의 주 성분이 과일인 아이스크림 맛은 strawberry와 melon이고 총주문량이 큰 순서대로 아이스크림 맛을 조회하면 melon, strawberry 순으로 조회되어야 합니다. 따라서 SQL 문을 실행하면 다음과 같이 나와야 합니다. </p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>FLAVOR</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>melon</td>
+</tr>
+<tr>
+<td>strawberry</td>
+</tr>
+</tbody>
+      </table></div>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT f.FLAVOR
 from FIRST_HALF as f
 join ICECREAM_INFO as i

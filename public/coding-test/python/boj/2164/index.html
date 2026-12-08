@@ -1,37 +1,19 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>카드2 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>카드2</h1><p><a href="/coding-test/python/groups/%EC%9E%90%EB%A3%8C-%EA%B5%AC%EC%A1%B0-ed5c2760/">자료 구조</a> · <a href="/coding-test/python/groups/%ED%81%90-8111e1df/">큐</a> · 백준 2164</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Silver IV] 카드2 - 2164 
-
-[문제 링크](https://www.acmicpc.net/problem/2164) 
-
-### 성능 요약
-
-메모리: 51888 KB, 시간: 216 ms
-
-### 분류
-
-자료 구조, 큐
-
-### 제출 일자
-
-2025년 3월 21일 10:57:43
-
-### 문제 설명
-
-&lt;p&gt;N장의 카드가 있다. 각각의 카드는 차례로 1부터 N까지의 번호가 붙어 있으며, 1번 카드가 제일 위에, N번 카드가 제일 아래인 상태로 순서대로 카드가 놓여 있다.&lt;/p&gt;
-
-&lt;p&gt;이제 다음과 같은 동작을 카드가 한 장 남을 때까지 반복하게 된다. 우선, 제일 위에 있는 카드를 바닥에 버린다. 그 다음, 제일 위에 있는 카드를 제일 아래에 있는 카드 밑으로 옮긴다.&lt;/p&gt;
-
-&lt;p&gt;예를 들어 N=4인 경우를 생각해 보자. 카드는 제일 위에서부터 1234 의 순서로 놓여있다. 1을 버리면 234가 남는다. 여기서 2를 제일 아래로 옮기면 342가 된다. 3을 버리면 42가 되고, 4를 밑으로 옮기면 24가 된다. 마지막으로 2를 버리고 나면, 남는 카드는 4가 된다.&lt;/p&gt;
-
-&lt;p&gt;N이 주어졌을 때, 제일 마지막에 남게 되는 카드를 구하는 프로그램을 작성하시오.&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;첫째 줄에 정수 N(1 ≤ N ≤ 500,000)이 주어진다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;첫째 줄에 남게 되는 카드의 번호를 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>카드2 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>카드2</h1><p><a href="/coding-test/python/groups/%EC%9E%90%EB%A3%8C-%EA%B5%AC%EC%A1%B0-ed5c2760/">자료 구조</a> · <a href="/coding-test/python/groups/%ED%81%90-8111e1df/">큐</a> · 백준 2164</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/2164" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 51888 KB, 시간: 216 ms</p>
+<h3>분류</h3>
+<p>자료 구조, 큐</p>
+<h3>제출 일자</h3>
+<p>2025년 3월 21일 10:57:43</p>
+<h3>문제 설명</h3>
+<p>N장의 카드가 있다. 각각의 카드는 차례로 1부터 N까지의 번호가 붙어 있으며, 1번 카드가 제일 위에, N번 카드가 제일 아래인 상태로 순서대로 카드가 놓여 있다.</p>
+<p>이제 다음과 같은 동작을 카드가 한 장 남을 때까지 반복하게 된다. 우선, 제일 위에 있는 카드를 바닥에 버린다. 그 다음, 제일 위에 있는 카드를 제일 아래에 있는 카드 밑으로 옮긴다.</p>
+<p>예를 들어 N=4인 경우를 생각해 보자. 카드는 제일 위에서부터 1234 의 순서로 놓여있다. 1을 버리면 234가 남는다. 여기서 2를 제일 아래로 옮기면 342가 된다. 3을 버리면 42가 되고, 4를 밑으로 옮기면 24가 된다. 마지막으로 2를 버리고 나면, 남는 카드는 4가 된다.</p>
+<p>N이 주어졌을 때, 제일 마지막에 남게 되는 카드를 구하는 프로그램을 작성하시오.</p>
+<h3>입력</h3>
+ <p>첫째 줄에 정수 N(1 ≤ N ≤ 500,000)이 주어진다.</p>
+<h3>출력</h3>
+ <p>첫째 줄에 남게 되는 카드의 번호를 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>import sys
 from collections import deque
 cards = deque()

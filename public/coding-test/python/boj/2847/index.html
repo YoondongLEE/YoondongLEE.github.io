@@ -1,35 +1,18 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게임을 만든 동준이 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>게임을 만든 동준이</h1><p><a href="/coding-test/python/groups/%EA%B7%B8%EB%A6%AC%EB%94%94-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98-3a532b7f/">그리디 알고리즘</a> · 백준 2847</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Silver IV] 게임을 만든 동준이 - 2847 
-
-[문제 링크](https://www.acmicpc.net/problem/2847) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 104 ms
-
-### 분류
-
-그리디 알고리즘
-
-### 제출 일자
-
-2025년 3월 3일 02:36:36
-
-### 문제 설명
-
-&lt;p&gt;학교에서 그래픽스 수업을 들은 동준이는 수업시간에 들은 내용을 바탕으로 스마트폰 게임을 만들었다. 게임에는 총 N개의 레벨이 있고, 각 레벨을 클리어할 때 마다 점수가 주어진다. 플레이어의 점수는 레벨을 클리어하면서 얻은 점수의 합으로, 이 점수를 바탕으로 온라인 순위를 매긴다. 동준이는 레벨을 난이도 순으로 배치했다. 하지만, 실수로 쉬운 레벨이 어려운 레벨보다 점수를 많이 받는 경우를 만들었다.&lt;/p&gt;
-
-&lt;p&gt;이 문제를 해결하기 위해 동준이는 특정 레벨의 점수를 감소시키려고 한다. 이렇게해서 각 레벨을 클리어할 때 주는 점수가 증가하게 만들려고 한다.&lt;/p&gt;
-
-&lt;p&gt;각 레벨을 클리어할 때 얻는 점수가 주어졌을 때, 몇 번 감소시키면 되는지 구하는 프로그램을 작성하시오. 점수는 항상 양수이어야 하고, 1만큼 감소시키는 것이 1번이다. 항상 답이 존재하는 경우만 주어진다. 정답이 여러 가지인 경우에는 &lt;span style=&quot;color:rgb(85, 85, 85); font-family:open sans,helvetica neue,helvetica,arial,apple sd gothic neo,noto sans cjk kr,noto sans kr,나눔바른고딕,나눔고딕,nanumgothic,맑은고딕,malgun gothic,nanum gothic,sans-serif&quot;&gt;점수를 내리는 것을 최소한으로 하는 방법을 찾아야 한다.&lt;/span&gt;&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;첫째 줄에 레벨의 수 N이 주어진다. (1 ≤ N ≤ 100) 다음 N개 줄에는 각 레벨을 클리어하면 얻는 점수가 첫 번째 레벨부터 마지막 레벨까지 순서대로 주어진다. 점수는 20,000보다 작은 양의 정수이다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;첫째 줄에 점수를 몇 번 감소시키면 되는지 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게임을 만든 동준이 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>게임을 만든 동준이</h1><p><a href="/coding-test/python/groups/%EA%B7%B8%EB%A6%AC%EB%94%94-%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98-3a532b7f/">그리디 알고리즘</a> · 백준 2847</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/2847" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 104 ms</p>
+<h3>분류</h3>
+<p>그리디 알고리즘</p>
+<h3>제출 일자</h3>
+<p>2025년 3월 3일 02:36:36</p>
+<h3>문제 설명</h3>
+<p>학교에서 그래픽스 수업을 들은 동준이는 수업시간에 들은 내용을 바탕으로 스마트폰 게임을 만들었다. 게임에는 총 N개의 레벨이 있고, 각 레벨을 클리어할 때 마다 점수가 주어진다. 플레이어의 점수는 레벨을 클리어하면서 얻은 점수의 합으로, 이 점수를 바탕으로 온라인 순위를 매긴다. 동준이는 레벨을 난이도 순으로 배치했다. 하지만, 실수로 쉬운 레벨이 어려운 레벨보다 점수를 많이 받는 경우를 만들었다.</p>
+<p>이 문제를 해결하기 위해 동준이는 특정 레벨의 점수를 감소시키려고 한다. 이렇게해서 각 레벨을 클리어할 때 주는 점수가 증가하게 만들려고 한다.</p>
+<p>각 레벨을 클리어할 때 얻는 점수가 주어졌을 때, 몇 번 감소시키면 되는지 구하는 프로그램을 작성하시오. 점수는 항상 양수이어야 하고, 1만큼 감소시키는 것이 1번이다. 항상 답이 존재하는 경우만 주어진다. 정답이 여러 가지인 경우에는 <span>점수를 내리는 것을 최소한으로 하는 방법을 찾아야 한다.</span></p>
+<h3>입력</h3>
+ <p>첫째 줄에 레벨의 수 N이 주어진다. (1 ≤ N ≤ 100) 다음 N개 줄에는 각 레벨을 클리어하면 얻는 점수가 첫 번째 레벨부터 마지막 레벨까지 순서대로 주어진다. 점수는 20,000보다 작은 양의 정수이다.</p>
+<h3>출력</h3>
+ <p>첫째 줄에 점수를 몇 번 감소시키면 되는지 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>N = int(input())
 scores = [int(input()) for _ in range(N)]
 

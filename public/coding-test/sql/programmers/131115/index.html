@@ -1,138 +1,123 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가격이 제일 비싼 식품의 정보 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>가격이 제일 비싼 식품의 정보 출력하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 131115</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] 가격이 제일 비싼 식품의 정보 출력하기 - 131115 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/131115) 
-
-### 성능 요약
-
-메모리: undefined, 시간: 
-
-### 구분
-
-코딩테스트 연습 &gt; SUM， MAX， MIN
-
-### 채점결과
-
-합계: 100.0 / 100.0
-
-### 제출 일자
-
-2026년 09월 03일 00:50:47
-
-### 문제 설명
-
-&lt;p&gt;다음은 식품의 정보를 담은 &lt;code&gt;FOOD_PRODUCT&lt;/code&gt; 테이블입니다. &lt;code&gt;FOOD_PRODUCT&lt;/code&gt; 테이블은 다음과 같으며 &lt;code&gt;PRODUCT_ID&lt;/code&gt;, &lt;code&gt;PRODUCT_NAME&lt;/code&gt;, &lt;code&gt;PRODUCT_CD&lt;/code&gt;, &lt;code&gt;CATEGORY&lt;/code&gt;, &lt;code&gt;PRICE&lt;/code&gt;는 식품 ID, 식품 이름, 식품 코드, 식품분류, 식품 가격을 의미합니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;Column name&lt;/th&gt;
-&lt;th&gt;Type&lt;/th&gt;
-&lt;th&gt;Nullable&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;PRODUCT_ID&lt;/td&gt;
-&lt;td&gt;VARCHAR(10)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PRODUCT_NAME&lt;/td&gt;
-&lt;td&gt;VARCHAR(50)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PRODUCT_CD&lt;/td&gt;
-&lt;td&gt;VARCHAR(10)&lt;/td&gt;
-&lt;td&gt;TRUE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;CATEGORY&lt;/td&gt;
-&lt;td&gt;VARCHAR(10)&lt;/td&gt;
-&lt;td&gt;TRUE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PRICE&lt;/td&gt;
-&lt;td&gt;NUMBER&lt;/td&gt;
-&lt;td&gt;TRUE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;hr&gt;
-
-&lt;h5&gt;문제&lt;/h5&gt;
-
-&lt;p&gt;&lt;code&gt;FOOD_PRODUCT&lt;/code&gt; 테이블에서 가격이 제일 비싼 식품의 식품 ID, 식품 이름, 식품 코드, 식품분류, 식품 가격을 조회하는 SQL문을 작성해주세요. &lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;h5&gt;예시&lt;/h5&gt;
-
-&lt;p&gt;&lt;code&gt;FOOD_PRODUCT&lt;/code&gt; 테이블이 다음과 같을 때&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;PRODUCT_ID&lt;/th&gt;
-&lt;th&gt;PRODUCT_NAME&lt;/th&gt;
-&lt;th&gt;PRODUCT_CD&lt;/th&gt;
-&lt;th&gt;CATEGORY&lt;/th&gt;
-&lt;th&gt;PRICE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;P0018&lt;/td&gt;
-&lt;td&gt;맛있는고추기름&lt;/td&gt;
-&lt;td&gt;CD_OL00008&lt;/td&gt;
-&lt;td&gt;식용유&lt;/td&gt;
-&lt;td&gt;6100&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;P0019&lt;/td&gt;
-&lt;td&gt;맛있는카놀라유&lt;/td&gt;
-&lt;td&gt;CD_OL00009&lt;/td&gt;
-&lt;td&gt;식용유&lt;/td&gt;
-&lt;td&gt;5100&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;P0020&lt;/td&gt;
-&lt;td&gt;맛있는산초유&lt;/td&gt;
-&lt;td&gt;CD_OL00010&lt;/td&gt;
-&lt;td&gt;식용유&lt;/td&gt;
-&lt;td&gt;6500&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;P0021&lt;/td&gt;
-&lt;td&gt;맛있는케첩&lt;/td&gt;
-&lt;td&gt;CD_OL00001&lt;/td&gt;
-&lt;td&gt;소스&lt;/td&gt;
-&lt;td&gt;4500&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;P0022&lt;/td&gt;
-&lt;td&gt;맛있는마요네즈&lt;/td&gt;
-&lt;td&gt;CD_OL00002&lt;/td&gt;
-&lt;td&gt;소스&lt;/td&gt;
-&lt;td&gt;4700&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;SQL을 실행하면 다음과 같이 출력되어야 합니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;PRODUCT_ID&lt;/th&gt;
-&lt;th&gt;PRODUCT_NAME&lt;/th&gt;
-&lt;th&gt;PRODUCT_CD&lt;/th&gt;
-&lt;th&gt;CATEGORY&lt;/th&gt;
-&lt;th&gt;PRICE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;P0020&lt;/td&gt;
-&lt;td&gt;맛있는산초유&lt;/td&gt;
-&lt;td&gt;CD_OL00010&lt;/td&gt;
-&lt;td&gt;식용유&lt;/td&gt;
-&lt;td&gt;6500&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가격이 제일 비싼 식품의 정보 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>가격이 제일 비싼 식품의 정보 출력하기</h1><p><a href="/coding-test/sql/groups/sum-max-min-c3707f39/">SUM, MAX, MIN</a> · 프로그래머스 131115</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/131115" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: undefined, 시간:</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; SUM， MAX， MIN</p>
+<h3>채점결과</h3>
+<p>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 09월 03일 00:50:47</p>
+<h3>문제 설명</h3>
+<p>다음은 식품의 정보를 담은 <code>FOOD_PRODUCT</code> 테이블입니다. <code>FOOD_PRODUCT</code> 테이블은 다음과 같으며 <code>PRODUCT_ID</code>, <code>PRODUCT_NAME</code>, <code>PRODUCT_CD</code>, <code>CATEGORY</code>, <code>PRICE</code>는 식품 ID, 식품 이름, 식품 코드, 식품분류, 식품 가격을 의미합니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>Column name</th>
+<th>Type</th>
+<th>Nullable</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>PRODUCT_ID</td>
+<td>VARCHAR(10)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>PRODUCT_NAME</td>
+<td>VARCHAR(50)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>PRODUCT_CD</td>
+<td>VARCHAR(10)</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>CATEGORY</td>
+<td>VARCHAR(10)</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>PRICE</td>
+<td>NUMBER</td>
+<td>TRUE</td>
+</tr>
+</tbody>
+      </table></div>
+<hr>
+<h5>문제</h5>
+<p><code>FOOD_PRODUCT</code> 테이블에서 가격이 제일 비싼 식품의 식품 ID, 식품 이름, 식품 코드, 식품분류, 식품 가격을 조회하는 SQL문을 작성해주세요. </p>
+<hr>
+<h5>예시</h5>
+<p><code>FOOD_PRODUCT</code> 테이블이 다음과 같을 때</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>PRODUCT_ID</th>
+<th>PRODUCT_NAME</th>
+<th>PRODUCT_CD</th>
+<th>CATEGORY</th>
+<th>PRICE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>P0018</td>
+<td>맛있는고추기름</td>
+<td>CD_OL00008</td>
+<td>식용유</td>
+<td>6100</td>
+</tr>
+<tr>
+<td>P0019</td>
+<td>맛있는카놀라유</td>
+<td>CD_OL00009</td>
+<td>식용유</td>
+<td>5100</td>
+</tr>
+<tr>
+<td>P0020</td>
+<td>맛있는산초유</td>
+<td>CD_OL00010</td>
+<td>식용유</td>
+<td>6500</td>
+</tr>
+<tr>
+<td>P0021</td>
+<td>맛있는케첩</td>
+<td>CD_OL00001</td>
+<td>소스</td>
+<td>4500</td>
+</tr>
+<tr>
+<td>P0022</td>
+<td>맛있는마요네즈</td>
+<td>CD_OL00002</td>
+<td>소스</td>
+<td>4700</td>
+</tr>
+</tbody>
+      </table></div>
+<p>SQL을 실행하면 다음과 같이 출력되어야 합니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>PRODUCT_ID</th>
+<th>PRODUCT_NAME</th>
+<th>PRODUCT_CD</th>
+<th>CATEGORY</th>
+<th>PRICE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>P0020</td>
+<td>맛있는산초유</td>
+<td>CD_OL00010</td>
+<td>식용유</td>
+<td>6500</td>
+</tr>
+</tbody>
+      </table></div>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT *
 FROM FOOD_PRODUCT
 ORDER BY PRICE DESC

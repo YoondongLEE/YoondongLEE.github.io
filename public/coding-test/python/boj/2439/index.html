@@ -1,33 +1,17 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>별 찍기 － 2 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>별 찍기 － 2</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · 백준 2439</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze IV] 별 찍기 - 2 - 2439 
-
-[문제 링크](https://www.acmicpc.net/problem/2439) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 36 ms
-
-### 분류
-
-구현
-
-### 제출 일자
-
-2025년 2월 10일 01:03:52
-
-### 문제 설명
-
-&lt;p&gt;첫째 줄에는 별 1개, 둘째 줄에는 별 2개, N번째 줄에는 별 N개를 찍는 문제&lt;/p&gt;
-
-&lt;p&gt;하지만, 오른쪽을 기준으로 정렬한 별(예제 참고)을 출력하시오.&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;첫째 줄에 N(1 ≤ N ≤ 100)이 주어진다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;첫째 줄부터 N번째 줄까지 차례대로 별을 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>별 찍기 － 2 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>별 찍기 － 2</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · 백준 2439</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/2439" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 36 ms</p>
+<h3>분류</h3>
+<p>구현</p>
+<h3>제출 일자</h3>
+<p>2025년 2월 10일 01:03:52</p>
+<h3>문제 설명</h3>
+<p>첫째 줄에는 별 1개, 둘째 줄에는 별 2개, N번째 줄에는 별 N개를 찍는 문제</p>
+<p>하지만, 오른쪽을 기준으로 정렬한 별(예제 참고)을 출력하시오.</p>
+<h3>입력</h3>
+ <p>첫째 줄에 N(1 ≤ N ≤ 100)이 주어진다.</p>
+<h3>출력</h3>
+ <p>첫째 줄부터 N번째 줄까지 차례대로 별을 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>N = int(input())
 for i in range(1, N + 1):
     print(f&quot;{&#x27; &#x27;*(N-i)}{&#x27;*&#x27;*i}&quot;)</code></pre></main></html>

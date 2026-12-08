@@ -1,20 +1,14 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>저자 별 카테고리 별 매출액 집계하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>저자 별 카테고리 별 매출액 집계하기</h1><p><a href="/coding-test/sql/groups/group-by-1c8f124f/">GROUP BY</a> · 프로그래머스 144856</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 4] 저자 별 카테고리 별 매출액 집계하기 - 144856 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/144856) 
-
-### 구분
-
-코딩테스트 연습 &gt; GROUP BY
-
-### 채점결과
-
-합계: 100.0 / 100.0
-
-### 제출 일자
-
-2026년 12월 07일 15:54:55
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>저자 별 카테고리 별 매출액 집계하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>저자 별 카테고리 별 매출액 집계하기</h1><p><a href="/coding-test/sql/groups/group-by-1c8f124f/">GROUP BY</a> · 프로그래머스 144856</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/144856" rel="noopener noreferrer">문제 링크</a></p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; GROUP BY</p>
+<h3>채점결과</h3>
+<p>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 12월 07일 15:54:55</p>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT a.author_id, a.author_name, b.category,
         sum(b.price * s.sales) as TOTAL_SALES
 FROM BOOK b

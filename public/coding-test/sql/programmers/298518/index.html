@@ -1,206 +1,189 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>특정 물고기를 잡은 총 수 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>특정 물고기를 잡은 총 수 구하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 298518</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 2] 특정 물고기를 잡은 총 수 구하기 - 298518 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/298518) 
-
-### 성능 요약
-
-메모리: undefined, 시간: 
-
-### 구분
-
-코딩테스트 연습 &gt; SELECT
-
-### 채점결과
-
-합계: 100.0 / 100.0
-
-### 제출 일자
-
-2026년 08월 19일 01:44:23
-
-### 문제 설명
-
-&lt;p&gt;낚시앱에서 사용하는 &lt;code&gt;FISH_INFO&lt;/code&gt; 테이블은 잡은 물고기들의 정보를 담고 있습니다. &lt;code&gt;FISH_INFO&lt;/code&gt; 테이블의 구조는 다음과 같으며 &lt;code&gt;ID&lt;/code&gt;, &lt;code&gt;FISH_TYPE&lt;/code&gt;, &lt;code&gt;LENGTH&lt;/code&gt;, &lt;code&gt;TIME&lt;/code&gt;은 각각 잡은 물고기의 ID, 물고기의 종류(숫자), 잡은 물고기의 길이(cm), 물고기를 잡은 날짜를 나타냅니다. &lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;Column name&lt;/th&gt;
-&lt;th&gt;Type&lt;/th&gt;
-&lt;th&gt;Nullable&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;ID&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;FISH_TYPE&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;LENGTH&lt;/td&gt;
-&lt;td&gt;FLOAT&lt;/td&gt;
-&lt;td&gt;TRUE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;TIME&lt;/td&gt;
-&lt;td&gt;DATE&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;단, 잡은 물고기의 길이가 10cm 이하일 경우에는 &lt;code&gt;LENGTH&lt;/code&gt; 가 NULL 이며, &lt;code&gt;LENGTH&lt;/code&gt; 에 NULL 만 있는 경우는 없습니다.&lt;/p&gt;
-
-&lt;p&gt;&lt;code&gt;FISH_NAME_INFO&lt;/code&gt; 테이블은 물고기의 이름에 대한 정보를 담고 있습니다. &lt;code&gt;FISH_NAME_INFO&lt;/code&gt; 테이블의 구조는 다음과 같으며, &lt;code&gt;FISH_TYPE&lt;/code&gt;, &lt;code&gt;FISH_NAME&lt;/code&gt; 은 각각 물고기의 종류(숫자), 물고기의 이름(문자) 입니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;Column name&lt;/th&gt;
-&lt;th&gt;Type&lt;/th&gt;
-&lt;th&gt;Nullable&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;FISH_TYPE&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;FISH_NAME&lt;/td&gt;
-&lt;td&gt;VARCHAR&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;hr&gt;
-
-&lt;h5&gt;문제&lt;/h5&gt;
-
-&lt;p&gt;&lt;code&gt;FISH_INFO&lt;/code&gt; 테이블에서 잡은 &lt;code&gt;BASS&lt;/code&gt;와 &lt;code&gt;SNAPPER&lt;/code&gt;의 수를 출력하는 SQL 문을 작성해주세요. &lt;/p&gt;
-
-&lt;p&gt;컬럼명은 &#x27;FISH_COUNT`로 해주세요.&lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;h5&gt;예시&lt;/h5&gt;
-
-&lt;p&gt;예를 들어 &lt;code&gt;FISH_INFO&lt;/code&gt; 테이블이 다음과 같고&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;ID&lt;/th&gt;
-&lt;th&gt;FISH_TYPE&lt;/th&gt;
-&lt;th&gt;LENGTH&lt;/th&gt;
-&lt;th&gt;TIME&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;0&lt;/td&gt;
-&lt;td&gt;0&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;2021/12/04&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;0&lt;/td&gt;
-&lt;td&gt;50&lt;/td&gt;
-&lt;td&gt;2020/03/07&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;0&lt;/td&gt;
-&lt;td&gt;40&lt;/td&gt;
-&lt;td&gt;2020/03/07&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;20&lt;/td&gt;
-&lt;td&gt;2022/03/09&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;4&lt;/td&gt;
-&lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;NULL&lt;/td&gt;
-&lt;td&gt;2022/04/08&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;5&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;13&lt;/td&gt;
-&lt;td&gt;2021/04/28&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;6&lt;/td&gt;
-&lt;td&gt;0&lt;/td&gt;
-&lt;td&gt;60&lt;/td&gt;
-&lt;td&gt;2021/07/27&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;7&lt;/td&gt;
-&lt;td&gt;0&lt;/td&gt;
-&lt;td&gt;55&lt;/td&gt;
-&lt;td&gt;2021/01/18&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;8&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;73&lt;/td&gt;
-&lt;td&gt;2020/01/28&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;9&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;73&lt;/td&gt;
-&lt;td&gt;2021/04/08&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;10&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;22&lt;/td&gt;
-&lt;td&gt;2020/06/28&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;11&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;17&lt;/td&gt;
-&lt;td&gt;2022/12/23&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;&lt;code&gt;FISH_NAME_INFO&lt;/code&gt;  테이블이 다음과 같다면&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;FISH_TYPE&lt;/th&gt;
-&lt;th&gt;FISH_NAME&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;0&lt;/td&gt;
-&lt;td&gt;BASS&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;SNAPPER&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;ANCHOVY&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;&#x27;BASS&#x27; 는 물고기 종류 0에 해당하고, &#x27;SNAPPER&#x27; 는 물고기 종류 1에 해당하므로 잡은 &#x27;BASS&#x27; 와 &#x27;SNAPPER&#x27; 수는 7마리입니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;FISH_COUNT&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;7&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 작성해주세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>특정 물고기를 잡은 총 수 구하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>특정 물고기를 잡은 총 수 구하기</h1><p><a href="/coding-test/sql/groups/select-6e426169/">SELECT</a> · 프로그래머스 298518</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/298518" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: undefined, 시간:</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; SELECT</p>
+<h3>채점결과</h3>
+<p>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 08월 19일 01:44:23</p>
+<h3>문제 설명</h3>
+<p>낚시앱에서 사용하는 <code>FISH_INFO</code> 테이블은 잡은 물고기들의 정보를 담고 있습니다. <code>FISH_INFO</code> 테이블의 구조는 다음과 같으며 <code>ID</code>, <code>FISH_TYPE</code>, <code>LENGTH</code>, <code>TIME</code>은 각각 잡은 물고기의 ID, 물고기의 종류(숫자), 잡은 물고기의 길이(cm), 물고기를 잡은 날짜를 나타냅니다. </p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>Column name</th>
+<th>Type</th>
+<th>Nullable</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>ID</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>FISH_TYPE</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>LENGTH</td>
+<td>FLOAT</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>TIME</td>
+<td>DATE</td>
+<td>FALSE</td>
+</tr>
+</tbody>
+      </table></div>
+<p>단, 잡은 물고기의 길이가 10cm 이하일 경우에는 <code>LENGTH</code> 가 NULL 이며, <code>LENGTH</code> 에 NULL 만 있는 경우는 없습니다.</p>
+<p><code>FISH_NAME_INFO</code> 테이블은 물고기의 이름에 대한 정보를 담고 있습니다. <code>FISH_NAME_INFO</code> 테이블의 구조는 다음과 같으며, <code>FISH_TYPE</code>, <code>FISH_NAME</code> 은 각각 물고기의 종류(숫자), 물고기의 이름(문자) 입니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>Column name</th>
+<th>Type</th>
+<th>Nullable</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>FISH_TYPE</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>FISH_NAME</td>
+<td>VARCHAR</td>
+<td>FALSE</td>
+</tr>
+</tbody>
+      </table></div>
+<hr>
+<h5>문제</h5>
+<p><code>FISH_INFO</code> 테이블에서 잡은 <code>BASS</code>와 <code>SNAPPER</code>의 수를 출력하는 SQL 문을 작성해주세요. </p>
+<p>컬럼명은 'FISH_COUNT`로 해주세요.</p>
+<hr>
+<h5>예시</h5>
+<p>예를 들어 <code>FISH_INFO</code> 테이블이 다음과 같고</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>ID</th>
+<th>FISH_TYPE</th>
+<th>LENGTH</th>
+<th>TIME</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>30</td>
+<td>2021/12/04</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>50</td>
+<td>2020/03/07</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>40</td>
+<td>2020/03/07</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>20</td>
+<td>2022/03/09</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>NULL</td>
+<td>2022/04/08</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td>13</td>
+<td>2021/04/28</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>60</td>
+<td>2021/07/27</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0</td>
+<td>55</td>
+<td>2021/01/18</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td>73</td>
+<td>2020/01/28</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2</td>
+<td>73</td>
+<td>2021/04/08</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2</td>
+<td>22</td>
+<td>2020/06/28</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2</td>
+<td>17</td>
+<td>2022/12/23</td>
+</tr>
+</tbody>
+      </table></div>
+<p><code>FISH_NAME_INFO</code>  테이블이 다음과 같다면</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>FISH_TYPE</th>
+<th>FISH_NAME</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>0</td>
+<td>BASS</td>
+</tr>
+<tr>
+<td>1</td>
+<td>SNAPPER</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ANCHOVY</td>
+</tr>
+</tbody>
+      </table></div>
+<p>'BASS' 는 물고기 종류 0에 해당하고, 'SNAPPER' 는 물고기 종류 1에 해당하므로 잡은 'BASS' 와 'SNAPPER' 수는 7마리입니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>FISH_COUNT</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>7</td>
+</tr>
+</tbody>
+      </table></div>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>-- 코드를 작성해주세요
 SELECT count(*)
 FROM FISH_INFO as f
 LEFT JOIN FISH_NAME_INFO as i

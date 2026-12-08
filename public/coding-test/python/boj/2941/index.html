@@ -1,80 +1,61 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>크로아티아 알파벳 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>크로아티아 알파벳</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · <a href="/coding-test/python/groups/%EB%AC%B8%EC%9E%90%EC%97%B4-6ca8363c/">문자열</a> · 백준 2941</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Silver V] 크로아티아 알파벳 - 2941 
-
-[문제 링크](https://www.acmicpc.net/problem/2941) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 36 ms
-
-### 분류
-
-구현, 문자열
-
-### 제출 일자
-
-2026년 3월 6일 00:28:58
-
-### 문제 설명
-
-&lt;p&gt;예전에는 운영체제에서 크로아티아 알파벳을 입력할 수가 없었다. 따라서, 다음과 같이 크로아티아 알파벳을 변경해서 입력했다.&lt;/p&gt;
-
-&lt;table class=&quot;table table-bordered table-center-20 th-center td-center&quot;&gt;
-	&lt;thead&gt;
-		&lt;tr&gt;
-			&lt;th&gt;크로아티아 알파벳&lt;/th&gt;
-			&lt;th&gt;변경&lt;/th&gt;
-		&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-		&lt;tr&gt;
-			&lt;td&gt;č&lt;/td&gt;
-			&lt;td&gt;c=&lt;/td&gt;
-		&lt;/tr&gt;
-		&lt;tr&gt;
-			&lt;td&gt;ć&lt;/td&gt;
-			&lt;td&gt;c-&lt;/td&gt;
-		&lt;/tr&gt;
-		&lt;tr&gt;
-			&lt;td&gt;dž&lt;/td&gt;
-			&lt;td&gt;dz=&lt;/td&gt;
-		&lt;/tr&gt;
-		&lt;tr&gt;
-			&lt;td&gt;đ&lt;/td&gt;
-			&lt;td&gt;d-&lt;/td&gt;
-		&lt;/tr&gt;
-		&lt;tr&gt;
-			&lt;td&gt;lj&lt;/td&gt;
-			&lt;td&gt;lj&lt;/td&gt;
-		&lt;/tr&gt;
-		&lt;tr&gt;
-			&lt;td&gt;nj&lt;/td&gt;
-			&lt;td&gt;nj&lt;/td&gt;
-		&lt;/tr&gt;
-		&lt;tr&gt;
-			&lt;td&gt;š&lt;/td&gt;
-			&lt;td&gt;s=&lt;/td&gt;
-		&lt;/tr&gt;
-		&lt;tr&gt;
-			&lt;td&gt;ž&lt;/td&gt;
-			&lt;td&gt;z=&lt;/td&gt;
-		&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;예를 들어, ljes=njak은 크로아티아 알파벳 6개(lj, e, š, nj, a, k)로 이루어져 있다. 단어가 주어졌을 때, 몇 개의 크로아티아 알파벳으로 이루어져 있는지 출력한다.&lt;/p&gt;
-
-&lt;p&gt;dž는 무조건 하나의 알파벳으로 쓰이고, d와 ž가 분리된 것으로 보지 않는다. lj와 nj도 마찬가지이다. 위 목록에 없는 알파벳은 한 글자씩 센다.&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;첫째 줄에 최대 100글자의 단어가 주어진다. 알파벳 소문자와 &#x27;-&#x27;, &#x27;=&#x27;로만 이루어져 있다.&lt;/p&gt;
-
-&lt;p&gt;단어는 크로아티아 알파벳으로 이루어져 있다. 문제 설명의 표에 나와있는 알파벳은 변경된 형태로 입력된다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;입력으로 주어진 단어가 몇 개의 크로아티아 알파벳으로 이루어져 있는지 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>크로아티아 알파벳 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>크로아티아 알파벳</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · <a href="/coding-test/python/groups/%EB%AC%B8%EC%9E%90%EC%97%B4-6ca8363c/">문자열</a> · 백준 2941</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/2941" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 36 ms</p>
+<h3>분류</h3>
+<p>구현, 문자열</p>
+<h3>제출 일자</h3>
+<p>2026년 3월 6일 00:28:58</p>
+<h3>문제 설명</h3>
+<p>예전에는 운영체제에서 크로아티아 알파벳을 입력할 수가 없었다. 따라서, 다음과 같이 크로아티아 알파벳을 변경해서 입력했다.</p>
+<div class="readme-table"><table>
+	<thead>
+		<tr>
+			<th>크로아티아 알파벳</th>
+			<th>변경</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>č</td>
+			<td>c=</td>
+		</tr>
+		<tr>
+			<td>ć</td>
+			<td>c-</td>
+		</tr>
+		<tr>
+			<td>dž</td>
+			<td>dz=</td>
+		</tr>
+		<tr>
+			<td>đ</td>
+			<td>d-</td>
+		</tr>
+		<tr>
+			<td>lj</td>
+			<td>lj</td>
+		</tr>
+		<tr>
+			<td>nj</td>
+			<td>nj</td>
+		</tr>
+		<tr>
+			<td>š</td>
+			<td>s=</td>
+		</tr>
+		<tr>
+			<td>ž</td>
+			<td>z=</td>
+		</tr>
+	</tbody>
+</table></div>
+<p>예를 들어, ljes=njak은 크로아티아 알파벳 6개(lj, e, š, nj, a, k)로 이루어져 있다. 단어가 주어졌을 때, 몇 개의 크로아티아 알파벳으로 이루어져 있는지 출력한다.</p>
+<p>dž는 무조건 하나의 알파벳으로 쓰이고, d와 ž가 분리된 것으로 보지 않는다. lj와 nj도 마찬가지이다. 위 목록에 없는 알파벳은 한 글자씩 센다.</p>
+<h3>입력</h3>
+ <p>첫째 줄에 최대 100글자의 단어가 주어진다. 알파벳 소문자와 '-', '='로만 이루어져 있다.</p>
+<p>단어는 크로아티아 알파벳으로 이루어져 있다. 문제 설명의 표에 나와있는 알파벳은 변경된 형태로 입력된다.</p>
+<h3>출력</h3>
+ <p>입력으로 주어진 단어가 몇 개의 크로아티아 알파벳으로 이루어져 있는지 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>word = input()
 
 target = [&#x27;c=&#x27;, &#x27;c-&#x27;, &#x27;dz=&#x27;, &#x27;d-&#x27;, &#x27;lj&#x27;, &#x27;nj&#x27;, &#x27;s=&#x27;, &#x27;z=&#x27;]

@@ -1,45 +1,23 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>도키도키 간식드리미 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>도키도키 간식드리미</h1><p><a href="/coding-test/python/groups/%EC%9E%90%EB%A3%8C-%EA%B5%AC%EC%A1%B0-ed5c2760/">자료 구조</a> · <a href="/coding-test/python/groups/%EC%8A%A4%ED%83%9D-c92d1074/">스택</a> · 백준 12789</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Silver III] 도키도키 간식드리미 - 12789 
-
-[문제 링크](https://www.acmicpc.net/problem/12789) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 40 ms
-
-### 분류
-
-자료 구조, 스택
-
-### 제출 일자
-
-2025년 3월 21일 09:59:40
-
-### 문제 설명
-
-&lt;p&gt;인하대학교 학생회에서는 중간, 기말고사 때마다 시험 공부에 지친 학우들을 위해 간식을 나눠주는 간식 드리미 행사를 실시한다. 승환이는 시험 기간이 될 때마다 간식을 받을 생각에 두근두근 설레서 시험 공부에 집중을 못 한다. 이번 중간고사에서도 역시 승환이는 설레는 가슴을 안고 간식을 받기 위해 미리 공지된 장소에 시간 맞춰 도착했다. 그런데 이게 무슨 날벼락인가! 그 곳에는 이미 모든 학생들이 모여있었고, 승환이는 마지막 번호표를 받게 되었다. 설상가상으로 몇몇 양심에 털이 난 학생들이 새치기를 거듭한 끝에 대기열의 순서마저 엉망이 되고 말았다. 간식을 나눠주고 있던 인규는 학우들의 터져 나오는 불만에 번호표 순서로만 간식을 줄 수 있다고 말했다. &lt;/p&gt;
-
-&lt;p&gt;그제야 학생들이 순서대로 줄을 서려고 했지만 공간이 너무 협소해서 마음대로 이동할 수 없었다. 다행히도 대기열의 왼쪽에는 1열로 설 수 있는 공간이 존재하여 이 공간을 잘 이용하면 모두가 순서대로 간식을 받을 수 있을지도 모른다. 자칫 간식을 못 받게 될지도 모른다는 위기감을 느낀 승환이는 자신의 컴퓨터 알고리즘적 지식을 활용해 과연 모든 사람들이 순서대로 간식을 받을 수 있는지 확인하는 프로그램을 만들기로 했다. 만약 불가능 하다면 승환이는 이번 중간고사를 망치게 될 것 이고 가능하다면 힘을 얻어 중간고사를 잘 볼 수 있을지도 모른다.&lt;/p&gt;
-
-&lt;p&gt;사람들은 현재 1열로 줄을 서있고, 맨 앞의 사람만 이동이 가능하다. 인규는 번호표 순서대로만 통과할 수 있는 라인을 만들어 두었다. 이 라인과 대기열의 맨 앞 사람 사이에는 한 사람씩 1열이 들어갈 수 있는 공간이 있다. 현재 대기열의 사람들은 이 공간으로 올 수 있지만 반대는 불가능하다. 승환이를 도와 프로그램을 완성하라.&lt;/p&gt;
-
-&lt;p&gt;현재 간식 배부 공간을 그림으로 나타내면 다음과 같다.&lt;/p&gt;
-
-&lt;p style=&quot;text-align:center&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;https://onlinejudgeimages.s3-ap-northeast-1.amazonaws.com/problem/12789/1.png&quot; style=&quot;height:169px; width:306px&quot;&gt;&lt;/p&gt;
-
-&lt;p&gt;위 예제는 다음 그림과 같이 움직였을 때 모두가 순서대로 간식을 받을 수 있다..&lt;/p&gt;
-
-&lt;p style=&quot;text-align:center&quot;&gt;&lt;img alt=&quot;&quot; src=&quot;https://onlinejudgeimages.s3-ap-northeast-1.amazonaws.com/problem/12789/2.png&quot; style=&quot;height:119px; width:470px&quot;&gt;&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;입력의 첫째 줄에는 현재 승환이의 앞에 서 있는 학생들의 수 &lt;em&gt;N&lt;/em&gt;(1 ≤ &lt;em&gt;N&lt;/em&gt; ≤ 1,000,자연수)이 주어진다.&lt;/p&gt;
-
-&lt;p&gt;다음 줄에는 승환이 앞에 서있는 모든 학생들의 번호표(1,2,...,&lt;em&gt;N&lt;/em&gt;) 순서가 앞에서부터 뒤 순서로 주어진다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;승환이가 무사히 간식을 받을 수 있으면 &quot;Nice&quot;(따옴표는 제외)를 출력하고 그렇지 않다면 &quot;Sad&quot;(따옴표는 제외)를 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>도키도키 간식드리미 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>도키도키 간식드리미</h1><p><a href="/coding-test/python/groups/%EC%9E%90%EB%A3%8C-%EA%B5%AC%EC%A1%B0-ed5c2760/">자료 구조</a> · <a href="/coding-test/python/groups/%EC%8A%A4%ED%83%9D-c92d1074/">스택</a> · 백준 12789</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/12789" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 40 ms</p>
+<h3>분류</h3>
+<p>자료 구조, 스택</p>
+<h3>제출 일자</h3>
+<p>2025년 3월 21일 09:59:40</p>
+<h3>문제 설명</h3>
+<p>인하대학교 학생회에서는 중간, 기말고사 때마다 시험 공부에 지친 학우들을 위해 간식을 나눠주는 간식 드리미 행사를 실시한다. 승환이는 시험 기간이 될 때마다 간식을 받을 생각에 두근두근 설레서 시험 공부에 집중을 못 한다. 이번 중간고사에서도 역시 승환이는 설레는 가슴을 안고 간식을 받기 위해 미리 공지된 장소에 시간 맞춰 도착했다. 그런데 이게 무슨 날벼락인가! 그 곳에는 이미 모든 학생들이 모여있었고, 승환이는 마지막 번호표를 받게 되었다. 설상가상으로 몇몇 양심에 털이 난 학생들이 새치기를 거듭한 끝에 대기열의 순서마저 엉망이 되고 말았다. 간식을 나눠주고 있던 인규는 학우들의 터져 나오는 불만에 번호표 순서로만 간식을 줄 수 있다고 말했다. </p>
+<p>그제야 학생들이 순서대로 줄을 서려고 했지만 공간이 너무 협소해서 마음대로 이동할 수 없었다. 다행히도 대기열의 왼쪽에는 1열로 설 수 있는 공간이 존재하여 이 공간을 잘 이용하면 모두가 순서대로 간식을 받을 수 있을지도 모른다. 자칫 간식을 못 받게 될지도 모른다는 위기감을 느낀 승환이는 자신의 컴퓨터 알고리즘적 지식을 활용해 과연 모든 사람들이 순서대로 간식을 받을 수 있는지 확인하는 프로그램을 만들기로 했다. 만약 불가능 하다면 승환이는 이번 중간고사를 망치게 될 것 이고 가능하다면 힘을 얻어 중간고사를 잘 볼 수 있을지도 모른다.</p>
+<p>사람들은 현재 1열로 줄을 서있고, 맨 앞의 사람만 이동이 가능하다. 인규는 번호표 순서대로만 통과할 수 있는 라인을 만들어 두었다. 이 라인과 대기열의 맨 앞 사람 사이에는 한 사람씩 1열이 들어갈 수 있는 공간이 있다. 현재 대기열의 사람들은 이 공간으로 올 수 있지만 반대는 불가능하다. 승환이를 도와 프로그램을 완성하라.</p>
+<p>현재 간식 배부 공간을 그림으로 나타내면 다음과 같다.</p>
+<p><img alt="" src="https://onlinejudgeimages.s3-ap-northeast-1.amazonaws.com/problem/12789/1.png"></p>
+<p>위 예제는 다음 그림과 같이 움직였을 때 모두가 순서대로 간식을 받을 수 있다..</p>
+<p><img alt="" src="https://onlinejudgeimages.s3-ap-northeast-1.amazonaws.com/problem/12789/2.png"></p>
+<h3>입력</h3>
+ <p>입력의 첫째 줄에는 현재 승환이의 앞에 서 있는 학생들의 수 <em>N</em>(1 ≤ <em>N</em> ≤ 1,000,자연수)이 주어진다.</p>
+<p>다음 줄에는 승환이 앞에 서있는 모든 학생들의 번호표(1,2,...,<em>N</em>) 순서가 앞에서부터 뒤 순서로 주어진다.</p>
+<h3>출력</h3>
+ <p>승환이가 무사히 간식을 받을 수 있으면 "Nice"(따옴표는 제외)를 출력하고 그렇지 않다면 "Sad"(따옴표는 제외)를 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>def check(ticket):
     global result
     wait = []

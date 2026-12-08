@@ -1,194 +1,179 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12세 이하인 여자 환자 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>12세 이하인 여자 환자 목록 출력하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 132201</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 12세 이하인 여자 환자 목록 출력하기 - 132201 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/132201) 
-
-### 성능 요약
-
-메모리: 0.0 MB, 시간: 0.00 ms
-
-### 구분
-
-코딩테스트 연습 &gt; SELECT
-
-### 채점결과
-
-Empty
-
-### 제출 일자
-
-2025년 12월 02일 00:23:30
-
-### 문제 설명
-
-&lt;p&gt;다음은 종합병원에 등록된 환자정보를 담은 &lt;code&gt;PATIENT&lt;/code&gt; 테이블입니다. &lt;code&gt;PATIENT&lt;/code&gt; 테이블은 다음과 같으며 &lt;code&gt;PT_NO&lt;/code&gt;, &lt;code&gt;PT_NAME&lt;/code&gt;, &lt;code&gt;GEND_CD&lt;/code&gt;, &lt;code&gt;AGE&lt;/code&gt;, &lt;code&gt;TLNO&lt;/code&gt;는 각각 환자번호, 환자이름, 성별코드, 나이, 전화번호를 의미합니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;Column name&lt;/th&gt;
-&lt;th&gt;Type&lt;/th&gt;
-&lt;th&gt;Nullable&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;PT_NO&lt;/td&gt;
-&lt;td&gt;VARCHAR(10)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT_NAME&lt;/td&gt;
-&lt;td&gt;VARCHAR(20)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;GEND_CD&lt;/td&gt;
-&lt;td&gt;VARCHAR(1)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;AGE&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;TLNO&lt;/td&gt;
-&lt;td&gt;VARCHAR(50)&lt;/td&gt;
-&lt;td&gt;TRUE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;hr&gt;
-
-&lt;h5&gt;문제&lt;/h5&gt;
-
-&lt;p&gt;&lt;code&gt;PATIENT&lt;/code&gt; 테이블에서 12세 이하인 여자환자의 환자이름, 환자번호, 성별코드, 나이, 전화번호를 조회하는 SQL문을 작성해주세요. 이때 전화번호가 없는 경우, &#x27;NONE&#x27;으로 출력시켜 주시고 결과는 나이를 기준으로 내림차순 정렬하고, 나이 같다면 환자이름을 기준으로 오름차순 정렬해주세요.&lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;h5&gt;예시&lt;/h5&gt;
-
-&lt;p&gt;&lt;code&gt;PATIENT&lt;/code&gt; 테이블이 다음과 같을 때&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;PT_NO&lt;/th&gt;
-&lt;th&gt;PT_NAME&lt;/th&gt;
-&lt;th&gt;GEND_CD&lt;/th&gt;
-&lt;th&gt;AGE&lt;/th&gt;
-&lt;th&gt;TLNO&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;PT22000003&lt;/td&gt;
-&lt;td&gt;브라운&lt;/td&gt;
-&lt;td&gt;M&lt;/td&gt;
-&lt;td&gt;18&lt;/td&gt;
-&lt;td&gt;01031246641&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000004&lt;/td&gt;
-&lt;td&gt;크롱&lt;/td&gt;
-&lt;td&gt;M&lt;/td&gt;
-&lt;td&gt;7&lt;/td&gt;
-&lt;td&gt;NULL&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000006&lt;/td&gt;
-&lt;td&gt;뽀뽀&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;8&lt;/td&gt;
-&lt;td&gt;NULL&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000009&lt;/td&gt;
-&lt;td&gt;한나&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;12&lt;/td&gt;
-&lt;td&gt;01032323117&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000012&lt;/td&gt;
-&lt;td&gt;뿡뿡이&lt;/td&gt;
-&lt;td&gt;M&lt;/td&gt;
-&lt;td&gt;5&lt;/td&gt;
-&lt;td&gt;NULL&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000013&lt;/td&gt;
-&lt;td&gt;크리스&lt;/td&gt;
-&lt;td&gt;M&lt;/td&gt;
-&lt;td&gt;30&lt;/td&gt;
-&lt;td&gt;01059341192&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000014&lt;/td&gt;
-&lt;td&gt;토프&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;22&lt;/td&gt;
-&lt;td&gt;01039458213&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000018&lt;/td&gt;
-&lt;td&gt;안나&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;11&lt;/td&gt;
-&lt;td&gt;NULL&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000019&lt;/td&gt;
-&lt;td&gt;바라&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;10&lt;/td&gt;
-&lt;td&gt;01079068799&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PT22000021&lt;/td&gt;
-&lt;td&gt;릴로&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;33&lt;/td&gt;
-&lt;td&gt;01023290767&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;SQL을 실행하면 다음과 같이 출력되어야 합니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;PT_NAME&lt;/th&gt;
-&lt;th&gt;PT_NO&lt;/th&gt;
-&lt;th&gt;GEND_CD&lt;/th&gt;
-&lt;th&gt;AGE&lt;/th&gt;
-&lt;th&gt;TLNO&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;한나&lt;/td&gt;
-&lt;td&gt;PT22000009&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;12&lt;/td&gt;
-&lt;td&gt;01032323117&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;안나&lt;/td&gt;
-&lt;td&gt;PT22000018&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;11&lt;/td&gt;
-&lt;td&gt;NONE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;바라&lt;/td&gt;
-&lt;td&gt;PT22000019&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;10&lt;/td&gt;
-&lt;td&gt;01079068799&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;뽀뽀&lt;/td&gt;
-&lt;td&gt;PT22000006&lt;/td&gt;
-&lt;td&gt;W&lt;/td&gt;
-&lt;td&gt;8&lt;/td&gt;
-&lt;td&gt;NONE&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12세 이하인 여자 환자 목록 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>12세 이하인 여자 환자 목록 출력하기</h1><p><a href="/coding-test/sql/groups/select-6e426169/">SELECT</a> · 프로그래머스 132201</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/132201" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 0.0 MB, 시간: 0.00 ms</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; SELECT</p>
+<h3>채점결과</h3>
+<p>Empty</p>
+<h3>제출 일자</h3>
+<p>2025년 12월 02일 00:23:30</p>
+<h3>문제 설명</h3>
+<p>다음은 종합병원에 등록된 환자정보를 담은 <code>PATIENT</code> 테이블입니다. <code>PATIENT</code> 테이블은 다음과 같으며 <code>PT_NO</code>, <code>PT_NAME</code>, <code>GEND_CD</code>, <code>AGE</code>, <code>TLNO</code>는 각각 환자번호, 환자이름, 성별코드, 나이, 전화번호를 의미합니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>Column name</th>
+<th>Type</th>
+<th>Nullable</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>PT_NO</td>
+<td>VARCHAR(10)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>PT_NAME</td>
+<td>VARCHAR(20)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>GEND_CD</td>
+<td>VARCHAR(1)</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>AGE</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>TLNO</td>
+<td>VARCHAR(50)</td>
+<td>TRUE</td>
+</tr>
+</tbody>
+      </table></div>
+<hr>
+<h5>문제</h5>
+<p><code>PATIENT</code> 테이블에서 12세 이하인 여자환자의 환자이름, 환자번호, 성별코드, 나이, 전화번호를 조회하는 SQL문을 작성해주세요. 이때 전화번호가 없는 경우, 'NONE'으로 출력시켜 주시고 결과는 나이를 기준으로 내림차순 정렬하고, 나이 같다면 환자이름을 기준으로 오름차순 정렬해주세요.</p>
+<hr>
+<h5>예시</h5>
+<p><code>PATIENT</code> 테이블이 다음과 같을 때</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>PT_NO</th>
+<th>PT_NAME</th>
+<th>GEND_CD</th>
+<th>AGE</th>
+<th>TLNO</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>PT22000003</td>
+<td>브라운</td>
+<td>M</td>
+<td>18</td>
+<td>01031246641</td>
+</tr>
+<tr>
+<td>PT22000004</td>
+<td>크롱</td>
+<td>M</td>
+<td>7</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PT22000006</td>
+<td>뽀뽀</td>
+<td>W</td>
+<td>8</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PT22000009</td>
+<td>한나</td>
+<td>W</td>
+<td>12</td>
+<td>01032323117</td>
+</tr>
+<tr>
+<td>PT22000012</td>
+<td>뿡뿡이</td>
+<td>M</td>
+<td>5</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PT22000013</td>
+<td>크리스</td>
+<td>M</td>
+<td>30</td>
+<td>01059341192</td>
+</tr>
+<tr>
+<td>PT22000014</td>
+<td>토프</td>
+<td>W</td>
+<td>22</td>
+<td>01039458213</td>
+</tr>
+<tr>
+<td>PT22000018</td>
+<td>안나</td>
+<td>W</td>
+<td>11</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PT22000019</td>
+<td>바라</td>
+<td>W</td>
+<td>10</td>
+<td>01079068799</td>
+</tr>
+<tr>
+<td>PT22000021</td>
+<td>릴로</td>
+<td>W</td>
+<td>33</td>
+<td>01023290767</td>
+</tr>
+</tbody>
+      </table></div>
+<p>SQL을 실행하면 다음과 같이 출력되어야 합니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>PT_NAME</th>
+<th>PT_NO</th>
+<th>GEND_CD</th>
+<th>AGE</th>
+<th>TLNO</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>한나</td>
+<td>PT22000009</td>
+<td>W</td>
+<td>12</td>
+<td>01032323117</td>
+</tr>
+<tr>
+<td>안나</td>
+<td>PT22000018</td>
+<td>W</td>
+<td>11</td>
+<td>NONE</td>
+</tr>
+<tr>
+<td>바라</td>
+<td>PT22000019</td>
+<td>W</td>
+<td>10</td>
+<td>01079068799</td>
+</tr>
+<tr>
+<td>뽀뽀</td>
+<td>PT22000006</td>
+<td>W</td>
+<td>8</td>
+<td>NONE</td>
+</tr>
+</tbody>
+      </table></div>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT PT_NAME, PT_NO, GEND_CD, AGE,
 COALESCE (TLNO, &#x27;NONE&#x27;) AS TLNO
 FROM PATIENT

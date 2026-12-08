@@ -1,168 +1,149 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조건에 맞는 도서 리스트 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>조건에 맞는 도서 리스트 출력하기</h1><p><a href="/coding-test/sql/groups/%EB%AF%B8%EB%B6%84%EB%A5%98-6ef390cf/">미분류</a> · 프로그래머스 144853</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [level 1] 조건에 맞는 도서 리스트 출력하기 - 144853 
-
-[문제 링크](https://school.programmers.co.kr/learn/courses/30/lessons/144853) 
-
-### 성능 요약
-
-메모리: 0.0 MB, 시간: 0.00 ms
-
-### 구분
-
-코딩테스트 연습 &gt; SELECT
-
-### 채점결과
-
-Empty
-
-### 제출 일자
-
-2025년 12월 02일 00:11:01
-
-### 문제 설명
-
-&lt;p&gt;다음은 어느 한 서점에서 판매중인 도서들의 도서 정보(&lt;code&gt;BOOK&lt;/code&gt;) 테이블입니다.&lt;/p&gt;
-
-&lt;p&gt;&lt;code&gt;BOOK&lt;/code&gt; 테이블은 각 도서의 정보를 담은 테이블로 아래와 같은 구조로 되어있습니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;Column name&lt;/th&gt;
-&lt;th&gt;Type&lt;/th&gt;
-&lt;th&gt;Nullable&lt;/th&gt;
-&lt;th&gt;Description&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;BOOK_ID&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;td&gt;도서 ID&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;CATEGORY&lt;/td&gt;
-&lt;td&gt;VARCHAR(N)&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;td&gt;카테고리 (경제, 인문, 소설, 생활, 기술)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;AUTHOR_ID&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;td&gt;저자 ID&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PRICE&lt;/td&gt;
-&lt;td&gt;INTEGER&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;td&gt;판매가 (원)&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;PUBLISHED_DATE&lt;/td&gt;
-&lt;td&gt;DATE&lt;/td&gt;
-&lt;td&gt;FALSE&lt;/td&gt;
-&lt;td&gt;출판일&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;hr&gt;
-
-&lt;h5&gt;문제&lt;/h5&gt;
-
-&lt;p&gt;&lt;code&gt;BOOK&lt;/code&gt; 테이블에서 &lt;code&gt;2021년&lt;/code&gt;에 출판된 &lt;code&gt;&#x27;인문&#x27;&lt;/code&gt; 카테고리에 속하는 도서 리스트를 찾아서 도서 ID(&lt;code&gt;BOOK_ID&lt;/code&gt;), 출판일 (&lt;code&gt;PUBLISHED_DATE&lt;/code&gt;)을 출력하는 SQL문을 작성해주세요. &lt;br&gt;
-결과는 출판일을 기준으로 오름차순 정렬해주세요.&lt;/p&gt;
-
-&lt;hr&gt;
-
-&lt;h5&gt;예시&lt;/h5&gt;
-
-&lt;p&gt;예를 들어 &lt;code&gt;BOOK&lt;/code&gt; 테이블이 다음과 같다면&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;BOOK_ID&lt;/th&gt;
-&lt;th&gt;CATEGORY&lt;/th&gt;
-&lt;th&gt;AUTHOR_ID&lt;/th&gt;
-&lt;th&gt;PRICE&lt;/th&gt;
-&lt;th&gt;PUBLISHED_DATE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;인문&lt;/td&gt;
-&lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;10000&lt;/td&gt;
-&lt;td&gt;2020-01-01&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;경제&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;9000&lt;/td&gt;
-&lt;td&gt;2021-02-05&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;인문&lt;/td&gt;
-&lt;td&gt;2&lt;/td&gt;
-&lt;td&gt;11000&lt;/td&gt;
-&lt;td&gt;2021-04-11&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;4&lt;/td&gt;
-&lt;td&gt;인문&lt;/td&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;10000&lt;/td&gt;
-&lt;td&gt;2021-03-15&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;5&lt;/td&gt;
-&lt;td&gt;생활&lt;/td&gt;
-&lt;td&gt;1&lt;/td&gt;
-&lt;td&gt;12000&lt;/td&gt;
-&lt;td&gt;2021-01-10&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;조건에 속하는 도서는 도서 ID 가 3, 4인 도서이므로 다음과 같습니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;BOOK_ID&lt;/th&gt;
-&lt;th&gt;PUBLISHED_DATE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;2021-04-11&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;4&lt;/td&gt;
-&lt;td&gt;2021-03-15&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;p&gt;그리고 출판일 오름차순으로 정렬하여야 하므로 다음과 같은 결과가 나와야 합니다.&lt;/p&gt;
-&lt;table class=&quot;table&quot;&gt;
-        &lt;thead&gt;&lt;tr&gt;
-&lt;th&gt;BOOK_ID&lt;/th&gt;
-&lt;th&gt;PUBLISHED_DATE&lt;/th&gt;
-&lt;/tr&gt;
-&lt;/thead&gt;
-        &lt;tbody&gt;&lt;tr&gt;
-&lt;td&gt;4&lt;/td&gt;
-&lt;td&gt;2021-03-15&lt;/td&gt;
-&lt;/tr&gt;
-&lt;tr&gt;
-&lt;td&gt;3&lt;/td&gt;
-&lt;td&gt;2021-04-11&lt;/td&gt;
-&lt;/tr&gt;
-&lt;/tbody&gt;
-      &lt;/table&gt;
-&lt;hr&gt;
-
-&lt;h5&gt;주의사항&lt;/h5&gt;
-
-&lt;p&gt;&lt;code&gt;PUBLISHED_DATE&lt;/code&gt;의 데이트 포맷이 예시와 동일해야 정답처리 됩니다.&lt;/p&gt;
-
-
-&gt; 출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>조건에 맞는 도서 리스트 출력하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>조건에 맞는 도서 리스트 출력하기</h1><p><a href="/coding-test/sql/groups/select-6e426169/">SELECT</a> · 프로그래머스 144853</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/144853" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 0.0 MB, 시간: 0.00 ms</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; SELECT</p>
+<h3>채점결과</h3>
+<p>Empty</p>
+<h3>제출 일자</h3>
+<p>2025년 12월 02일 00:11:01</p>
+<h3>문제 설명</h3>
+<p>다음은 어느 한 서점에서 판매중인 도서들의 도서 정보(<code>BOOK</code>) 테이블입니다.</p>
+<p><code>BOOK</code> 테이블은 각 도서의 정보를 담은 테이블로 아래와 같은 구조로 되어있습니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>Column name</th>
+<th>Type</th>
+<th>Nullable</th>
+<th>Description</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>BOOK_ID</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+<td>도서 ID</td>
+</tr>
+<tr>
+<td>CATEGORY</td>
+<td>VARCHAR(N)</td>
+<td>FALSE</td>
+<td>카테고리 (경제, 인문, 소설, 생활, 기술)</td>
+</tr>
+<tr>
+<td>AUTHOR_ID</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+<td>저자 ID</td>
+</tr>
+<tr>
+<td>PRICE</td>
+<td>INTEGER</td>
+<td>FALSE</td>
+<td>판매가 (원)</td>
+</tr>
+<tr>
+<td>PUBLISHED_DATE</td>
+<td>DATE</td>
+<td>FALSE</td>
+<td>출판일</td>
+</tr>
+</tbody>
+      </table></div>
+<hr>
+<h5>문제</h5>
+<p><code>BOOK</code> 테이블에서 <code>2021년</code>에 출판된 <code>'인문'</code> 카테고리에 속하는 도서 리스트를 찾아서 도서 ID(<code>BOOK_ID</code>), 출판일 (<code>PUBLISHED_DATE</code>)을 출력하는 SQL문을 작성해주세요. <br>
+결과는 출판일을 기준으로 오름차순 정렬해주세요.</p>
+<hr>
+<h5>예시</h5>
+<p>예를 들어 <code>BOOK</code> 테이블이 다음과 같다면</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>BOOK_ID</th>
+<th>CATEGORY</th>
+<th>AUTHOR_ID</th>
+<th>PRICE</th>
+<th>PUBLISHED_DATE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>1</td>
+<td>인문</td>
+<td>1</td>
+<td>10000</td>
+<td>2020-01-01</td>
+</tr>
+<tr>
+<td>2</td>
+<td>경제</td>
+<td>2</td>
+<td>9000</td>
+<td>2021-02-05</td>
+</tr>
+<tr>
+<td>3</td>
+<td>인문</td>
+<td>2</td>
+<td>11000</td>
+<td>2021-04-11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>인문</td>
+<td>3</td>
+<td>10000</td>
+<td>2021-03-15</td>
+</tr>
+<tr>
+<td>5</td>
+<td>생활</td>
+<td>1</td>
+<td>12000</td>
+<td>2021-01-10</td>
+</tr>
+</tbody>
+      </table></div>
+<p>조건에 속하는 도서는 도서 ID 가 3, 4인 도서이므로 다음과 같습니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>BOOK_ID</th>
+<th>PUBLISHED_DATE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>3</td>
+<td>2021-04-11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2021-03-15</td>
+</tr>
+</tbody>
+      </table></div>
+<p>그리고 출판일 오름차순으로 정렬하여야 하므로 다음과 같은 결과가 나와야 합니다.</p>
+<div class="readme-table"><table>
+        <thead><tr>
+<th>BOOK_ID</th>
+<th>PUBLISHED_DATE</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td>4</td>
+<td>2021-03-15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2021-04-11</td>
+</tr>
+</tbody>
+      </table></div>
+<hr>
+<h5>주의사항</h5>
+<p><code>PUBLISHED_DATE</code>의 데이트 포맷이 예시와 동일해야 정답처리 됩니다.</p>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>-- 코드를 입력하세요
 SELECT BOOK_ID, DATE_FORMAT(published_date, &#x27;%Y-%m-%d&#x27;) AS PUBLISHED_DATE
 FROM BOOK
 WHERE year(published_date) = &#x27;2021&#x27;

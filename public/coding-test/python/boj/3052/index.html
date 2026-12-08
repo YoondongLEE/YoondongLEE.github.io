@@ -1,33 +1,17 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나머지 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>나머지</h1><p><a href="/coding-test/python/groups/%EC%88%98%ED%95%99-5c67e857/">수학</a> · <a href="/coding-test/python/groups/%EC%A7%91%ED%95%A9%EA%B3%BC-%EB%A7%B5-50a078e1/">집합과 맵</a> · <a href="/coding-test/python/groups/%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-5faada11/">사칙연산</a> · 백준 3052</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze II] 나머지 - 3052 
-
-[문제 링크](https://www.acmicpc.net/problem/3052) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 32 ms
-
-### 분류
-
-수학, 집합과 맵, 사칙연산
-
-### 제출 일자
-
-2025년 12월 12일 00:21:44
-
-### 문제 설명
-
-&lt;p&gt;두 자연수 A와 B가 있을 때, A%B는 A를 B로 나눈 나머지 이다. 예를 들어, 7, 14, 27, 38을 3으로 나눈 나머지는 1, 2, 0, 2이다. &lt;/p&gt;
-
-&lt;p&gt;수 10개를 입력받은 뒤, 이를 42로 나눈 나머지를 구한다. 그 다음 서로 다른 값이 몇 개 있는지 출력하는 프로그램을 작성하시오.&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;첫째 줄부터 열번째 줄 까지 숫자가 한 줄에 하나씩 주어진다. 이 숫자는 1,000보다 작거나 같고, 음이 아닌 정수이다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;첫째 줄에, 42로 나누었을 때, 서로 다른 나머지가 몇 개 있는지 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나머지 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>나머지</h1><p><a href="/coding-test/python/groups/%EC%88%98%ED%95%99-5c67e857/">수학</a> · <a href="/coding-test/python/groups/%EC%A7%91%ED%95%A9%EA%B3%BC-%EB%A7%B5-50a078e1/">집합과 맵</a> · <a href="/coding-test/python/groups/%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-5faada11/">사칙연산</a> · 백준 3052</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/3052" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 32 ms</p>
+<h3>분류</h3>
+<p>수학, 집합과 맵, 사칙연산</p>
+<h3>제출 일자</h3>
+<p>2025년 12월 12일 00:21:44</p>
+<h3>문제 설명</h3>
+<p>두 자연수 A와 B가 있을 때, A%B는 A를 B로 나눈 나머지 이다. 예를 들어, 7, 14, 27, 38을 3으로 나눈 나머지는 1, 2, 0, 2이다. </p>
+<p>수 10개를 입력받은 뒤, 이를 42로 나눈 나머지를 구한다. 그 다음 서로 다른 값이 몇 개 있는지 출력하는 프로그램을 작성하시오.</p>
+<h3>입력</h3>
+ <p>첫째 줄부터 열번째 줄 까지 숫자가 한 줄에 하나씩 주어진다. 이 숫자는 1,000보다 작거나 같고, 음이 아닌 정수이다.</p>
+<h3>출력</h3>
+ <p>첫째 줄에, 42로 나누었을 때, 서로 다른 나머지가 몇 개 있는지 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>arr = [0] * 42
 
 for i in range(10):

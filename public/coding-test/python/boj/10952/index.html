@@ -1,35 +1,18 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A＋B － 5 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>A＋B － 5</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · <a href="/coding-test/python/groups/%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-5faada11/">사칙연산</a> · <a href="/coding-test/python/groups/%EC%88%98%ED%95%99-5c67e857/">수학</a> · 백준 10952</p><h2>문제 설명</h2><div class="problem-readme" style="white-space:pre-wrap;overflow-wrap:anywhere"># [Bronze V] A+B - 5 - 10952 
-
-[문제 링크](https://www.acmicpc.net/problem/10952) 
-
-### 성능 요약
-
-메모리: 32412 KB, 시간: 40 ms
-
-### 분류
-
-구현, 사칙연산, 수학
-
-### 제출 일자
-
-2025년 2월 10일 01:17:35
-
-### 문제 설명
-
-&lt;p&gt;두 정수 A와 B를 입력받은 다음, A+B를 출력하는 프로그램을 작성하시오.&lt;/p&gt;
-
-### 입력 
-
- &lt;p&gt;입력은 여러 개의 테스트 케이스로 이루어져 있다.&lt;/p&gt;
-
-&lt;p&gt;각 테스트 케이스는 한 줄로 이루어져 있으며, 각 줄에 A와 B가 주어진다. (0 &lt; A, B &lt; 10)&lt;/p&gt;
-
-&lt;p&gt;입력의 마지막에는 0 두 개가 들어온다.&lt;/p&gt;
-
-### 출력 
-
- &lt;p&gt;각 테스트 케이스마다 A+B를 출력한다.&lt;/p&gt;
-
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A＋B － 5 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>A＋B － 5</h1><p><a href="/coding-test/python/groups/%EA%B5%AC%ED%98%84-e394d159/">구현</a> · <a href="/coding-test/python/groups/%EC%82%AC%EC%B9%99%EC%97%B0%EC%82%B0-5faada11/">사칙연산</a> · <a href="/coding-test/python/groups/%EC%88%98%ED%95%99-5c67e857/">수학</a> · 백준 10952</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://www.acmicpc.net/problem/10952" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 32412 KB, 시간: 40 ms</p>
+<h3>분류</h3>
+<p>구현, 사칙연산, 수학</p>
+<h3>제출 일자</h3>
+<p>2025년 2월 10일 01:17:35</p>
+<h3>문제 설명</h3>
+<p>두 정수 A와 B를 입력받은 다음, A+B를 출력하는 프로그램을 작성하시오.</p>
+<h3>입력</h3>
+ <p>입력은 여러 개의 테스트 케이스로 이루어져 있다.</p>
+<p>각 테스트 케이스는 한 줄로 이루어져 있으며, 각 줄에 A와 B가 주어진다. (0 &lt; A, B &lt; 10)</p>
+<p>입력의 마지막에는 0 두 개가 들어온다.</p>
+<h3>출력</h3>
+ <p>각 테스트 케이스마다 A+B를 출력한다.</p>
 </div><h2>내 풀이</h2><pre><code>while True:
     A, B = map(int, input().split())
     if A + B == 0:
