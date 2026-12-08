@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나머지가 1이 되는 수 찾기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>나머지가 1이 되는 수 찾기</h1><p><a href="/coding-test/python/groups/%EC%9B%94%EA%B0%84-%EC%BD%94%EB%93%9C-%EC%B1%8C%EB%A6%B0%EC%A7%80-%EC%8B%9C%EC%A6%8C3-81dc41cc/">월간 코드 챌린지 시즌3</a> · 프로그래머스 87389</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/87389" rel="noopener noreferrer">문제 링크</a></p>
+<h3>성능 요약</h3>
+<p>메모리: 11.1 MB, 시간: 26.37 ms, 언어: Python3</p>
+<h3>구분</h3>
+<p>코딩테스트 연습 &gt; 월간 코드 챌린지 시즌3</p>
+<h3>채점결과</h3>
+<p>정확성: 100.0<br>합계: 100.0 / 100.0</p>
+<h3>제출 일자</h3>
+<p>2026년 12월 08일 15:16:19</p>
+<blockquote>
+<p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
+</blockquote>
+</div><h2>내 풀이</h2><pre><code>def solution(n):
+    answer = 0
+    for i in range(1, n+1):
+        if n % i == 1:
+            answer = i
+            break
+    return answer</code></pre></main></html>
