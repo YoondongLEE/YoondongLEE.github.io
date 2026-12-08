@@ -11,7 +11,8 @@ export function getStaticPaths() {
     return {params:{path:path || undefined}, props:{path,title:decode(main[1]),body:main[2]}};
   });
 }
-const {path,title,body} = Astro.props;
+const {path,title: sourceTitle,body} = Astro.props;
+const title = path ? sourceTitle : 'Coding Test';
 const language = path.split('/')[0];
 const nested = path.includes('/');
 const detail = nested && path.split('/')[1] !== 'groups';
