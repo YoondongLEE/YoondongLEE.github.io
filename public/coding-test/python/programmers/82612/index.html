@@ -1,12 +1,12 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>부족한 금액 계산하기 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>부족한 금액 계산하기</h1><p><a href="/coding-test/python/groups/%EC%9C%84%ED%81%B4%EB%A6%AC-%EC%B1%8C%EB%A6%B0%EC%A7%80-1d221e07/">위클리 챌린지</a> · 프로그래머스 82612</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/82612" rel="noopener noreferrer">문제 링크</a></p>
 <h3>성능 요약</h3>
-<p>메모리: 11.2 MB, 시간: 0.10 ms, 언어: Python3</p>
+<p>메모리: 11.2 MB, 시간: 0.08 ms, 언어: Python3</p>
 <h3>구분</h3>
 <p>코딩테스트 연습 &gt; 위클리 챌린지</p>
 <h3>채점결과</h3>
 <p>정확성: 100.0<br>합계: 100.0 / 100.0</p>
 <h3>제출 일자</h3>
-<p>2026년 12월 09일 18:57:12</p>
+<p>2026년 12월 09일 18:57:52</p>
 <blockquote>
 <p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
 </blockquote>
@@ -16,7 +16,7 @@
     for i in range(1, count+1):
         total += price * i
     # 총 이용금액 - money
-    if total &gt;= money:
+    if total &gt; money:
         answer = total - money
     else:
         answer = 0
