@@ -1,21 +1,17 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>행렬의 덧셈 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>행렬의 덧셈</h1><p><a href="/coding-test/python/groups/%EC%97%B0%EC%8A%B5%EB%AC%B8%EC%A0%9C-77e8cb87/">연습문제</a> · 프로그래머스 12950</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/12950" rel="noopener noreferrer">문제 링크</a></p>
 <h3>성능 요약</h3>
-<p>메모리: 21.7 MB, 시간: 8.54 ms, 언어: Python3</p>
+<p>메모리: 22.1 MB, 시간: 5.25 ms, 언어: Python3</p>
 <h3>구분</h3>
 <p>코딩테스트 연습 &gt; 연습문제</p>
 <h3>채점결과</h3>
 <p>정확성: 100.0<br>합계: 100.0 / 100.0</p>
 <h3>제출 일자</h3>
-<p>2026년 12월 10일 17:57:52</p>
+<p>2026년 12월 10일 18:00:56</p>
 <blockquote>
 <p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
 </blockquote>
 </div><h2>내 풀이</h2><pre><code>def solution(arr1, arr2):
     answer = []
-    for i in range(len(arr1)):
-        list_sum = []
-        for j in range(len(arr1[0])):
-            sum_v = arr1[i][j] + arr2[i][j]
-            list_sum.append(sum_v)
-        answer.append(list_sum)
+    for a, b in zip(arr1, arr2):
+        answer.append([x + y for x, y in zip(a, b)])
     return answer</code></pre></main></html>
