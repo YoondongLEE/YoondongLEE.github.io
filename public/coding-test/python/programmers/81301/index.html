@@ -1,27 +1,19 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>숫자 문자열과 영단어 · Yoondong.dev</title><style>:root{color-scheme:light dark}body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.7 system-ui}pre{overflow:auto;padding:1rem;border:1px solid gray}a{color:inherit}li{margin:.5rem 0}</style><nav><a href="/">Yoondong.dev</a> / <a href="/coding-test/">코딩테스트</a></nav><main><h1>숫자 문자열과 영단어</h1><p><a href="/coding-test/python/groups/2021-%EC%B9%B4%EC%B9%B4%EC%98%A4-%EC%B1%84%EC%9A%A9%EC%97%B0%EA%B3%84%ED%98%95-%EC%9D%B8%ED%84%B4%EC%8B%AD-63df061b/">2021 카카오 채용연계형 인턴십</a> · 프로그래머스 81301</p><h2>문제 README</h2><div class="problem-readme"><p><a href="https://school.programmers.co.kr/learn/courses/30/lessons/81301" rel="noopener noreferrer">문제 링크</a></p>
 <h3>성능 요약</h3>
-<p>메모리: 11.2 MB, 시간: 0.01 ms, 언어: Python3</p>
+<p>메모리: 11.5 MB, 시간: 0.01 ms, 언어: Python3</p>
 <h3>구분</h3>
 <p>코딩테스트 연습 &gt; 2021 카카오 채용연계형 인턴십</p>
 <h3>채점결과</h3>
 <p>정확성: 100.0<br>합계: 100.0 / 100.0</p>
 <h3>제출 일자</h3>
-<p>2026년 12월 16일 17:53:31</p>
+<p>2026년 12월 16일 17:58:31</p>
 <blockquote>
 <p>출처: 프로그래머스 코딩 테스트 연습, https://school.programmers.co.kr/learn/challenges</p>
 </blockquote>
 </div><h2>내 풀이</h2><pre><code>def solution(s):
-    dic = {&#x27;zero&#x27;: 0, &#x27;one&#x27;: 1, &#x27;two&#x27;: 2,
-       &#x27;three&#x27;: 3, &#x27;four&#x27;: 4, &#x27;five&#x27;: 5,
-       &#x27;six&#x27;: 6, &#x27;seven&#x27;: 7, &#x27;eight&#x27;: 8, &#x27;nine&#x27;: 9}
-    answer = &#x27;&#x27;
-    word = &#x27;&#x27;
-    for i in range(len(s)):
-        if 97 &lt;= ord(s[i]) &lt;= 122:  # 문자면
-            word += s[i]
-            if word in dic:
-                answer += str(dic[word])
-                word = &#x27;&#x27;
-        else:                       # 숫자면
-                answer += s[i]
-    return int(answer)</code></pre></main></html>
+    dic = {&#x27;zero&#x27;: &#x27;0&#x27;, &#x27;one&#x27;: &#x27;1&#x27;, &#x27;two&#x27;: &#x27;2&#x27;,
+       &#x27;three&#x27;: &#x27;3&#x27;, &#x27;four&#x27;: &#x27;4&#x27;, &#x27;five&#x27;: &#x27;5&#x27;,
+       &#x27;six&#x27;: &#x27;6&#x27;, &#x27;seven&#x27;: &#x27;7&#x27;, &#x27;eight&#x27;: &#x27;8&#x27;, &#x27;nine&#x27;: &#x27;9&#x27;}
+    for k, v in dic.items():
+        s = s.replace(k, v)
+    return int(s)</code></pre></main></html>
